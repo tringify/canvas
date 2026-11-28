@@ -80,3 +80,6 @@
   .cv-rv__num-chars { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
   .cv-rv__reply-by .cv-rv__date { margin-inline-start: 10px; font-weight: 400; }
   .cv-rv__photos img { width: 100%; height: 100%; object-fit: cover; }
+.tf-rv-cannot { display: grid; gap: 8px; }
+.tf-rv-cannot p { margin: 0; }
+  .cv-rv__vote.is-on { background: var(--text); color: var(--bg); }
