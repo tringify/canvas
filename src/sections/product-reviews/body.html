@@ -57,8 +57,8 @@
             {%- endif -%}
             <div class="cv-rv__votes" data-cv-vote="{{ r.id }}" hidden>
               <span class="cv-muted">{{ 'reviews.helpful' | t }}</span>
-              <button class="cv-rv__vote" type="button" data-vote="helpful">{{ 'general.yes' | t }} (<span data-count>{{ r.helpful_count }}</span>)</button>
-              <button class="cv-rv__vote" type="button" data-vote="unhelpful">{{ 'general.no' | t }} (<span data-count>{{ r.unhelpful_count }}</span>)</button>
+              <button class="{% if r.my_vote == 'helpful' %}is-on {% endif %}cv-rv__vote" type="button" data-vote="helpful" aria-pressed="{% if r.my_vote == 'helpful' %}true{% else %}false{% endif %}">{{ 'general.yes' | t }} (<span data-count>{{ r.helpful_count }}</span>)</button>
+              <button class="{% if r.my_vote == 'unhelpful' %}is-on {% endif %}cv-rv__vote" type="button" data-vote="unhelpful" aria-pressed="{% if r.my_vote == 'unhelpful' %}true{% else %}false{% endif %}">{{ 'general.no' | t }} (<span data-count>{{ r.unhelpful_count }}</span>)</button>
             </div>
           </article>
         {%- endfor -%}
@@ -80,7 +80,7 @@
         {%- comment -%} Lengths and required fields follow the store's review settings (forms.review); a signed-in customer's name and email come from the account. {%- endcomment -%}
         {%- assign cv_ft = cv_rf.title -%}{%- assign cv_fc = cv_rf.content -%}{%- assign cv_fn = cv_rf.reviewer_name -%}{%- assign cv_fe = cv_rf.reviewer_email -%}
         {%- assign cv_cmin = cv_fc.min_length | default: 0 -%}{%- assign cv_tmin = cv_ft.min_length | default: 0 -%}{%- assign cv_nmin = cv_fn.min_length | default: 0 -%}{%- assign cv_emin = cv_fe.min_length | default: 0 -%}{%- assign cv_cmax = cv_fc.max_length | default: 0 -%}
-        {% form 'review_submit', class: 'cv-rv__form' %}
+        {%- if reviews.can_review == false -%}<div class="tf-rv-cannot"><p>{{ reviews.cannot_review_message }}</p>{%- if reviews.cannot_review_reason == 'sign_in_required' -%}<p><a class="cv-btn" href="{{ routes.login_url }}">{{ 'auth.sign_in' | t }}</a></p>{%- endif -%}</div>{%- else -%}{% form 'review_submit', class: 'cv-rv__form' %}
           <input type="hidden" name="product_id" value="{{ product.id }}">
           {%- if product.selected_variant -%}<input type="hidden" name="variant_id" value="{{ product.selected_variant.id }}">{%- endif -%}
           <fieldset class="cv-rv__rate">
@@ -123,13 +123,15 @@
             </div>
           {%- endif -%}
           <button class="cv-btn cv-rv__submit" type="submit">{{ 'reviews.submit' | t }}</button>
-        {% endform %}
+        {% endform %}{%- endif -%}
         {%- endif -%}
       </div>
     </div>
   </div>
 </section>
 <script>
+window.tfMyVote = window.tfMyVote || function (b, r) { if (!b || !r || !("my_vote" in r)) return; setTimeout(function () { var w = b.parentNode; w.classList.remove("is-done"); w.querySelectorAll("[data-vote]").forEach(function (x) { var on = r.my_vote === x.getAttribute("data-vote"); x.setAttribute("aria-pressed", on ? "true" : "false"); x.classList.toggle("is-on", on); x.disabled = false; }); }, 0); };
+
 (function () {
   if (window.__cvReviews) return; window.__cvReviews = true;
   // A submitted review closes the form; the platform's message shows above it.
@@ -179,7 +181,7 @@
     var b = e.target.closest && e.target.closest("[data-cv-vote] [data-vote]");
     if (!b || !window.tringify || !window.tringify.reviews) return;
     var box = b.closest("[data-cv-vote]");
-    window.tringify.reviews.vote({ review_id: box.getAttribute("data-cv-vote"), vote: b.getAttribute("data-vote") }).then(function (r) {
+    window.tringify.reviews.vote({ review_id: box.getAttribute("data-cv-vote"), vote: b.getAttribute("aria-pressed") === "true" ? "none" : b.getAttribute("data-vote") }).then(function (r) { window.tfMyVote(b, r);
       if (!r || !r.success) return;
       var c = box.querySelectorAll("[data-count]");
       c[0].textContent = r.helpful_count; c[1].textContent = r.unhelpful_count;
