@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "name": "Canvas",
-  "version": "1.22.1",
+  "version": "1.23.0",
   "source": "uploaded",
   "status": "published",
   "default_locale": "en",

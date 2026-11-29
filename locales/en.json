@@ -734,5 +734,8 @@
   "account.case_failed": "That didn't go through. Please try again.",
   "account.get_help": "Get help with this order",
   "account.help_title": "How can we help?",
-  "account.help_note": "Tell us what's wrong. The store replies here and by email."
+  "account.help_note": "Tell us what's wrong. The store replies here and by email.",
+  "account.not_confirmed": "Not confirmed",
+  "account.confirm_phone": "Confirm your mobile number",
+  "account.confirm_text": "{{ contact }} isn't confirmed yet. We'll send it a code."
 }

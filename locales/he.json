@@ -747,5 +747,8 @@
   "account.case_failed": "השליחה נכשלה. נסו שוב.",
   "account.get_help": "קבלת עזרה בהזמנה זו",
   "account.help_title": "איך נוכל לעזור?",
-  "account.help_note": "ספרו לנו מה הבעיה. החנות תשיב כאן ובאימייל."
+  "account.help_note": "ספרו לנו מה הבעיה. החנות תשיב כאן ובאימייל.",
+  "account.not_confirmed": "לא אומת",
+  "account.confirm_phone": "אמתו את מספר הנייד שלכם",
+  "account.confirm_text": "{{ contact }} עדיין לא אומת. נשלח אליו קוד."
 }

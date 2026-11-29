@@ -735,5 +735,8 @@
   "account.case_failed": "L'envoi a échoué. Veuillez réessayer.",
   "account.get_help": "Obtenir de l'aide sur cette commande",
   "account.help_title": "Comment pouvons-nous vous aider ?",
-  "account.help_note": "Dites-nous ce qui ne va pas. La boutique répond ici et par e-mail."
+  "account.help_note": "Dites-nous ce qui ne va pas. La boutique répond ici et par e-mail.",
+  "account.not_confirmed": "Non confirmé",
+  "account.confirm_phone": "Confirmez votre numéro de mobile",
+  "account.confirm_text": "{{ contact }} n'est pas encore confirmé. Nous y enverrons un code."
 }
