@@ -1549,6 +1549,9 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 <script>
 (function () {
   if (window.__cvCases) return; window.__cvCases = 1;
+  /* Phones scroll the account tabs sideways: bring the open one into view. */
+  function tab() { var t = document.querySelector(".cv-ac__tab.is-on"), n = t && t.parentNode; if (n && n.scrollWidth > n.clientWidth) n.scrollLeft = t.offsetLeft - (n.clientWidth - t.offsetWidth) / 2; }
+  tab(); document.addEventListener("tf:section-rendered", tab);
   function say(f, t) { var e = f.querySelector("[data-cv-case-err]"); if (e) { e.textContent = t || ""; e.hidden = !t; } }
   function send(f, url, data, done) {
     var b = f.querySelector("button[type=submit]");
