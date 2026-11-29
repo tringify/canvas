@@ -12,7 +12,10 @@
     "routes",
     "form_notice",
     "form_error",
-    "csrf_token"
+    "csrf_token",
+    "customer.account_section",
+    "customer.cases",
+    "shop"
   ],
   "settings": [
     {
