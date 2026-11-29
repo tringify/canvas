@@ -13,7 +13,7 @@
     </header>
     {%- comment -%} An email or mobile number on the account that is not confirmed yet (for example one the store changed): Send code sends a
     one-time code to it (email_add / phone_add with the account's own contact), and the code confirms it. Shown while the store can send that code. {%- endcomment -%}
-    {%- if customer.email != blank and customer.email_verified == false and customer_settings.email_login_available -%}
+    {%- if customer.email != blank and customer.email_verified == false -%}
       <section class="cv-ac__verify" aria-labelledby="cv-ac-verify-email" data-cv-verify="email">
         <svg class="cv-ac__verify-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
         <div class="cv-ac__verify-body">
@@ -827,14 +827,17 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   document.addEventListener("tf:action-success", function (e) {
     var d = e.detail || {}, v = box(d.form);
     if (!v || (d.action !== "email_add" && d.action !== "phone_add") || (d.form && d.form.querySelector("[name=code]"))) return;
-    sent = { msg: d.result && d.result.response && d.result.response.message, key: v.getAttribute("data-cv-verify") };
+    if (!(d.result && d.result.requires_verification)) { sent = null; return; }
+    sent = { msg: d.result.response && d.result.response.message, key: v.getAttribute("data-cv-verify") };
     open(v);
   });
   // If the account section is refreshed after the send, its new copy opens at the code step too.
-  document.addEventListener("tf:action-done", function () {
+  function reopen() {
     var v = sent && document.querySelector('[data-cv-verify="' + sent.key + '"]'), step = v && v.querySelector("[data-cv-verify-step]");
     if (step && step.hidden) open(v);
-  });
+  }
+  document.addEventListener("tf:action-done", function () { setTimeout(reopen, 0); });
+  document.addEventListener("tf:section-rendered", reopen);
   document.addEventListener("tf:action-error", function (e) {
     var d = e.detail || {}, v = box(d.form), errs = d.result && d.result.user_errors;
     if (!v || !errs || !errs.length) return;
