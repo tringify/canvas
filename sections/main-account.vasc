@@ -431,6 +431,7 @@
   .cv-case-help { display: grid; gap: 12px; }
   .cv-case-help > summary { list-style: none; width: fit-content; cursor: pointer; }
   .cv-case-help > summary::-webkit-details-marker { display: none; }
+  .cv-ac__unv { display: inline-flex; align-items: center; margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text); border: 1px solid var(--text); white-space: nowrap; }
 </style>
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 <section data-cv-notice-host data-tf-refresh="main-account" data-tf-soft-nav="main-account" data-tf-soft-nav-scroll="keep" class="cv cv-section cv-ac tf-scheme-{{ settings.color_scheme }}">
@@ -442,32 +443,52 @@
       {%- comment -%} Greet by name only; an account without a name is titled Account, and every contact it has shows underneath. {%- endcomment -%}
       {%- assign cv_nm = customer.first_name | append: ' ' | append: customer.last_name | strip -%}
       <div class="cv-ac__who"><h1 class="cv-ac__title">{%- if cv_nm != blank -%}{{ 'account.hello' | t: name: cv_nm }}{%- else -%}{{ 'account.title' | t }}{%- endif -%}</h1>
-        <p class="cv-muted cv-ac__contacts">{%- if customer.email != blank -%}<span>{{ customer.email }}</span>{%- endif -%}{%- if customer.phone != blank -%}<bdi dir="ltr">{{ customer.phone_display }}</bdi>{%- endif -%}</p></div>
+        <p class="cv-muted cv-ac__contacts">{%- if customer.email != blank -%}<span>{{ customer.email }}{%- if customer.email_verified == false -%} <span class="cv-ac__unv">{{ 'account.not_confirmed' | t }}</span>{%- endif -%}</span>{%- endif -%}{%- if customer.phone != blank -%}<span><bdi dir="ltr">{{ customer.phone_display }}</bdi>{%- if customer.phone_verified == false -%} <span class="cv-ac__unv">{{ 'account.not_confirmed' | t }}</span>{%- endif -%}</span>{%- endif -%}</p></div>
       {% form 'logout' %}<button class="cv-btn cv-btn--outline cv-btn--sm" type="submit">{{ 'account.sign_out' | t }}</button>{% endform %}
     </header>
-    {%- comment -%} An email that is not confirmed yet: the platform confirms it when the shopper signs in with a one-time code sent to it
-    (auth_code_send, then login, both for the account's own email). Without email codes on the store there is nothing to send, so only the note shows. {%- endcomment -%}
-    {%- if customer.email != blank and customer.email_verified == false -%}
-      <section class="cv-ac__verify" aria-labelledby="cv-ac-verify-title" data-cv-verify>
+    {%- comment -%} An email or mobile number on the account that is not confirmed yet (for example one the store changed): Send code sends a
+    one-time code to it (email_add / phone_add with the account's own contact), and the code confirms it. Shown while the store can send that code. {%- endcomment -%}
+    {%- if customer.email != blank and customer.email_verified == false and customer_settings.email_login_available -%}
+      <section class="cv-ac__verify" aria-labelledby="cv-ac-verify-email" data-cv-verify="email">
         <svg class="cv-ac__verify-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
         <div class="cv-ac__verify-body">
-          <h2 class="cv-h4" id="cv-ac-verify-title">{{ 'account.verify_title' | t }}</h2>
-          <p class="cv-muted">{{ 'account.verify_text' | t: email: customer.email }}{% if customer_settings.email_login_available %} {{ 'account.verify_how' | t }}{% endif %}</p>
-          {%- if customer_settings.email_login_available -%}
-            <p class="cv-notice cv-notice--ok" role="status" data-cv-verify-notice hidden></p>
-            <div class="cv-ac__verify-step" data-cv-verify-step hidden>
-              {% form 'email_add', class: 'cv-ac__verify-form' %}
-                <input type="hidden" name="email" value="{{ customer.email }}">
-                <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
-                  <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
-                <button class="cv-btn" type="submit">{{ 'account.verify_confirm' | t }}</button>
-              {% endform %}
-            </div>
-            {% form 'email_add', class: 'cv-ac__verify-send' %}
+          <h2 class="cv-h4" id="cv-ac-verify-email">{{ 'account.verify_title' | t }}</h2>
+          <p class="cv-muted">{{ 'account.confirm_text' | t: contact: customer.email }}</p>
+          <p class="cv-notice cv-notice--ok" role="status" data-cv-verify-notice hidden></p>
+          <div class="cv-ac__verify-step" data-cv-verify-step hidden>
+            {% form 'email_add', class: 'cv-ac__verify-form' %}
               <input type="hidden" name="email" value="{{ customer.email }}">
-              <button class="cv-btn cv-btn--sm cv-btn--outline" type="submit" data-cv-verify-send data-label-again="{{ 'auth.resend' | t }}">{{ 'account.verify_send' | t }}</button>
+              <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
+                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+              <button class="cv-btn" type="submit">{{ 'account.verify_confirm' | t }}</button>
             {% endform %}
-          {%- endif -%}
+          </div>
+          {% form 'email_add', class: 'cv-ac__verify-send' %}
+            <input type="hidden" name="email" value="{{ customer.email }}">
+            <button class="cv-btn cv-btn--sm cv-btn--outline" type="submit" data-cv-verify-send data-label-again="{{ 'auth.resend' | t }}">{{ 'account.verify_send' | t }}</button>
+          {% endform %}
+        </div>
+      </section>
+    {%- endif -%}
+    {%- if customer.phone != blank and customer.phone_verified == false and customer_settings.phone_add_available -%}
+      <section class="cv-ac__verify" aria-labelledby="cv-ac-verify-phone" data-cv-verify="phone">
+        <svg class="cv-ac__verify-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+        <div class="cv-ac__verify-body">
+          <h2 class="cv-h4" id="cv-ac-verify-phone">{{ 'account.confirm_phone' | t }}</h2>
+          <p class="cv-muted">{{ 'account.confirm_text' | t: contact: customer.phone_display }}</p>
+          <p class="cv-notice cv-notice--ok" role="status" data-cv-verify-notice hidden></p>
+          <div class="cv-ac__verify-step" data-cv-verify-step hidden>
+            {% form 'phone_add', class: 'cv-ac__verify-form' %}
+              <input type="hidden" name="phone_number" value="{{ customer.phone }}">
+              <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
+                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+              <button class="cv-btn" type="submit">{{ 'account.verify_confirm' | t }}</button>
+            {% endform %}
+          </div>
+          {% form 'phone_add', class: 'cv-ac__verify-send' %}
+            <input type="hidden" name="phone_number" value="{{ customer.phone }}">
+            <button class="cv-btn cv-btn--sm cv-btn--outline" type="submit" data-cv-verify-send data-label-again="{{ 'auth.resend' | t }}">{{ 'account.verify_send' | t }}</button>
+          {% endform %}
         </div>
       </section>
     {%- endif -%}
@@ -1240,13 +1261,13 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   }
   document.addEventListener("tf:action-success", function (e) {
     var d = e.detail || {}, v = box(d.form);
-    if (!v || d.action !== "email_add" || (d.form && d.form.querySelector("[name=code]"))) return;
-    sent = { msg: d.result && d.result.response && d.result.response.message };
+    if (!v || (d.action !== "email_add" && d.action !== "phone_add") || (d.form && d.form.querySelector("[name=code]"))) return;
+    sent = { msg: d.result && d.result.response && d.result.response.message, key: v.getAttribute("data-cv-verify") };
     open(v);
   });
   // If the account section is refreshed after the send, its new copy opens at the code step too.
   document.addEventListener("tf:action-done", function () {
-    var v = sent && document.querySelector("[data-cv-verify]"), step = v && v.querySelector("[data-cv-verify-step]");
+    var v = sent && document.querySelector('[data-cv-verify="' + sent.key + '"]'), step = v && v.querySelector("[data-cv-verify-step]");
     if (step && step.hidden) open(v);
   });
   document.addEventListener("tf:action-error", function (e) {

@@ -734,5 +734,8 @@
   "account.case_failed": "No se ha podido enviar. Inténtalo de nuevo.",
   "account.get_help": "Obtener ayuda con este pedido",
   "account.help_title": "¿Cómo podemos ayudarte?",
-  "account.help_note": "Cuéntanos qué ocurre. La tienda responde aquí y por email."
+  "account.help_note": "Cuéntanos qué ocurre. La tienda responde aquí y por email.",
+  "account.not_confirmed": "Sin confirmar",
+  "account.confirm_phone": "Confirma tu número de móvil",
+  "account.confirm_text": "{{ contact }} aún no está confirmado. Te enviaremos un código."
 }

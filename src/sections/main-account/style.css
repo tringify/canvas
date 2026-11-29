@@ -210,3 +210,4 @@
   .cv-case-help { display: grid; gap: 12px; }
   .cv-case-help > summary { list-style: none; width: fit-content; cursor: pointer; }
   .cv-case-help > summary::-webkit-details-marker { display: none; }
+  .cv-ac__unv { display: inline-flex; align-items: center; margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text); border: 1px solid var(--text); white-space: nowrap; }

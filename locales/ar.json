@@ -785,5 +785,8 @@
   "account.case_failed": "لم يتم الإرسال. حاول مرة أخرى.",
   "account.get_help": "الحصول على مساعدة بشأن هذا الطلب",
   "account.help_title": "كيف يمكننا المساعدة؟",
-  "account.help_note": "أخبرنا بالمشكلة. سيرد المتجر هنا وعبر البريد الإلكتروني."
+  "account.help_note": "أخبرنا بالمشكلة. سيرد المتجر هنا وعبر البريد الإلكتروني.",
+  "account.not_confirmed": "غير مؤكد",
+  "account.confirm_phone": "أكّد رقم هاتفك المحمول",
+  "account.confirm_text": "‏{{ contact }} غير مؤكد بعد. سنرسل إليه رمزًا."
 }
