@@ -40,21 +40,23 @@
     <p class="cv-notice cv-toast cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %} {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
     {%- if form_error and form_error.message != blank -%}<p class="cv-notice cv-toast cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %} cv-notice--error" role="alert" data-cv-toast-error>{{ form_error.message }}</p>{%- endif -%}
 
-    <div class="cv-ac__layout" data-cv-tabs>
+    {%- assign cv_sec = customer.account_section | default: 'orders' -%}
+    <div class="cv-ac__layout is-tabbed">
     <nav class="cv-ac__nav" aria-label="{{ 'account.title' | t }}">
-      <a class="cv-ac__tab" data-native href="{{ routes.account_url }}#orders" data-cv-tab="orders">{{ 'account.orders' | t }}{%- comment -%} The list's own count: customer.orders_count counts paid orders, not the orders listed here. {%- endcomment -%}{%- assign cv_orders_all = customer.orders.statuses.first.count | default: 0 -%}{% if cv_orders_all > 0 %} <span class="cv-ac__count">{{ cv_orders_all }}</span>{% endif %}</a>
-      <a class="cv-ac__tab" data-native href="{{ routes.account_url }}#gift-cards" data-cv-tab="gift-cards">{{ 'account.gift_cards' | t }}</a>
-      {%- if customer.store_credit -%}<a class="cv-ac__tab" data-native href="{{ routes.account_url }}#store-credit" data-cv-tab="store-credit">{{ 'account.store_credit' | t }}</a>{%- endif -%}
-      <a class="cv-ac__tab" data-native href="{{ routes.account_url }}#addresses" data-cv-tab="addresses">{{ 'account.addresses' | t }}</a>
-      <a class="cv-ac__tab" data-native href="{{ routes.account_url }}#profile" data-cv-tab="profile">{{ 'account.profile' | t }}</a>
+      <a class="cv-ac__tab{% if cv_sec == 'orders' or cv_sec == 'order' %} is-on{% endif %}" href="{{ routes.account_orders_url }}"{% if cv_sec == 'orders' or cv_sec == 'order' %} aria-current="page"{% endif %}>{{ 'account.orders' | t }}{%- comment -%} The list's own count: customer.orders_count counts paid orders, not the orders listed here. {%- endcomment -%}{%- assign cv_orders_all = customer.orders.statuses.first.count | default: 0 -%}{% if cv_orders_all > 0 %} <span class="cv-ac__count">{{ cv_orders_all }}</span>{% endif %}</a>
+      <a class="cv-ac__tab{% if cv_sec == 'gift_cards' %} is-on{% endif %}" href="{{ routes.account_gift_cards_url }}"{% if cv_sec == 'gift_cards' %} aria-current="page"{% endif %}>{{ 'account.gift_cards' | t }}</a>
+      {%- if customer.store_credit -%}<a class="cv-ac__tab{% if cv_sec == 'store_credit' %} is-on{% endif %}" href="{{ routes.account_store_credit_url }}"{% if cv_sec == 'store_credit' %} aria-current="page"{% endif %}>{{ 'account.store_credit' | t }}</a>{%- endif -%}
+      <a class="cv-ac__tab{% if cv_sec == 'addresses' %} is-on{% endif %}" href="{{ routes.account_addresses_url }}"{% if cv_sec == 'addresses' %} aria-current="page"{% endif %}>{{ 'account.addresses' | t }}</a>
+      <a class="cv-ac__tab{% if cv_sec == 'details' %} is-on{% endif %}" href="{{ routes.account_details_url }}"{% if cv_sec == 'details' %} aria-current="page"{% endif %}>{{ 'account.profile' | t }}</a>
+      <a class="cv-ac__tab{% if cv_sec == 'cases' or cv_sec == 'case' %} is-on{% endif %}" href="{{ routes.account_cases_url }}"{% if cv_sec == 'cases' or cv_sec == 'case' %} aria-current="page"{% endif %}>{{ 'account.cases' | t }}</a>
       {%- if customer_settings.wishlist_enabled -%}<a class="cv-ac__tab" data-native href="{{ routes.wishlist_url }}">{{ 'header.wishlist' | t }}</a>{%- endif -%}
     </nav>
     <div class="cv-ac__main">
 
-    {%- if customer.order -%}
+    {%- if cv_sec == 'order' and customer.order -%}
       {%- assign o = customer.order -%}
       <article class="cv-ac__panel" data-cv-panel="orders">
-        <a class="cv-btn cv-btn--link cv-btn--plain cv-ac__back" href="{{ routes.account_url }}#orders"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ 'account.all_orders' | t }}</a>
+        <a class="cv-btn cv-btn--link cv-btn--plain cv-ac__back" href="{{ routes.account_orders_url }}"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ 'account.all_orders' | t }}</a>
         <div class="cv-ac__ohead">
           <h2 class="cv-h3">{{ 'account.order' | t: number: o.order_number }}</h2>
           <span class="cv-badge">{{ o.status_name | default: o.fulfillment_status_display }}</span>
@@ -147,8 +149,19 @@
             <button class="cv-btn cv-btn--outline cv-btn--sm" type="submit" data-cv-confirm="{{ 'account.cancel_confirm' | t }}">{{ 'account.cancel_order' | t }}</button>
           {% endform %}
         {%- endif -%}
+        {%- comment -%} Get help with this order: opens a help request (case) about it, or adds to the open one, through the Shopper API. {%- endcomment -%}
+        <details class="cv-case-help">
+          <summary class="cv-btn cv-btn--outline cv-btn--sm">{{ 'account.get_help' | t }}</summary>
+          <form class="cv-case-form" data-cv-case-open data-order="{{ o.id }}" data-cases="{{ routes.account_cases_url }}" data-login="{{ routes.login_url }}" data-failed="{{ 'account.case_failed' | t | escape }}" novalidate>
+            <label class="cv-field"><span class="cv-label">{{ 'account.help_title' | t }}</span>
+              <textarea class="cv-input" name="body" rows="4" maxlength="5000" required dir="auto"></textarea></label>
+            <p class="cv-muted">{{ 'account.help_note' | t }}</p>
+            <p class="cv-notice cv-notice--error" role="alert" data-cv-case-err hidden></p>
+            <div><button class="cv-btn" type="submit">{{ 'account.case_send' | t }}</button></div>
+          </form>
+        </details>
       </article>
-    {%- else -%}
+    {%- elsif cv_sec == 'orders' -%}
       <section class="cv-ac__panel" data-cv-panel="orders">
         <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.orders' | t }}</h2>
           {%- assign cv_orders_total = customer.orders.total | default: 0 -%}
@@ -160,7 +173,7 @@
           {%- endif -%}
         </div>
         {%- if customer.orders.statuses.size > 1 -%}
-          <div class="cv-ac__chips">{%- for s in customer.orders.statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}#orders">{{ s.name }} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div>
+          <div class="cv-ac__chips">{%- for s in customer.orders.statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}">{{ s.name }} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div>
         {%- endif -%}
         {%- if customer.orders.items.size > 0 -%}
           <div class="cv-ac__table" role="table">
@@ -177,9 +190,9 @@
           {%- assign cv_orders_pages = customer.orders.pages | default: 0 -%}
           {%- if cv_orders_pages > 1 -%}
             <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
-              {%- if customer.orders.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.prev_url }}#orders">{{ 'general.previous' | t }}</a>{%- endif -%}
+              {%- if customer.orders.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.prev_url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
               <span class="cv-muted">{{ 'general.page_of' | t: page: customer.orders.page, pages: customer.orders.pages }}</span>
-              {%- if customer.orders.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.next_url }}#orders">{{ 'general.next' | t }}</a>{%- endif -%}
+              {%- if customer.orders.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
             </nav>
           {%- endif -%}
         {%- elsif customer.orders.active -%}
@@ -191,6 +204,7 @@
     {%- endif -%}
     {%- comment -%} My Gift Cards: received cards carry their code (print it only when it is not null) and balance; sent cards carry only the
 recipient and how delivery went. Print the platform's labels as given. Paging is a cursor: next_url and first_url are ready-made. {%- endcomment -%}
+    {%- if cv_sec == 'gift_cards' -%}
     {%- assign gcs = customer.gift_cards -%}
     <section class="cv-ac__panel" data-cv-panel="gift-cards"{% if gcs.active %} data-cv-open{% endif %}>
       <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.gift_cards' | t }}</h2></div>
@@ -222,17 +236,18 @@ recipient and how delivery went. Print the platform's labels as given. Paging is
         </ul>
         {%- if gcs.next_url != blank or gcs.active -%}
           <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
-            {%- if gcs.active and gcs.first_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ gcs.first_url }}#gift-cards">{{ 'general.first' | t }}</a>{%- endif -%}
-            {%- if gcs.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ gcs.next_url }}#gift-cards">{{ 'general.next' | t }}</a>{%- endif -%}
+            {%- if gcs.active and gcs.first_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ gcs.first_url }}">{{ 'general.first' | t }}</a>{%- endif -%}
+            {%- if gcs.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ gcs.next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
           </nav>
         {%- endif -%}
       {%- else -%}
         <div class="cv-ac__empty"><p class="cv-muted">{{ 'account.no_gift_cards' | t }}</p></div>
       {%- endif -%}
     </section>
+    {%- endif -%}
     {%- comment -%} Store Credit: null when the store has Store Credit off or the shopper has none, so the tab and panel show only when there is
 a balance to spend. The balance is formatted by the platform. {%- endcomment -%}
-    {%- if customer.store_credit -%}
+    {%- if cv_sec == 'store_credit' and customer.store_credit -%}
       <section class="cv-ac__panel" data-cv-panel="store-credit">
         <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.store_credit' | t }}</h2></div>
         <div class="cv-ac__gc">
@@ -262,9 +277,9 @@ a balance to spend. The balance is formatted by the platform. {%- endcomment -%}
             {%- assign cv_sc_pages = cv_sc.history_pages | default: 1 -%}
             {%- if cv_sc_pages > 1 -%}
               <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
-                {%- if cv_sc.history_prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_sc.history_prev_url }}#store-credit">{{ 'general.previous' | t }}</a>{%- endif -%}
+                {%- if cv_sc.history_prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_sc.history_prev_url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
                 <span class="cv-muted">{{ 'general.page_of' | t: page: cv_sc.history_page, pages: cv_sc_pages }}</span>
-                {%- if cv_sc.history_next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_sc.history_next_url }}#store-credit">{{ 'general.next' | t }}</a>{%- endif -%}
+                {%- if cv_sc.history_next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_sc.history_next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
               </nav>
             {%- endif -%}
           </div>
@@ -273,6 +288,7 @@ a balance to spend. The balance is formatted by the platform. {%- endcomment -%}
     {%- endif -%}
     <div class="cv-app-blocks">{%- blocks -%}</div>
 
+    {%- if cv_sec == 'addresses' -%}
     {%- assign af = customer.address_form -%}
     <section class="cv-ac__panel" data-cv-panel="addresses">
       <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.addresses' | t }}</h2>
@@ -379,7 +395,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
         </details>
       </div>
       {%- if customer.addresses.types.size > 0 -%}
-        <div class="cv-ac__chips">{%- for t in customer.addresses.types -%}{%- assign cv_tv = t.value | default: 'all' -%}<a class="cv-ac__chip{% if t.selected %} is-on{% endif %}" href="{{ t.url }}#addresses">{{ 'account.addr_' | append: cv_tv | t }}</a>{%- endfor -%}</div>
+        <div class="cv-ac__chips">{%- for t in customer.addresses.types -%}{%- assign cv_tv = t.value | default: 'all' -%}<a class="cv-ac__chip{% if t.selected %} is-on{% endif %}" href="{{ t.url }}">{{ 'account.addr_' | append: cv_tv | t }}</a>{%- endfor -%}</div>
       {%- endif -%}
       {%- if customer.addresses.items.size > 0 -%}
         <div class="cv-ac__agrid">
@@ -502,16 +518,18 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
         {%- assign cv_addr_pages = customer.addresses.pages | default: 0 -%}
         {%- if cv_addr_pages > 1 -%}
           <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
-            {%- if customer.addresses.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.addresses.prev_url }}#addresses">{{ 'general.previous' | t }}</a>{%- endif -%}
+            {%- if customer.addresses.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.addresses.prev_url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
             <span class="cv-muted">{{ 'general.page_of' | t: page: customer.addresses.page, pages: customer.addresses.pages }}</span>
-            {%- if customer.addresses.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.addresses.next_url }}#addresses">{{ 'general.next' | t }}</a>{%- endif -%}
+            {%- if customer.addresses.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.addresses.next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
           </nav>
         {%- endif -%}
       {%- else -%}
         <p class="cv-muted">{{ 'account.no_addresses' | t }}</p>
       {%- endif -%}
     </section>
+    {%- endif -%}
 
+    {%- if cv_sec == 'details' -%}
     <section class="cv-ac__panel" data-cv-panel="profile">
       <h2 class="cv-h3">{{ 'account.profile' | t }}</h2>
       {% form 'profile_update', class: 'cv-ac__pform' %}
@@ -599,6 +617,65 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       {%- endif -%}
       {%- if customer_settings.privacy_request_url != blank -%}<p class="cv-ac__privacy"><a class="cv-tbtn" href="{{ customer_settings.privacy_request_url }}">{{ 'account.privacy_request' | t }}</a></p>{%- endif -%}
     </section>
+    {%- endif -%}
+    {%- comment -%} Help requests (cases): the list, and one case with its messages and a reply box. Statuses are worded here, never shown raw. {%- endcomment -%}
+    {%- if cv_sec == 'cases' -%}
+    <section class="cv-ac__panel" data-cv-panel="cases">
+      <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.cases' | t }}</h2></div>
+      {%- if customer.cases.items.size > 0 -%}
+        <ul class="cv-cases" role="list">
+          {%- for c in customer.cases.items -%}
+            <li><a class="cv-cases__row" href="{{ c.url }}">
+              <span class="cv-cases__top"><span class="cv-cases__ref">{{ c.reference }}</span><span class="cv-case-state cv-case-state--{{ c.status }}">{{ 'account.case_' | append: c.status | t }}</span></span>
+              <strong class="cv-cases__subj" dir="auto">{{ c.subject }}</strong>
+              {%- if c.preview != blank -%}<span class="cv-muted cv-cases__prev" dir="auto">{{ c.preview }}</span>{%- endif -%}
+              <span class="cv-muted cv-cases__meta">{%- if c.order_number != blank -%}<span>{{ 'account.case_order' | t: number: c.order_number }}</span><span class="cv-dot" aria-hidden="true">·</span>{%- endif -%}<span>{{ 'account.case_updated' | t: date: c.updated_at }}</span></span>
+            </a></li>
+          {%- endfor -%}
+        </ul>
+        {%- if customer.cases.prev_url != blank or customer.cases.next_url != blank -%}
+          <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
+            {%- if customer.cases.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.cases.prev_url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+            <span class="cv-muted">{{ 'general.page_of' | t: page: customer.cases.page, pages: customer.cases.pages }}</span>
+            {%- if customer.cases.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.cases.next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <div class="cv-ac__empty"><p class="cv-muted">{{ 'account.cases_none' | t }}</p><a class="cv-btn" href="{{ routes.account_orders_url }}">{{ 'account.orders' | t }}</a></div>
+      {%- endif -%}
+    </section>
+    {%- endif -%}
+    {%- if cv_sec == 'case' -%}
+    {%- assign cs = customer.case -%}
+    <section class="cv-ac__panel" data-cv-panel="case">
+      <a class="cv-btn cv-btn--link cv-btn--plain cv-ac__back" href="{{ routes.account_cases_url }}"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ 'account.all_cases' | t }}</a>
+      {%- if cs -%}
+        <div class="cv-case-head">
+          <p class="cv-cases__top"><span class="cv-cases__ref">{{ cs.reference }}</span><span class="cv-case-state cv-case-state--{{ cs.status }}">{{ 'account.case_' | append: cs.status | t }}</span></p>
+          <h2 class="cv-h3" dir="auto">{{ cs.subject }}</h2>
+          <p class="cv-muted"><span>{{ 'account.case_opened' | t: date: cs.created_at }}</span>{%- for co in cs.orders -%}<span class="cv-dot" aria-hidden="true">·</span><a href="{{ co.url }}">{{ 'account.case_order' | t: number: co.number }}</a>{%- endfor -%}</p>
+        </div>
+        <ol class="cv-case-thread" role="list">
+          {%- for m in cs.messages -%}
+            <li class="cv-case-msg cv-case-msg--{{ m.author_kind }}">
+              <p class="cv-case-msg__by"><span>{%- if m.author_kind == 'shopper' -%}{{ 'account.case_you' | t }}{%- elsif m.author_name != blank -%}{{ m.author_name }}{%- else -%}{{ shop.name }}{%- endif -%}</span><span class="cv-dot" aria-hidden="true">·</span><span class="cv-muted">{{ m.created_at }}</span></p>
+              <p class="cv-case-msg__body" dir="auto">{{ m.body }}</p>
+            </li>
+          {%- endfor -%}
+        </ol>
+        {%- if cs.can_reply -%}
+          <form class="cv-case-form" data-cv-case-reply data-url="{{ cs.reply_url }}" data-login="{{ routes.login_url }}" data-failed="{{ 'account.case_failed' | t | escape }}" novalidate>
+            <label class="cv-field"><span class="cv-label">{%- if cs.status == 'solved' -%}{{ 'account.case_reopen' | t }}{%- else -%}{{ 'account.case_reply' | t }}{%- endif -%}</span>
+              <textarea class="cv-input" name="body" rows="4" maxlength="{{ cs.body_max_length | default: 5000 }}" required dir="auto"></textarea></label>
+            <p class="cv-notice cv-notice--error" role="alert" data-cv-case-err hidden></p>
+            <div><button class="cv-btn" type="submit">{{ 'account.case_send' | t }}</button></div>
+          </form>
+        {%- endif -%}
+      {%- else -%}
+        <div class="cv-ac__empty"><p class="cv-muted">{{ 'account.case_missing' | t }}</p></div>
+      {%- endif -%}
+    </section>
+    {%- endif -%}
     </div>
     </div>
     {%- endif -%}
@@ -641,28 +718,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   function all() { document.querySelectorAll("[data-cv-bday]").forEach(setup); }
   all();
   document.addEventListener("tf:section-rendered", all);
-})();
-</script>
-<script>
-(function () {
-  if (window.__cvAcTabs) return; window.__cvAcTabs = true;
-  function show() {
-    var root = document.querySelector("[data-cv-tabs]"); if (!root) return;
-    var want = (location.hash || "").slice(1), tabs = root.querySelectorAll("[data-cv-tab]"), names = [];
-    tabs.forEach(function (t) { names.push(t.getAttribute("data-cv-tab")); });
-    if (names.indexOf(want) < 0) { var open = root.querySelector("[data-cv-open]"); want = open ? open.getAttribute("data-cv-panel") : names[0]; }
-    root.classList.add("is-tabbed");
-    tabs.forEach(function (t) { var on = t.getAttribute("data-cv-tab") === want; t.classList.toggle("is-on", on); if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
-    root.querySelectorAll("[data-cv-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-cv-panel") !== want; });
-  }
-  show();
-  addEventListener("hashchange", show);
-  // The account section re-renders after each change and after a soft navigation; keep the open tab.
-  document.addEventListener("tf:section-rendered", show);
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-cv-tab]"); if (!t) return;
-    e.preventDefault(); history.replaceState(null, "", "#" + t.getAttribute("data-cv-tab")); show();
-  });
 })();
 </script>
 <script>
@@ -1057,3 +1112,32 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 </script>
 {%- comment -%}/partial:phone-script{%- endcomment -%}
 {%- endif -%}
+<script>
+(function () {
+  if (window.__cvCases) return; window.__cvCases = 1;
+  function say(f, t) { var e = f.querySelector("[data-cv-case-err]"); if (e) { e.textContent = t || ""; e.hidden = !t; } }
+  function send(f, url, data, done) {
+    var b = f.querySelector("button[type=submit]");
+    if (!data.body) { f.elements.body.focus(); return; }
+    say(f, ""); b.disabled = true;
+    fetch(url, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error((j.error && j.error.message) || ""); e.status = r.status; throw e; } return j; }); })
+      .then(done, function (e) {
+        if (e.status === 401) { location.assign(f.getAttribute("data-login") + "?return_url=" + encodeURIComponent(location.pathname)); return; }
+        say(f, e.message || f.getAttribute("data-failed")); b.disabled = false;
+      });
+  }
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.matches) return;
+    if (f.matches("[data-cv-case-open]")) {
+      e.preventDefault();
+      send(f, "/api/shop/2026-11/cases", { order_id: f.getAttribute("data-order"), body: f.elements.body.value.trim() }, function (r) {
+        var c = (r && r.case) || r || {}; location.assign(c.url || (f.getAttribute("data-cases") + "/" + c.number));
+      });
+    } else if (f.matches("[data-cv-case-reply]")) {
+      e.preventDefault();
+      send(f, f.getAttribute("data-url"), { body: f.elements.body.value.trim() }, function () { location.reload(); });
+    }
+  });
+})();
+</script>
