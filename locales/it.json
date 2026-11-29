@@ -734,5 +734,8 @@
   "account.case_failed": "Non è andato a buon fine. Riprova.",
   "account.get_help": "Ricevi assistenza per questo ordine",
   "account.help_title": "Come possiamo aiutarti?",
-  "account.help_note": "Raccontaci cosa non va. Il negozio risponde qui e via email."
+  "account.help_note": "Raccontaci cosa non va. Il negozio risponde qui e via email.",
+  "account.not_confirmed": "Non confermato",
+  "account.confirm_phone": "Conferma il tuo numero di cellulare",
+  "account.confirm_text": "{{ contact }} non è ancora confermato. Ti invieremo un codice."
 }

@@ -734,5 +734,8 @@
   "account.case_failed": "यह नहीं भेजा जा सका। कृपया फिर से कोशिश करें।",
   "account.get_help": "इस ऑर्डर पर मदद लें",
   "account.help_title": "हम कैसे मदद कर सकते हैं?",
-  "account.help_note": "बताएं क्या गड़बड़ है। स्टोर यहीं और ईमेल पर जवाब देगा।"
+  "account.help_note": "बताएं क्या गड़बड़ है। स्टोर यहीं और ईमेल पर जवाब देगा।",
+  "account.not_confirmed": "पुष्टि नहीं हुई",
+  "account.confirm_phone": "अपना मोबाइल नंबर कन्फ़र्म करें",
+  "account.confirm_text": "{{ contact }} की अभी पुष्टि नहीं हुई है। हम उस पर एक कोड भेजेंगे।"
 }
