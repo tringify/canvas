@@ -357,7 +357,7 @@
         {%- endif -%}
       {%- when 'powered_by' -%}
         {%- if b.settings.show_powered_by != false -%}
-        {{ b._editor_block_open }}<a class="cv-ft__part cv-ft__powered" href="https://tringify.com" target="_blank" rel="noopener">{{ 'footer.powered_by' | t }}</a>{{ b._editor_block_close }}
+        {{ b._editor_block_open }}<a class="cv-ft__part cv-ft__powered" href="https://tringify.com?utm_source=powered_by&amp;utm_medium=storefront&amp;utm_campaign=footer" target="_blank" rel="noopener">{{ 'footer.powered_by' | t }}</a>{{ b._editor_block_close }}
         {%- endif -%}
     {%- endcase -%}
   {%- endfor -%}
