@@ -4,7 +4,8 @@
   "ctx_needs": [
     "routes",
     "csrf_token",
-    "design_mode", "shopping"
+    "design_mode", "shopping",
+    "shop.checkout_enabled"
   ],
   "settings": [
     {
