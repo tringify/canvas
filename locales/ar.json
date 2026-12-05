@@ -788,5 +788,8 @@
   "account.help_note": "أخبرنا بالمشكلة. سيرد المتجر هنا وعبر البريد الإلكتروني.",
   "account.not_confirmed": "غير مؤكد",
   "account.confirm_phone": "أكّد رقم هاتفك المحمول",
-  "account.confirm_text": "‏{{ contact }} غير مؤكد بعد. سنرسل إليه رمزًا."
+  "account.confirm_text": "‏{{ contact }} غير مؤكد بعد. سنرسل إليه رمزًا.",
+  "products.price_on_request": "السعر عند الطلب",
+  "products.enquiry_title": "استفسر عن هذا المنتج",
+  "products.enquiry_send": "إرسال الاستفسار"
 }

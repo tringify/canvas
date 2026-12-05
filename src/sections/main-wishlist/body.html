@@ -113,6 +113,8 @@
       {%- if cv_wl.available_for_sale == false -%}{%- assign cv_sold = true -%}{%- assign cv_sold_label = cv_wl.availability_reason_label | default: cv_sold_label -%}{%- endif -%}
       {%- if cv_wl.variant_id and cv_p.selected_variant.id != cv_wl.variant_id -%}{%- assign cv_low_status = '' -%}{%- endif -%}
     {%- endif -%}
+    {%- comment -%} Price on request: the card says so where the price goes, not as a sold-out badge. {%- endcomment -%}
+    {%- assign cv_por = false -%}{%- if cv_p.purchase_state == 'on_request' -%}{%- assign cv_por = true -%}{%- assign cv_sold = false -%}{%- endif -%}
     {%- assign cv_low = false -%}
     {%- if cv_stock_on and cv_sold == false and cv_low_status == 'low_stock' -%}{%- assign cv_low = true -%}{%- endif -%}
     {%- if cv_sold or cv_low or cv_sale -%}
@@ -223,7 +225,9 @@
     <p class="cv-card__price cv-price"{% if cv_inline %} aria-live="polite"{% endif %}>
       {%- if cv_inline -%}<span data-cv-pick-price hidden></span>{%- endif -%}
       <span class="cv-card__price-base" data-cv-pick-base>
-      {%- if cv_range -%}
+      {%- if cv_por -%}
+        <span>{{ 'products.price_on_request' | t }}</span>
+      {%- elsif cv_range -%}
         <span><span class="cv-muted">{{ 'products.from' | t }}</span> {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
       {%- elsif cv_sale -%}
         <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
