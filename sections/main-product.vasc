@@ -1575,6 +1575,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {%- assign cv_sku = cv_show.sku | default: product.sku -%}
             {%- if cv_sku != blank -%}{{ b._editor_block_open }}<p class="cv-muted cv-pdp__sku">{{ 'products.sku' | t }}: {{ cv_sku }}</p>{{ b._editor_block_close }}{%- endif -%}
           {%- when 'availability' -%}
+            {%- comment -%} Price on request has no stock line: the buy box says what to do. {%- endcomment -%}
+            {%- unless cv_por -%}
             {%- assign cv_ps = cv_buy.purchase_state | default: product.purchase_state -%}
             {{ b._editor_block_open }}
             <p class="cv-pdp__stock{% if cv_buy.available_for_sale %} is-ok{% endif %}">
@@ -1593,6 +1595,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
               {%- else -%}{{ cv_so }}{%- endif -%}
             </p>
             {{ b._editor_block_close }}
+            {%- endunless -%}
           {%- when 'share' -%}
             {{ b._editor_block_open }}
             <button class="cv-btn cv-btn--link cv-btn--plain cv-pdp__share" type="button" data-cv-share data-title="{{ product.title | escape }}" data-copied="{{ 'general.link_copied' | t }}">
