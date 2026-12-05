@@ -462,7 +462,7 @@
       </div>
       <button class="cv-story__nav cv-story__nav--prev" type="button" data-cv-story-step="-1"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span class="cv-sr">{{ 'general.previous' | t }}</span></button>
       <button class="cv-story__nav cv-story__nav--next" type="button" data-cv-story-step="1"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="cv-sr">{{ 'general.next' | t }}</span></button>
-      <div class="cv-story__added" data-cv-story-added role="status" aria-live="polite" data-label="{{ 'cart.added' | t }}" data-view="{{ 'cart.view_cart' | t }}" data-cart="{{ routes.cart_url }}"></div>
+      {%- if shop.checkout_enabled != false -%}<div class="cv-story__added" data-cv-story-added role="status" aria-live="polite" data-label="{{ 'cart.added' | t }}" data-view="{{ 'cart.view_cart' | t }}" data-cart="{{ routes.cart_url }}"></div>{%- endif -%}
       {%- assign cv_j = 0 -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
@@ -736,7 +736,8 @@
     "routes",
     "csrf_token",
     "design_mode",
-    "shopping"
+    "shopping",
+    "shop.checkout_enabled"
   ],
   "settings": [
     {
