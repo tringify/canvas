@@ -737,5 +737,8 @@
   "account.help_note": "告訴我們發生什麼事。商店會在這裡和透過電子郵件回覆。",
   "account.not_confirmed": "未確認",
   "account.confirm_phone": "確認你的手機號碼",
-  "account.confirm_text": "{{ contact }} 尚未確認。我們會傳送驗證碼給它。"
+  "account.confirm_text": "{{ contact }} 尚未確認。我們會傳送驗證碼給它。",
+  "products.price_on_request": "價格請洽詢",
+  "products.enquiry_title": "詢問此商品",
+  "products.enquiry_send": "送出詢問"
 }

@@ -750,5 +750,8 @@
   "account.help_note": "ספרו לנו מה הבעיה. החנות תשיב כאן ובאימייל.",
   "account.not_confirmed": "לא אומת",
   "account.confirm_phone": "אמתו את מספר הנייד שלכם",
-  "account.confirm_text": "{{ contact }} עדיין לא אומת. נשלח אליו קוד."
+  "account.confirm_text": "{{ contact }} עדיין לא אומת. נשלח אליו קוד.",
+  "products.price_on_request": "מחיר לפי בקשה",
+  "products.enquiry_title": "שאלו על המוצר הזה",
+  "products.enquiry_send": "שליחת פנייה"
 }
