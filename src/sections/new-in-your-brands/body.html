@@ -200,7 +200,7 @@
     <p class="cv-card__price cv-price"{% if cv_inline %} aria-live="polite"{% endif %}>
       {%- if cv_inline -%}<span data-cv-pick-price hidden></span>{%- endif -%}
       <span class="cv-card__price-base" data-cv-pick-base>
-      {%- if cv_por -%}
+      {%- if cv_por and cv_cur == blank -%}
         <span>{{ 'products.price_on_request' | t }}</span>
       {%- elsif cv_range -%}
         <span><span class="cv-muted">{{ 'products.from' | t }}</span> {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
