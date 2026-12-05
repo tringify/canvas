@@ -764,6 +764,8 @@
             {%- endif -%}
           {%- when 'cart' -%}
             {%- if b.settings.show == false -%}{%- continue -%}{%- endif -%}
+            {%- comment -%} An enquiries-only storefront has no cart. {%- endcomment -%}
+            {%- if shop.checkout_enabled == false -%}{%- continue -%}{%- endif -%}
             {{ b._editor_block_open }}
             <a class="cv-hd__icon cv-hd__cart" href="{{ routes.cart_url }}" data-cv-cart-link data-cart-type="{{ theme.settings.cart_type }}">
               <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>

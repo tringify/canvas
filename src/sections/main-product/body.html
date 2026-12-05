@@ -177,7 +177,7 @@
           {%- when 'price' -%}
             {{ b._editor_block_open }}
             <div class="cv-pdp__price-wrap">
-              {%- if cv_por -%}
+              {%- if cv_por and cv_price == blank -%}
               <p class="cv-pdp__price cv-price"><span>{{ 'products.price_on_request' | t }}</span></p>
               {%- elsif cv_price -%}
               <p class="cv-pdp__price cv-price">
