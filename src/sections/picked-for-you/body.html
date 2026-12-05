@@ -126,7 +126,10 @@
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
   cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label, cv_unavail and cv_tz. {%- endcomment -%}
-    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
+    {%- comment -%} Price on request: the button opens the product page, where the shopper sends an enquiry. {%- endcomment -%}
+    {%- if cv_p.purchase_state == 'on_request' and cv_wl == nil and cv_add_wide -%}
+      <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}"><span class="cv-card__add-label">{{ 'products.enquiry_title' | t }}</span></a>
+    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -267,7 +270,10 @@
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
   cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label, cv_unavail and cv_tz. {%- endcomment -%}
-    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
+    {%- comment -%} Price on request: the button opens the product page, where the shopper sends an enquiry. {%- endcomment -%}
+    {%- if cv_p.purchase_state == 'on_request' and cv_wl == nil and cv_add_wide -%}
+      <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}"><span class="cv-card__add-label">{{ 'products.enquiry_title' | t }}</span></a>
+    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
