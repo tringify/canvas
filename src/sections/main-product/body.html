@@ -4,6 +4,8 @@
 {%- assign cv_buy = product -%}
 {%- if cv_sel -%}{%- assign cv_buy = cv_sel -%}{%- endif -%}
 {%- assign cv_can_buy = cv_buy.available_for_sale -%}
+{%- comment -%} Price on request (purchase_state on_request): no price and no buying; the buy box sends an enquiry about the product instead. {%- endcomment -%}
+{%- assign cv_por = false -%}{%- if product.purchase_state == 'on_request' -%}{%- assign cv_por = true -%}{%- assign cv_can_buy = false -%}{%- endif -%}
 {%- assign cv_needs_choice = false -%}
 {%- if product.gift_only -%}{%- assign cv_can_buy = false -%}{%- endif -%}
 {%- if product.options.size > 0 and product.selection_complete == false -%}{%- assign cv_can_buy = false -%}{%- assign cv_needs_choice = true -%}{%- endif -%}
@@ -175,7 +177,9 @@
           {%- when 'price' -%}
             {{ b._editor_block_open }}
             <div class="cv-pdp__price-wrap">
-              {%- if cv_price -%}
+              {%- if cv_por -%}
+              <p class="cv-pdp__price cv-price"><span>{{ 'products.price_on_request' | t }}</span></p>
+              {%- elsif cv_price -%}
               <p class="cv-pdp__price cv-price">
                 {%- if cv_price.on_sale -%}
                   <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
@@ -311,7 +315,20 @@
           {%- when 'buy_buttons' -%}
             {{ b._editor_block_open }}
             <div class="cv-pdp__buy">
-              {%- if cv_can_buy -%}
+              {%- if cv_por -%}
+                <div class="cv-enquiry" data-cv-notice-host>
+                  <p class="cv-enquiry__title">{{ 'products.enquiry_title' | t }}</p>
+                  <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+                  {% form 'contact_submit', class: 'cv-enquiry__form' %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+                    <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="name" autocomplete="name" maxlength="{{ forms.contact.name.max_length | default: 100 }}"></label>
+                    <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }} *</span><input class="cv-input" type="email" name="email" required autocomplete="email" maxlength="{{ forms.contact.email.max_length | default: 254 }}" value="{{ customer.email }}"></label>
+                    <label class="cv-field"><span class="cv-label">{{ 'forms.message' | t }} *</span><textarea class="cv-input" name="body" required rows="4" maxlength="{{ forms.contact.body.max_length | default: 5000 }}"></textarea></label>
+                    <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <button class="cv-btn cv-btn--block" type="submit">{{ 'products.enquiry_send' | t }}</button>
+                  {% endform %}
+                </div>
+              {%- elsif cv_can_buy -%}
                 {% form 'cart_add', class: 'cv-pdp__form' %}
                   <input type="hidden" name="product_id" value="{{ product.id }}">
                   {%- if cv_sel -%}<input type="hidden" name="variant_id" value="{{ cv_sel.id }}">{%- endif -%}
@@ -890,7 +907,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     section exactly as a pick on the page does, and values read sold out as the page's do. The section re-renders for each variant, so the
     bar and the sheet always show the variant on screen. The quick view takes only the info column, never the bar. {%- endcomment -%}
   {%- assign cv_sb = nil -%}
-  {%- if settings.sticky_add_to_cart != false and product.gift_only != true -%}
+  {%- if settings.sticky_add_to_cart != false and product.gift_only != true and product.purchase_state != 'on_request' -%}
     {%- for b in settings.blocks -%}{%- if b.type == 'buy_buttons' and b.disabled != true -%}{%- assign cv_sb = b -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- endif -%}
   {%- if cv_sb -%}

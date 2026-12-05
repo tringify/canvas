@@ -236,6 +236,10 @@
   .cv-pdp__tab[open] .cv-pdp__mark::after { transform: rotate(0deg); }
   .cv-pdp__tab-a { padding-bottom: 20px; color: var(--text-muted); }
   .cv-pdp__giftonly { margin: 0; padding: 14px 18px; font-size: 14px; background: var(--cv-soft); border-radius: 14px; }
+  .cv-enquiry { display: grid; gap: 12px; }
+  .cv-enquiry__title { margin: 0; font-size: 15px; font-weight: 600; }
+  .cv-enquiry__form { display: grid; gap: 12px; }
+  .cv-enquiry .cv-hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; }
   .cv-pdp__stock { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--text-muted); }
   .cv-pdp__dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--text) 30%, transparent); }
   .cv-pdp__stock.is-ok .cv-pdp__dot { background: var(--status-in-stock); box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-in-stock) 18%, transparent); }

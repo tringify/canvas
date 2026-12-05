@@ -738,5 +738,8 @@
   "account.help_note": "Dites-nous ce qui ne va pas. La boutique répond ici et par e-mail.",
   "account.not_confirmed": "Non confirmé",
   "account.confirm_phone": "Confirmez votre numéro de mobile",
-  "account.confirm_text": "{{ contact }} n'est pas encore confirmé. Nous y enverrons un code."
+  "account.confirm_text": "{{ contact }} n'est pas encore confirmé. Nous y enverrons un code.",
+  "products.price_on_request": "Prix sur demande",
+  "products.enquiry_title": "Renseignez-vous sur ce produit",
+  "products.enquiry_send": "Envoyer la demande"
 }

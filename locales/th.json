@@ -737,5 +737,8 @@
   "account.help_note": "บอกเราว่าเกิดอะไรขึ้น ร้านค้าจะตอบกลับที่นี่และทางอีเมล",
   "account.not_confirmed": "ยังไม่ยืนยัน",
   "account.confirm_phone": "ยืนยันหมายเลขโทรศัพท์มือถือของคุณ",
-  "account.confirm_text": "{{ contact }} ยังไม่ได้ยืนยัน เราจะส่งรหัสไปให้"
+  "account.confirm_text": "{{ contact }} ยังไม่ได้ยืนยัน เราจะส่งรหัสไปให้",
+  "products.price_on_request": "สอบถามราคา",
+  "products.enquiry_title": "สอบถามเกี่ยวกับสินค้านี้",
+  "products.enquiry_send": "ส่งคำถาม"
 }

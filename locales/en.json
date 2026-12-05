@@ -737,5 +737,8 @@
   "account.help_note": "Tell us what's wrong. The store replies here and by email.",
   "account.not_confirmed": "Not confirmed",
   "account.confirm_phone": "Confirm your mobile number",
-  "account.confirm_text": "{{ contact }} isn't confirmed yet. We'll send it a code."
+  "account.confirm_text": "{{ contact }} isn't confirmed yet. We'll send it a code.",
+  "products.price_on_request": "Price on request",
+  "products.enquiry_title": "Ask about this product",
+  "products.enquiry_send": "Send enquiry"
 }
