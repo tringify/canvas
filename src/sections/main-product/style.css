@@ -496,3 +496,5 @@
   .cv-phone__none:empty { display: none; }
   @media (prefers-reduced-motion: no-preference) { .cv-phone__pop:not([hidden]) { animation: cv-phone-in 0.18s ease-out; } @keyframes cv-phone-in { from { opacity: 0; transform: translateY(-4px); } } }
 /* /partial:phone */
+
+  .cv-pdp__low { margin: 4px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }

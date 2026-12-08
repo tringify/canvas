@@ -723,5 +723,7 @@
   "fieldLabel.posts_per_page": "Articles par page",
   "fieldLabel.comments_per_page": "Commentaires par page",
   "fieldLabel.cards_follow_filters": "Les cartes affichent la variante filtrée",
-  "fieldInfo.cards_follow_filters": "Quand un client filtre par une option, chaque carte montre la variante correspondante : sa photo et son prix. Désactivé : les cartes montrent toujours le produit dans son ensemble."
+  "fieldInfo.cards_follow_filters": "Quand un client filtre par une option, chaque carte montre la variante correspondante : sa photo et son prix. Désactivé : les cartes montrent toujours le produit dans son ensemble.",
+  "fieldLabel.lowest_30d": "Afficher le prix le plus bas des 30 derniers jours",
+  "fieldLabel.shipping_per_item": "Afficher le prix de livraison par article"
 }

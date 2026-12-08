@@ -723,5 +723,7 @@
   "fieldLabel.posts_per_page": "Entradas por página",
   "fieldLabel.comments_per_page": "Comentarios por página",
   "fieldLabel.cards_follow_filters": "Las tarjetas muestran la variante filtrada",
-  "fieldInfo.cards_follow_filters": "Cuando alguien filtra por una opción, cada tarjeta muestra la variante que coincide: su foto y su precio. Desactivado: las tarjetas siempre muestran el producto en conjunto."
+  "fieldInfo.cards_follow_filters": "Cuando alguien filtra por una opción, cada tarjeta muestra la variante que coincide: su foto y su precio. Desactivado: las tarjetas siempre muestran el producto en conjunto.",
+  "fieldLabel.lowest_30d": "Mostrar el precio más bajo de los últimos 30 días",
+  "fieldLabel.shipping_per_item": "Mostrar el precio de envío por artículo"
 }

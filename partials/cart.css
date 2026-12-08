@@ -26,7 +26,8 @@
   .cv-line__gift-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
   .cv-line__gift-msg { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; white-space: pre-line; }
   .cv-line__gift .cv-icon { width: 14px; height: 14px; flex: none; margin-top: 2px; }
-  .cv-line__total { margin: 0; font-size: 15px; white-space: nowrap; }
+  .cv-line__total { margin: 0; font-size: 15px; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .cv-line__total .cv-price__was { font-size: 13px; }
   .cv-line__warn { margin: 0; font-size: 13px; color: var(--accent); }
   .cv-line__notify { font-size: 14px; }
   .cv-line__notify > summary { list-style: none; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

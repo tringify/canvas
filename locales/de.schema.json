@@ -723,5 +723,7 @@
   "fieldLabel.posts_per_page": "Beiträge pro Seite",
   "fieldLabel.comments_per_page": "Kommentare pro Seite",
   "fieldLabel.cards_follow_filters": "Karten zeigen die gefilterte Variante",
-  "fieldInfo.cards_follow_filters": "Filtert jemand nach einer Option, zeigt jede Karte die passende Variante: ihr Foto und ihren Preis. Aus: Karten zeigen immer das Produkt als Ganzes."
+  "fieldInfo.cards_follow_filters": "Filtert jemand nach einer Option, zeigt jede Karte die passende Variante: ihr Foto und ihren Preis. Aus: Karten zeigen immer das Produkt als Ganzes.",
+  "fieldLabel.lowest_30d": "Niedrigsten Preis der letzten 30 Tage anzeigen",
+  "fieldLabel.shipping_per_item": "Versandpreis pro Artikel anzeigen"
 }

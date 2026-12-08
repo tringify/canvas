@@ -723,5 +723,7 @@
   "fieldLabel.posts_per_page": "Posts per page",
   "fieldLabel.comments_per_page": "Comments per page",
   "fieldLabel.cards_follow_filters": "Cards show the filtered variant",
-  "fieldInfo.cards_follow_filters": "When a shopper filters by an option, each card shows the matching variant: its photo and price. Off: cards always show the product as a whole."
+  "fieldInfo.cards_follow_filters": "When a shopper filters by an option, each card shows the matching variant: its photo and price. Off: cards always show the product as a whole.",
+  "fieldLabel.lowest_30d": "Show lowest price in the last 30 days",
+  "fieldLabel.shipping_per_item": "Show shipping price per item"
 }

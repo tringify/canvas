@@ -250,18 +250,9 @@
   .cv-ac__chip { padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; }
   .cv-ac__chip.is-on { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
   .cv-ac__chip.is-on .cv-muted { color: inherit; opacity: 0.7; }
-  .cv-ac__table { display: grid; border-top: 1px solid var(--border); }
-  .cv-ac__row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; padding: 14px 0; font-size: 15px; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); }
-  a.cv-ac__row:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
-  .cv-ac__row--head { font-size: 13px; color: var(--text-muted); }
-  @media (max-width: 599px) { .cv-ac__row { grid-template-columns: 1fr auto; } .cv-ac__row > :nth-child(2), .cv-ac__row > :nth-child(3) { display: none; } }
   .cv-ac__empty { display: grid; gap: 14px; justify-items: start; }
   .cv-ac__back { justify-self: start; text-decoration: none; }
-  /* Order number and status share a line; the date sits under them. */
-  .cv-ac__ohead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
   .cv-ac__ohead h2 { margin: 0; }
-  .cv-ac__ohead .cv-badge { justify-self: end; }
-  .cv-ac__ohead p { grid-column: 1 / -1; margin: 4px 0 0; }
   .cv-ac__rf { font-size: 13px !important; color: var(--text-muted); padding-inline-start: 12px; }
   .cv-ac__rf dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .cv-ac__rfstate { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
@@ -270,9 +261,6 @@
   .cv-ac__ship { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--cv-radius, 0px); }
   .cv-ac__ship p { margin: 0; }
   .cv-ac__events { display: grid; gap: 6px; margin: 0; padding-inline-start: 18px; font-size: 14px; }
-  .cv-ac__items { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-  .cv-ac__item { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .cv-ac__item p { margin: 0; font-size: 14px; }
   .cv-ac__iname { font-weight: 500; }
   .cv-ac__thumb { width: 64px; height: 64px; }
   .cv-ac__totals { display: grid; gap: 8px; max-width: 420px; margin: 0 0 0 auto; width: 100%; }
@@ -283,7 +271,6 @@
   .cv-ac__addrs { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .cv-ac__addrs address, .cv-ac__acard address { font-style: normal; line-height: 1.6; color: var(--text-muted); }
   .cv-ac__addrs h3 { margin-bottom: 8px; }
-  .cv-ac__cancel { justify-self: start; }
   .cv-ac__add > summary, .cv-ac__edit > summary { list-style: none; cursor: pointer; }
   .cv-ac__add > summary::-webkit-details-marker, .cv-ac__edit > summary::-webkit-details-marker { display: none; }
   /* Add address: the button sits on the heading's row; open, the form takes the full width below it. */
@@ -432,6 +419,83 @@
   .cv-case-help > summary { list-style: none; width: fit-content; cursor: pointer; }
   .cv-case-help > summary::-webkit-details-marker { display: none; }
   .cv-ac__unv { display: inline-flex; align-items: center; margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text); border: 1px solid var(--text); white-space: nowrap; }
+  /* Order list: a table on wide screens, one card per order on phones with the headers as labels. */
+  .cv-ac__search { flex: 1 1 100%; max-width: none; }
+  .cv-ac__frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .cv-ac__flabel { font-size: 13px; color: var(--text-muted); min-width: 64px; }
+  .cv-ac__otable, .cv-ac__ltable { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cv-ac__otable th, .cv-ac__otable td, .cv-ac__ltable th, .cv-ac__ltable td { padding: 14px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); font-weight: normal; }
+  .cv-ac__otable thead th, .cv-ac__ltable thead th { padding-block: 10px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .cv-ac__otable :is(th, td):first-child, .cv-ac__ltable :is(th, td):first-child { padding-inline-start: 0; }
+  .cv-ac__otable :is(th, td):last-child, .cv-ac__ltable :is(th, td):last-child { padding-inline-end: 0; }
+  .cv-ac__otable .is-num, .cv-ac__ltable .is-num { text-align: end; white-space: nowrap; }
+  .cv-ac__otable tbody tr { position: relative; }
+  .cv-ac__otable tbody tr:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
+  .cv-ac__olink { display: grid; gap: 2px; color: var(--text); text-decoration: none; }
+  .cv-ac__olink::after { content: ""; position: absolute; inset: 0; }
+  .cv-ac__olink span { font-size: 13px; }
+  .cv-ac__otable td > span:first-child { display: block; }
+  .cv-ac__after { display: inline-block; margin-top: 4px; padding: 1px 8px; font-size: 12px; border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
+  .cv-ac__states .cv-ac__after { margin: 0 0 0 8px; }
+  .cv-ac__pnums { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .cv-ac__pnums :is(a, span) { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 6px; color: var(--text); text-decoration: none; border-radius: 999px; }
+  .cv-ac__pnums a:hover { background: var(--cv-soft); }
+  .cv-ac__pnums .is-on { color: var(--btn-text); background: var(--btn); }
+  @media (min-width: 600px) { .cv-ac__pat--narrow { display: none; } }
+  @media (max-width: 599px) {
+    .cv-ac__pnums { display: none; }
+    .cv-ac__otable thead, .cv-ac__ltable thead { display: none; }
+    .cv-ac__otable, .cv-ac__otable tbody, .cv-ac__otable tr, .cv-ac__ltable, .cv-ac__ltable tbody, .cv-ac__ltable tr { display: block; }
+    .cv-ac__otable tr, .cv-ac__ltable tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .cv-ac__otable :is(th, td), .cv-ac__ltable :is(th, td) { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0 !important; border: 0; text-align: end; }
+    .cv-ac__otable th[scope="row"], .cv-ac__ltable th[scope="row"] { display: block; text-align: start; padding-bottom: 8px !important; }
+    .cv-ac__otable td::before, .cv-ac__ltable td::before { content: attr(data-label); color: var(--text-muted); font-size: 13px; text-align: start; }
+    .cv-ac__otable td > span:first-child { display: inline; }
+  }
+  /* Order page: the head, three statuses, then the order and its shipments side by side from 900px. */
+  .cv-ac__ohead { display: grid; gap: 16px; }
+  .cv-ac__ohead h2 { margin: 0; }
+  .cv-ac__ohead p { margin: 4px 0 0; }
+  .cv-ac__states { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0; }
+  .cv-ac__states div { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--cv-radius, 0px); }
+  .cv-ac__states dt { font-size: 13px; color: var(--text-muted); }
+  .cv-ac__states dd { margin: 4px 0 0; font-weight: 500; }
+  .cv-ac__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-ac__acts:empty { display: none; }
+  .cv-ac__howback { margin: 0; font-size: 14px; }
+  .cv-ac__ogrid { display: grid; gap: 28px; align-items: start; }
+  .cv-ac__omain, .cv-ac__oside { display: grid; gap: 20px; min-width: 0; }
+  @media (min-width: 900px) { .cv-ac__ogrid--two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  @media (max-width: 899px) { .cv-ac__oside { order: -1; } }
+  .cv-ac__lcell { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .cv-ac__ltext p { margin: 0; font-size: 14px; }
+  .cv-ac__ltable small { display: block; font-size: 12px; color: var(--text-muted); }
+  .cv-ac__ltotal { font-weight: 500; }
+  .cv-ac__gift { margin-top: 4px !important; }
+  .cv-ac__design { display: flex; align-items: center; gap: 8px; margin: 8px 0 0 !important; }
+  .cv-ac__design img { width: 44px; height: 44px; object-fit: contain; border: 1px solid var(--border); border-radius: 8px; }
+  .cv-ac__sub { font-size: 13px !important; color: var(--text-muted); padding-inline-start: 12px; }
+  .cv-ac__sub dt small { display: block; font-size: 12px; }
+  .cv-ac__payhead { margin: 8px 0 0; }
+  .cv-ac__pay { margin-top: 0; }
+  .cv-ac__ship.is-off { opacity: 0.6; }
+  .cv-ac__ship--wait { border-style: dashed; }
+  .cv-ac__shiptop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .cv-ac__shipid { display: block; font-size: 12px; }
+  .cv-ac__pcode { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--cv-soft); border-radius: var(--cv-radius, 0px); }
+  .cv-ac__pcode strong { letter-spacing: 0.08em; }
+  .cv-ac__fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: pointer; font-size: 14px; color: var(--text-muted); }
+  .cv-ac__fold > summary::-webkit-details-marker { display: none; }
+  .cv-ac__fold[open] > summary .cv-icon { transform: rotate(180deg); }
+  .cv-ac__fold[open] > summary { margin-bottom: 10px; }
+  .cv-ac__pitems { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .cv-ac__pitems li { display: flex; justify-content: space-between; gap: 12px; }
+  .cv-ac__marks { display: grid; gap: 4px; margin: 10px 0 0; font-size: 13px; }
+  .cv-ac__marks div { display: flex; justify-content: space-between; gap: 12px; }
+  .cv-ac__marks :is(dt, dd) { margin: 0; }
+  .cv-ac__marks dt { color: var(--text-muted); }
+  .cv-ac__events { margin-top: 10px; }
+  .cv-ac__events li span { display: block; font-size: 12px; }
 </style>
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 <section data-cv-notice-host data-tf-refresh="main-account" data-tf-soft-nav="main-account" data-tf-soft-nav-scroll="keep" class="cv cv-section cv-ac tf-scheme-{{ settings.color_scheme }}">
@@ -513,97 +577,31 @@
       <article class="cv-ac__panel" data-cv-panel="orders">
         <a class="cv-btn cv-btn--link cv-btn--plain cv-ac__back" href="{{ routes.account_orders_url }}"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ 'account.all_orders' | t }}</a>
         <div class="cv-ac__ohead">
-          <h2 class="cv-h3">{{ 'account.order' | t: number: o.order_number }}</h2>
-          <span class="cv-badge">{{ o.status_name | default: o.fulfillment_status_display }}</span>
-          {%- if o.created_at != blank -%}<p class="cv-muted">{{ o.created_at | date: 'medium' }}</p>{%- endif -%}
-        </div>
-        {%- for f in o.fulfillments -%}
-          <div class="cv-ac__ship">
-            <p><strong>{{ f.status_display }}</strong>{% if f.carrier != blank %} · {{ f.carrier }}{% endif %}{% if f.tracking_number != blank %} · {{ f.tracking_number }}{% endif %}</p>
-            {%- if f.tracking_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ f.tracking_url }}" target="_blank" rel="noopener">{{ 'account.track' | t }}</a>{%- endif -%}
-            {%- if f.events.size > 0 -%}
-              <ol class="cv-ac__events">{%- for ev in f.events -%}<li><span class="cv-muted">{{ ev.happened_at_display }}</span> {{ ev.status_display }}{% if ev.location != blank %} · {{ ev.location }}{% endif %}</li>{%- endfor -%}</ol>
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
-        <ul class="cv-ac__items" role="list">
-          {%- for item in o.items -%}
-            {%- assign cv_si = item.series.index | default: 1 -%}{%- if cv_si > 1 -%}{%- continue -%}{%- endif -%}
-            <li class="cv-ac__item">
-              <span class="cv-ac__thumb cv-media">{%- if item.proof_image_url != blank and item.series == nil -%}<img class="cv-ac__proof" src="{{ item.proof_image_url }}" alt="" loading="lazy">{%- elsif item.image_url != blank -%}<img src="{{ item.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}</span>
-              <div><p class="cv-ac__iname">{{ item.title }}</p>
-                {%- if item.variant_title != blank -%}<p class="cv-muted">{{ item.variant_title }}</p>{%- endif -%}
-                {%- if item.series -%}<p class="cv-muted">{{ 'cart.group_count' | t: count: item.series.count, quantity: item.series.quantity }}</p>
-                {%- else -%}<p class="cv-muted">{{ item.unit_price | money: isolate: true, trim_zeros: cv_tz }} × {{ item.quantity }}</p>{%- endif -%}
-                {%- assign cv_rq = item.refunded_quantity | default: 0 -%}{%- assign cv_fq = item.fulfilled_quantity | default: 0 -%}
-                {%- if cv_rq > 0 or cv_fq > 0 and item.requires_shipping -%}
-                  <p class="cv-ac__istate">{%- if cv_fq > 0 and item.requires_shipping -%}<span>{{ 'account.item_shipped' | t: count: cv_fq, total: item.quantity }}</span>{%- endif -%}{%- if cv_rq > 0 -%}<span class="cv-ac__refund">{{ 'account.item_refunded' | t: count: cv_rq }}</span>{%- endif -%}</p>
-                {%- endif -%}
-                {%- if item.series -%}
-                  <ul class="cv-ac__proofs" role="list">
-                    {%- for m in o.items -%}{%- if m.series.key == item.series.key and m.proof_image_url != blank -%}<li class="cv-media"><img class="cv-ac__proof" src="{{ m.proof_image_url }}" alt="" loading="lazy"></li>{%- endif -%}{%- endfor -%}
-                  </ul>
-                {%- endif -%}
-                {%- comment -%} Order links: an app's page for the line (downloads, a proof). A series shows each link once. {%- endcomment -%}
-                {%- assign cv_nl = 0 -%}
-                {%- for m in o.items -%}{%- if m.id == item.id or item.series and m.series.key == item.series.key -%}{%- assign cv_nl = cv_nl | plus: m.links.size -%}{%- endif -%}{%- endfor -%}
-                {%- if cv_nl > 0 -%}
-                  <div class="cv-ac__links">
-                    {%- assign cv_ls = '|' -%}
-                    {%- for m in o.items -%}{%- if m.id == item.id or item.series and m.series.key == item.series.key -%}
-                      {%- for l in m.links -%}{%- assign cv_lk = '|' | append: l.label | append: '|' -%}{%- unless cv_ls contains cv_lk -%}{%- assign cv_ls = cv_ls | append: l.label | append: '|' -%}
-                        <a class="cv-btn cv-btn--outline cv-btn--sm cv-ac__link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-                      {%- endunless -%}{%- endfor -%}
-                    {%- endif -%}{%- endfor -%}
-                  </div>
-                {%- endif -%}
-              </div>
-              <p class="cv-ac__iprice">{% if item.series %}{{ item.series.subtotal | money: isolate: true, trim_zeros: cv_tz }}{% else %}{{ item.total | money: isolate: true, trim_zeros: cv_tz }}{%- for t in item.tax_lines -%}<span class="cv-ac__taxline">{{ t.name }} {{ t.rate }}% {{ t.amount | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endfor -%}{% endif %}</p>
-            </li>
-          {%- endfor -%}
-        </ul>
-        {%- assign pr = o.pricing -%}
-        <dl class="cv-ac__totals">
-          <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ pr.subtotal | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
-          {%- for d in pr.discounts -%}<div><dt>{{ d.name | default: d.code }}</dt><dd>−{{ d.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
-          {%- if pr.shipping.has_amount or pr.shipping.is_free -%}<div><dt>{{ 'account.shipping' | t }}{% if pr.shipping.name != blank %} · {{ pr.shipping.name }}{% endif %}</dt><dd>{%- if pr.shipping.is_free -%}{{ 'account.shipping_free' | t }}{%- else -%}{{ pr.shipping.amount | money: isolate: true, trim_zeros: cv_tz }}{%- for t in pr.shipping.tax_lines -%}<span class="cv-ac__taxline">{{ t.name }} {{ t.rate }}% {{ t.amount | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endfor -%}{%- endif -%}</dd></div>{%- endif -%}
-          {%- for fee in pr.checkout_fees -%}<div><dt>{{ fee.name }}</dt><dd>{{ fee.amount | money: isolate: true, trim_zeros: cv_tz }}{%- for t in fee.tax_lines -%}<span class="cv-ac__taxline">{{ t.name }} {{ t.rate }}% {{ t.amount | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endfor -%}</dd></div>{%- endfor -%}
-          {%- if pr.cod.has_amount -%}<div><dt>{{ 'account.cod_fee' | t }}</dt><dd>{{ pr.cod.amount | money: isolate: true, trim_zeros: cv_tz }}{%- for t in pr.cod.tax_lines -%}<span class="cv-ac__taxline">{{ t.name }} {{ t.rate }}% {{ t.amount | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endfor -%}</dd></div>{%- endif -%}
-          {%- if pr.duty and pr.duty.has_amount -%}<div><dt>{{ 'account.duties' | t }}</dt><dd>{{ pr.duty.total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-          {%- if pr.tax and pr.tax.has_tax -%}
-            {%- if pr.tax.lines.size > 0 -%}
-              {%- for t in pr.tax.lines -%}<div><dt>{% if pr.tax.included %}{{ 'account.tax_included' | t }}{% else %}{{ 'account.tax' | t }}{% endif %} · {{ t.name }} {{ t.rate }}%</dt><dd>{{ t.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
-            {%- else -%}<div><dt>{% if pr.tax.included %}{{ 'account.tax_included' | t }}{% else %}{{ 'account.tax' | t }}{% endif %}</dt><dd>{{ pr.tax.total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-          {%- endif -%}
-          <div class="cv-ac__grand"><dt>{{ 'cart.total' | t }}</dt><dd>{{ pr.grand_total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
-        </dl>
-        {%- comment -%} Who pays import duties: the platform's statement below the total, never a charge. {%- endcomment -%}
-        {%- if pr.duty.note != blank -%}<p class="cv-ac__dutynote">{{ pr.duty.note }}</p>{%- endif -%}
-        {%- assign pay = o.payment -%}
-        {%- if pay -%}
-          <h3 class="cv-h4 cv-ac__payhead">{{ 'account.payment' | t }}</h3>
-          <dl class="cv-ac__totals cv-ac__pay">
-            {%- if pay.has_store_credit -%}<div><dt>{{ 'account.store_credit' | t }}</dt><dd>{{ pay.store_credit | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-            {%- if pay.has_gift_card -%}<div><dt>{{ 'account.gift_card' | t }}</dt><dd>{{ pay.gift_card | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-            {%- if pay.has_paid or pay.has_due == false -%}<div><dt>{{ 'account.paid' | t }}</dt><dd>{{ pay.paid | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-            {%- if pay.has_refunded -%}<div><dt>{{ 'account.refunded' | t }}</dt><dd>{{ pay.refunded | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-            {%- comment -%} Each refund: where it went back to, and whether it is done. {%- endcomment -%}
-            {%- for rf in pay.refunds -%}<div class="cv-ac__rf"><dt>{{ rf.label }} <span class="cv-ac__rfstate is-{{ rf.status }}">{%- if rf.status == 'completed' -%}{{ 'account.refund_completed' | t }}{%- elsif rf.status == 'failed' -%}{{ 'account.refund_failed' | t }}{%- else -%}{{ 'account.refund_pending' | t }}{%- endif -%}</span></dt><dd>{{ rf.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
-            {%- if pay.has_due -%}<div class="cv-ac__grand"><dt>{% if pay.due_on_delivery %}{{ 'account.due_on_delivery' | t }}{% elsif pay.due_at_pickup %}{{ 'account.due_at_pickup' | t }}{% else %}{{ 'account.due' | t }}{% endif %}</dt><dd>{{ pay.due | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+          <div><h2 class="cv-h3">{{ 'account.order' | t: number: o.order_number }}</h2>{%- if o.created_at != blank -%}<p class="cv-muted">{{ o.created_at | date: 'medium' }}</p>{%- endif -%}</div>
+          {%- comment -%} The order's three statuses, each in the shopper's language: the order, its payment, its shipping (or pickup).
+            Under them, one note on what is happening after the sale: a delivery issue, a parcel coming back, a return or exchange, a reshipment. {%- endcomment -%}
+          {%- assign cv_ak = '' -%}{%- assign cv_rc = o.reship_count | default: 0 -%}
+          {%- if o.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}
+          {%- elsif o.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}
+          {%- elsif o.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}
+          {%- elsif o.return_status != blank and o.return_status != 'cancelled' -%}{%- if o.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: o.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: o.return_status -%}{%- endif -%}
+          {%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}
+          <dl class="cv-ac__states">
+            <div><dt>{{ 'account.filter_status' | t }}</dt><dd>{{ o.status_name }}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</dd></div>
+            <div><dt>{{ 'account.filter_payment' | t }}</dt><dd>{{ o.financial_status_display }}</dd></div>
+            <div><dt>{% if o.pickup_location %}{{ 'account.state_pickup' | t }}{% else %}{{ 'account.state_shipping' | t }}{% endif %}</dt><dd>{{ o.fulfillment_status_display }}</dd></div>
           </dl>
-        {%- endif -%}
-        <div class="cv-ac__addrs">
-          {%- if o.shipping_address -%}<div><h3 class="cv-h4">{{ 'account.shipping_address' | t }}</h3>
-            <address>{{ o.shipping_address.first_name }} {{ o.shipping_address.last_name }}<br>{{ o.shipping_address.address1 }}{% if o.shipping_address.address2 != blank %}, {{ o.shipping_address.address2 }}{% endif %}<br>{{ o.shipping_address.city }} {{ o.shipping_address.province_name }} {{ o.shipping_address.postal_code }}<br>{{ o.shipping_address.country_name }}</address></div>{%- endif -%}
-          {%- if o.billing_address -%}<div><h3 class="cv-h4">{{ 'account.billing_address' | t }}</h3>
-            <address>{{ o.billing_address.first_name }} {{ o.billing_address.last_name }}<br>{{ o.billing_address.address1 }}{% if o.billing_address.address2 != blank %}, {{ o.billing_address.address2 }}{% endif %}<br>{{ o.billing_address.city }} {{ o.billing_address.province_name }} {{ o.billing_address.postal_code }}<br>{{ o.billing_address.country_name }}</address></div>{%- endif -%}
         </div>
-        {%- if o.can_cancel -%}
-          {% form 'order_cancel', class: 'cv-ac__cancel' %}
-            <input type="hidden" name="order_id" value="{{ o.id }}">
-            <button class="cv-btn cv-btn--outline cv-btn--sm" type="submit" data-cv-confirm="{{ 'account.cancel_confirm' | t }}">{{ 'account.cancel_order' | t }}</button>
-          {% endform %}
-        {%- endif -%}
+        {%- comment -%} The order's own actions, each only when the platform gives its address. {%- endcomment -%}
+        {%- assign cv_rt = false -%}{%- if o.allow_returns_portal and o.returns_url != blank -%}{%- assign cv_rt = true -%}{%- endif -%}
+        <div class="cv-ac__acts">
+          {%- if o.delivery_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.delivery_url }}">{{ 'account.fix_delivery' | t }}</a>{%- endif -%}
+          {%- if o.undelivered_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.undelivered_url }}">{{ 'account.undelivered_parcel' | t }}</a>{%- endif -%}
+          {%- if o.returned_shipment_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.returned_shipment_url }}">{{ 'account.returned_parcel' | t }}</a>{%- endif -%}
+          {%- if cv_rt -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.returns_url }}">{%- if o.return_status != blank and o.return_status != 'cancelled' -%}{%- if o.return_kind == 'exchange' -%}{{ 'account.view_exchange' | t }}{%- else -%}{{ 'account.view_return' | t }}{%- endif -%}{%- else -%}{{ 'account.request_return' | t }}{%- endif -%}</a>{%- endif -%}
+          {%- if o.cancel_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.cancel_url }}">{{ 'account.cancel_order' | t }}</a>{%- endif -%}
+        </div>
+        {%- if cv_rt and o.return_shipping_mode != blank -%}<p class="cv-muted cv-ac__howback">{{ 'account.return_mode_' | append: o.return_shipping_mode | t }}</p>{%- endif -%}
         {%- comment -%} Get help with this order: opens a help request (case) about it, or adds to the open one, through the Shopper API. {%- endcomment -%}
         <details class="cv-case-help">
           <summary class="cv-btn cv-btn--outline cv-btn--sm">{{ 'account.get_help' | t }}</summary>
@@ -615,39 +613,211 @@
             <div><button class="cv-btn" type="submit">{{ 'account.case_send' | t }}</button></div>
           </form>
         </details>
+        {%- comment -%} Two to one: the order on the wide side, its shipments on the narrow side; stacked below 900px with shipments first. {%- endcomment -%}
+        {%- assign cv_side = false -%}{%- if o.fulfillments.size > 0 or o.remaining.size > 0 -%}{%- assign cv_side = true -%}{%- endif -%}
+        <div class="cv-ac__ogrid{% if cv_side %} cv-ac__ogrid--two{% endif %}">
+          <div class="cv-ac__omain">
+            {%- comment -%} The lines as a table: the item (options, fulfilment, refunds, links, design), then quantity, unit price, discount,
+              tax and total in their own columns. Narrow widths show each line as a card with the column names as labels. {%- endcomment -%}
+            {%- capture cv_tax_h -%}{% if o.pricing.tax.included %}{{ 'account.tax_included' | t }}{% else %}{{ 'account.tax_added' | t }}{% endif %}{%- endcapture -%}
+            <table class="cv-ac__ltable">
+              <thead><tr><th scope="col">{{ 'account.col_item' | t }}</th><th scope="col" class="is-num">{{ 'account.col_qty' | t }}</th><th scope="col" class="is-num">{{ 'account.col_unit' | t }}</th><th scope="col" class="is-num">{{ 'account.discount' | t }}</th><th scope="col" class="is-num">{{ cv_tax_h }}</th><th scope="col" class="is-num">{{ 'cart.total' | t }}</th></tr></thead>
+              <tbody>
+              {%- for item in o.items -%}
+                {%- assign cv_si = item.series.index | default: 1 -%}{%- if cv_si > 1 -%}{%- continue -%}{%- endif -%}
+                <tr>
+                  <th scope="row"><div class="cv-ac__lcell">
+                    <span class="cv-ac__thumb cv-media">{%- if item.image_url != blank -%}<img src="{{ item.image_url | image_url: width: 200 }}" alt="" loading="lazy">{%- elsif item.proof_image_url != blank -%}<img class="cv-ac__proof" src="{{ item.proof_image_url }}" alt="" loading="lazy">{%- endif -%}</span>
+                    <div class="cv-ac__ltext">
+                      <p class="cv-ac__iname">{{ item.title }}</p>
+                      {%- if item.variant_title != blank -%}<p class="cv-muted">{{ item.variant_title }}</p>{%- endif -%}
+                      {%- for pp in item.property_list -%}<p class="cv-muted" dir="auto">{{ pp.name }}: {{ pp.display_value }}</p>{%- endfor -%}
+                      {%- assign cv_gr = item.gift_card_recipient -%}
+                      {%- if cv_gr -%}<p class="cv-muted cv-ac__gift" dir="auto">{{ 'cart.gift_for' | t: name: cv_gr.name }}{% if cv_gr.email != blank %} · {{ cv_gr.email }}{% endif %}{% if cv_gr.phone_display != blank %} · {{ cv_gr.phone_display }}{% endif %}{%- if cv_gr.message != blank -%}<br>{{ 'cart.gift_message' | t: message: cv_gr.message }}{%- endif -%}{%- if cv_gr.deliver_at_display != blank -%}<br>{{ 'cart.gift_send_on' | t: date: cv_gr.deliver_at_display }}{%- endif -%}</p>{%- endif -%}
+                      {%- if item.series -%}<p class="cv-muted">{{ 'cart.group_count' | t: count: item.series.count, quantity: item.series.quantity }}</p>{%- endif -%}
+                      <p class="cv-ac__istate"><span>{{ item.fulfillment_status_display }}{% if item.requires_shipping %} · {{ item.fulfilled_quantity }}/{{ item.quantity }}{% endif %}</span>{%- assign cv_rq = item.refunded_quantity | default: 0 -%}{%- if cv_rq > 0 -%}<span class="cv-ac__refund">{{ 'account.item_refunded' | t: count: cv_rq }}</span>{%- endif -%}</p>
+                      {%- comment -%} Order links: an app's page for the line (downloads, a proof). A series shows each link once. {%- endcomment -%}
+                      {%- assign cv_nl = 0 -%}
+                      {%- for m in o.items -%}{%- if m.id == item.id or item.series and m.series.key == item.series.key -%}{%- assign cv_nl = cv_nl | plus: m.links.size -%}{%- endif -%}{%- endfor -%}
+                      {%- if cv_nl > 0 -%}
+                        <div class="cv-ac__links">
+                          {%- assign cv_ls = '|' -%}
+                          {%- for m in o.items -%}{%- if m.id == item.id or item.series and m.series.key == item.series.key -%}
+                            {%- for l in m.links -%}{%- assign cv_lk = '|' | append: l.label | append: '|' -%}{%- unless cv_ls contains cv_lk -%}{%- assign cv_ls = cv_ls | append: l.label | append: '|' -%}
+                              <a class="cv-btn cv-btn--outline cv-btn--sm cv-ac__link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                            {%- endunless -%}{%- endfor -%}
+                          {%- endif -%}{%- endfor -%}
+                        </div>
+                      {%- endif -%}
+                      {%- if item.series -%}
+                        <ul class="cv-ac__proofs" role="list">
+                          {%- for m in o.items -%}{%- if m.series.key == item.series.key and m.proof_image_url != blank -%}<li class="cv-media"><img class="cv-ac__proof" src="{{ m.proof_image_url }}" alt="" loading="lazy"></li>{%- endif -%}{%- endfor -%}
+                        </ul>
+                      {%- elsif item.proof_image_url != blank and item.image_url != blank -%}
+                        <p class="cv-ac__design"><img src="{{ item.proof_image_url }}" alt="" loading="lazy"><span>{{ 'account.your_design' | t }}</span></p>
+                      {%- endif -%}
+                    </div>
+                  </div></th>
+                  <td class="is-num" data-label="{{ 'account.col_qty' | t }}"><span>{% if item.series %}{{ item.series.quantity }}{% else %}{{ item.quantity }}{% endif %}</span></td>
+                  <td class="is-num" data-label="{{ 'account.col_unit' | t }}"><span>{%- if item.series -%}—{%- else -%}{%- if item.compare_at_price -%}<s class="cv-muted">{{ item.compare_at_price | money: isolate: true, trim_zeros: cv_tz }}</s> {% endif -%}{{ item.unit_price | money: isolate: true, trim_zeros: cv_tz }}{%- endif -%}</span></td>
+                  <td class="is-num" data-label="{{ 'account.discount' | t }}"><span>{%- assign cv_da = item.discount_amount.amount | default: 0 | plus: 0 -%}{%- if cv_da > 0 and item.series == nil -%}−{{ item.discount_amount | money: isolate: true, trim_zeros: cv_tz }}{%- else -%}—{%- endif -%}</span></td>
+                  <td class="is-num" data-label="{{ cv_tax_h }}"><span>
+                    {%- if item.series -%}{%- if item.series.has_tax -%}{{ item.series.tax_amount | money: isolate: true, trim_zeros: cv_tz }}{%- else -%}—{%- endif -%}
+                    {%- elsif item.has_tax -%}{{ item.tax_amount | money: isolate: true, trim_zeros: cv_tz }}{%- for tl in item.tax_lines -%}<small>{{ tl.name }} {{ tl.rate }}%</small>{%- endfor -%}
+                    {%- else -%}—{%- endif -%}
+                  </span></td>
+                  <td class="is-num cv-ac__ltotal" data-label="{{ 'cart.total' | t }}"><span>{% if item.series %}{{ item.series.subtotal | money: isolate: true, trim_zeros: cv_tz }}{% else %}{{ item.total | money: isolate: true, trim_zeros: cv_tz }}{% endif %}</span></td>
+                </tr>
+              {%- endfor -%}
+              </tbody>
+            </table>
+            {%- comment -%} Totals as the platform gives them: a row shows only by its own flag, and no amount is worked out here. {%- endcomment -%}
+            {%- assign pr = o.pricing -%}{%- assign pay = o.payment -%}
+            <dl class="cv-ac__totals">
+              <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ pr.subtotal | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+              {%- assign cv_dt = pr.discount_total.amount | default: 0 | plus: 0 -%}{%- if cv_dt > 0 -%}{%- for d in pr.discounts -%}<div><dt>{{ d.name }}{% if d.code != blank and d.code != d.name %} ({{ d.code }}){% endif %}</dt><dd>−{{ d.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}{%- endif -%}
+              {%- if pr.shipping.is_free -%}<div><dt>{{ 'account.shipping' | t }}{% if pr.shipping.name != blank %} · {{ pr.shipping.name }}{% endif %}</dt><dd>{{ 'account.shipping_free' | t }}</dd></div>
+              {%- elsif pr.shipping.has_amount -%}<div><dt>{{ 'account.shipping' | t }}{% if pr.shipping.name != blank %} · {{ pr.shipping.name }}{% endif %}</dt><dd>{{ pr.shipping.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+              {%- if pr.duty.has_amount -%}<div><dt>{{ 'account.duties' | t }}</dt><dd>{{ pr.duty.total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+              {%- if pr.cod.has_amount -%}<div><dt>{{ 'account.cod_fee' | t }}</dt><dd>{{ pr.cod.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+              {%- if pr.checkout_fees.size > 0 -%}
+                <div><dt>{{ 'account.checkout_fees' | t }}</dt><dd>{{ pr.checkout_fee_total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+                {%- for fee in pr.checkout_fees -%}
+                  <div class="cv-ac__sub"><dt>{{ fee.name }}{%- if fee.calculation != blank -%}<small>{{ fee.calculation }}</small>{%- endif -%}{%- if fee.customer_text != blank -%}<small dir="auto">{{ fee.text_prompt }}: {{ fee.customer_text }}</small>{%- endif -%}</dt><dd>{{ fee.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+                {%- endfor -%}
+              {%- endif -%}
+              {%- if pr.tax.has_tax -%}
+                <div><dt>{% if pr.tax.included %}{{ 'account.tax_included' | t }}{% else %}{{ 'account.tax' | t }}{% endif %}</dt><dd>{{ pr.tax.total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+                {%- for tl in pr.tax.lines -%}<div class="cv-ac__sub"><dt>{{ tl.name }} {{ tl.rate }}%</dt><dd>{{ tl.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
+              {%- endif -%}
+              <div class="cv-ac__grand"><dt>{{ 'cart.total' | t }}</dt><dd>{{ pr.grand_total | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+              {%- comment -%} Who pays import duties: the platform's statement below the total, never a charge. {%- endcomment -%}
+              {%- if pr.duty.note != blank -%}<p class="cv-ac__dutynote" dir="auto">{{ pr.duty.note }}</p>{%- endif -%}
+              {%- comment -%} How it was paid, each row by its own flag: every gift card and Store Credit that paid, Paid, Refunded then Net, and what is still to pay. {%- endcomment -%}
+              {%- if pay -%}
+                {%- if o.tenders.size > 0 -%}
+                  {%- for td in o.tenders -%}<div><dt>{{ td.label }}</dt><dd>−{{ td.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
+                {%- else -%}
+                  {%- if pay.has_gift_card -%}<div><dt>{{ pay.gift_card_label | default: 'account.gift_card' | t }}</dt><dd>−{{ pay.gift_card | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                  {%- if pay.has_store_credit -%}<div><dt>{{ pay.store_credit_label | default: 'account.store_credit' | t }}</dt><dd>−{{ pay.store_credit | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                {%- endif -%}
+                {%- if pay.has_paid -%}<div><dt>{{ 'account.paid' | t }}</dt><dd>{{ pay.paid | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                {%- if pay.has_refunded -%}
+                  <div><dt>{{ 'account.refunded' | t }}</dt><dd>−{{ pay.refunded | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+                  <div class="cv-ac__grand"><dt>{{ 'account.net' | t }}</dt><dd>{{ pay.net | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
+                {%- endif -%}
+                {%- if pay.has_due -%}<div class="cv-ac__grand"><dt>{{ pay.due_label | default: 'account.due' | t }}</dt><dd>{{ pay.due | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+              {%- endif -%}
+            </dl>
+            {%- comment -%} Each refund: where it went back to, and whether it is done. {%- endcomment -%}
+            {%- if pay.refunds.size > 0 -%}
+              <h3 class="cv-h4 cv-ac__payhead">{{ 'account.refunds' | t }}</h3>
+              <dl class="cv-ac__totals cv-ac__pay">
+                {%- for rf in pay.refunds -%}<div class="cv-ac__rf"><dt>{{ rf.label }} <span class="cv-ac__rfstate is-{{ rf.status }}">{%- if rf.status == 'completed' -%}{{ 'account.refund_completed' | t }}{%- elsif rf.status == 'failed' -%}{{ 'account.refund_failed' | t }}{%- else -%}{{ 'account.refund_pending' | t }}{%- endif -%}</span>{%- if rf.created_at != blank -%}<small>{{ rf.created_at | date: 'medium' }}</small>{%- endif -%}</dt><dd>{{ rf.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
+              </dl>
+            {%- endif -%}
+            <div class="cv-ac__addrs">
+              {%- if o.pickup_location -%}{%- assign cv_pl = o.pickup_location -%}<div><h3 class="cv-h4">{{ 'account.state_pickup' | t }}</h3>
+                <address dir="auto"><strong>{{ cv_pl.name }}</strong>{%- for line in cv_pl.address_lines -%}<br>{{ line }}{%- endfor -%}{%- if cv_pl.phone_display != blank -%}<br><a href="tel:{{ cv_pl.phone }}">{{ cv_pl.phone_display }}</a>{%- endif -%}</address>
+                {%- if cv_pl.ready_in_label != blank -%}<p class="cv-muted">{{ cv_pl.ready_in_label }}</p>{%- endif -%}
+                {%- if cv_pl.hours != blank -%}<p class="cv-muted" dir="auto">{{ cv_pl.hours }}</p>{%- endif -%}
+                {%- if cv_pl.instructions != blank -%}<p class="cv-muted" dir="auto">{{ cv_pl.instructions }}</p>{%- endif -%}</div>
+              {%- elsif o.shipping_address -%}{%- assign cv_ad = o.shipping_address -%}<div><h3 class="cv-h4">{{ 'account.shipping_address' | t }}</h3>
+                <address>{{ cv_ad.first_name }} {{ cv_ad.last_name }}<br>{{ cv_ad.address1 }}{% if cv_ad.address2 != blank %}, {{ cv_ad.address2 }}{% endif %}<br>{{ cv_ad.city }} {{ cv_ad.province_name }} {{ cv_ad.postal_code }}<br>{{ cv_ad.country_name }}{% if cv_ad.phone_display != blank %}<br>{{ cv_ad.phone_display }}{% endif %}</address></div>{%- endif -%}
+              {%- if o.billing_address -%}{%- assign cv_ad = o.billing_address -%}<div><h3 class="cv-h4">{{ 'account.billing_address' | t }}</h3>
+                <address>{{ cv_ad.first_name }} {{ cv_ad.last_name }}<br>{{ cv_ad.address1 }}{% if cv_ad.address2 != blank %}, {{ cv_ad.address2 }}{% endif %}<br>{{ cv_ad.city }} {{ cv_ad.province_name }} {{ cv_ad.postal_code }}<br>{{ cv_ad.country_name }}{% if cv_ad.phone_display != blank %}<br>{{ cv_ad.phone_display }}{% endif %}</address></div>{%- endif -%}
+              {%- if o.contact.email != blank or o.contact.phone_display != blank -%}<div><h3 class="cv-h4">{{ 'account.contact' | t }}</h3>
+                <address>{%- if o.contact.email != blank -%}{{ o.contact.email }}{%- endif -%}{%- if o.contact.phone_display != blank -%}{% if o.contact.email != blank %}<br>{% endif %}{{ o.contact.phone_display }}{%- endif -%}</address></div>{%- endif -%}
+            </div>
+          </div>
+          {%- if cv_side -%}
+          <aside class="cv-ac__oside" aria-label="{{ 'account.shipments' | t }}">
+            {%- comment -%} One card per shipment, in the order given, cancelled ones last and muted; each lists its own items.
+              Its items, dates and timeline fold away (closed); the status, Track parcel and a pickup code stay in view. {%- endcomment -%}
+            {%- for cv_pass in (1..2) -%}
+              {%- for f in o.fulfillments -%}
+                {%- assign cv_x = false -%}{%- if f.status == 'cancelled' -%}{%- assign cv_x = true -%}{%- endif -%}
+                {%- if cv_pass == 1 and cv_x -%}{%- continue -%}{%- endif -%}{%- if cv_pass == 2 and cv_x == false -%}{%- continue -%}{%- endif -%}
+                <div class="cv-ac__ship{% if cv_x %} is-off{% endif %}">
+                  <div class="cv-ac__shiptop">
+                    <p><span class="cv-muted cv-ac__shipid">{{ f.display_id }}</span><strong>{{ f.status_display }}</strong>{% if f.carrier != blank %} · {{ f.carrier }}{% endif %}{% if f.tracking_number != blank %} · {{ f.tracking_number }}{% endif %}</p>
+                    {%- if f.tracking_url != blank and cv_x == false -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ f.tracking_url }}" target="_blank" rel="noopener">{{ 'account.track' | t }}</a>{%- endif -%}
+                  </div>
+                  {%- if f.status == 'ready_for_pickup' and f.pickup_code != blank -%}<p class="cv-ac__pcode"><span>{{ 'account.pickup_code' | t }}</span><strong>{{ f.pickup_code }}</strong></p>{%- endif -%}
+                  <details class="cv-ac__fold">
+                    <summary>{{ 'account.parcel_details' | t }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                    {%- if f.items.size > 0 -%}
+                      <ul class="cv-ac__pitems" role="list">{%- for fi in f.items -%}{%- for it in o.items -%}{%- if it.id == fi.order_item_id -%}<li><span dir="auto">{{ it.title }}{% if it.variant_title != blank %} <span class="cv-muted">{{ it.variant_title }}</span>{% endif %}</span><span class="cv-muted">× {{ fi.quantity }}</span></li>{%- endif -%}{%- endfor -%}{%- endfor -%}</ul>
+                    {%- endif -%}
+                    {%- if cv_x == false -%}
+                      <dl class="cv-ac__marks">
+                        {%- if f.shipped_at != blank -%}<div><dt>{{ 'account.shipped_on' | t }}</dt><dd>{{ f.shipped_at | date: 'medium' }}</dd></div>{%- endif -%}
+                        {%- if f.delivered_at != blank -%}<div><dt>{{ 'account.delivered_on' | t }}</dt><dd>{{ f.delivered_at | date: 'medium' }}</dd></div>{%- endif -%}
+                        {%- if f.ready_for_pickup_at != blank -%}<div><dt>{{ 'account.pk_ready' | t }}</dt><dd>{{ f.ready_for_pickup_at | date: 'medium' }}</dd></div>{%- endif -%}
+                        {%- if f.picked_up_at != blank -%}<div><dt>{{ 'account.pk_picked' | t }}</dt><dd>{{ f.picked_up_at | date: 'medium' }}</dd></div>{%- endif -%}
+                      </dl>
+                    {%- endif -%}
+                    {%- if f.events.size > 0 -%}
+                      <ol class="cv-ac__events">{%- for ev in f.events -%}<li><strong>{{ ev.status_display }}</strong>{%- if ev.description != blank -%} <span dir="auto">{{ ev.description }}</span>{%- endif -%}<span class="cv-muted">{{ ev.happened_at_display }}{% if ev.location != blank %} · {{ ev.location }}{% endif %}</span></li>{%- endfor -%}</ol>
+                    {%- endif -%}
+                  </details>
+                </div>
+              {%- endfor -%}
+            {%- endfor -%}
+            {%- if o.remaining.size > 0 -%}
+              <div class="cv-ac__ship cv-ac__ship--wait">
+                <p><strong>{% if o.pickup_location %}{{ 'account.not_ready' | t }}{% else %}{{ 'account.not_shipped' | t }}{% endif %}</strong></p>
+                <ul class="cv-ac__pitems" role="list">{%- for r in o.remaining -%}<li><span dir="auto">{{ r.title }}{% if r.variant_title != blank %} <span class="cv-muted">{{ r.variant_title }}</span>{% endif %}</span><span class="cv-muted">× {{ r.quantity }}</span></li>{%- endfor -%}</ul>
+              </div>
+            {%- endif -%}
+          </aside>
+          {%- endif -%}
+        </div>
       </article>
     {%- elsif cv_sec == 'orders' -%}
       <section class="cv-ac__panel" data-cv-panel="orders">
-        <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.orders' | t }}</h2>
-          {%- assign cv_orders_total = customer.orders.total | default: 0 -%}
-          {%- if cv_orders_total > 0 or customer.orders.active -%}
+        <div class="cv-ac__phead"><h2 class="cv-h3">{{ 'account.orders' | t }}</h2></div>
+        {%- assign cv_orders_total = customer.orders.total | default: 0 -%}
+        {%- if cv_orders_total > 0 or customer.orders.active -%}
           <form class="cv-ac__search" method="get" action="{{ customer.orders.search.action }}">
             {%- for h in customer.orders.search.hidden_fields -%}<input type="hidden" name="{{ h.name }}" value="{{ h.value }}">{%- endfor -%}
             <input class="cv-input" type="search" name="{{ customer.orders.search.query_param }}" value="{{ customer.orders.query }}" placeholder="{{ 'account.search_orders' | t }}" aria-label="{{ 'account.search_orders' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
           </form>
+          {%- comment -%} Two filters, each a row of chips: the order's status and its payment. The "all" entry has no slug. {%- endcomment -%}
+          {%- if customer.orders.statuses.size > 1 -%}
+            <div class="cv-ac__frow"><span class="cv-ac__flabel">{{ 'account.filter_status' | t }}</span><div class="cv-ac__chips">{%- for s in customer.orders.statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}" rel="nofollow"{% if s.selected %} aria-current="true"{% endif %}>{% if s.slug == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ s.name }}{% endif %} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div></div>
           {%- endif -%}
-        </div>
-        {%- if customer.orders.statuses.size > 1 -%}
-          <div class="cv-ac__chips">{%- for s in customer.orders.statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}">{{ s.name }} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div>
+          {%- if customer.orders.payment_statuses.size > 1 -%}
+            <div class="cv-ac__frow"><span class="cv-ac__flabel">{{ 'account.filter_payment' | t }}</span><div class="cv-ac__chips">{%- for s in customer.orders.payment_statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}" rel="nofollow"{% if s.selected %} aria-current="true"{% endif %}>{% if s.slug == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ s.name }}{% endif %} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div></div>
+          {%- endif -%}
         {%- endif -%}
         {%- if customer.orders.items.size > 0 -%}
-          <div class="cv-ac__table" role="table">
-            <div class="cv-ac__row cv-ac__row--head" role="row"><span role="columnheader">{{ 'account.order_col' | t }}</span><span role="columnheader">{{ 'account.date' | t }}</span><span role="columnheader">{{ 'account.status' | t }}</span><span role="columnheader">{{ 'cart.total' | t }}</span></div>
+          {%- comment -%} A table: the order (number, date, items), its three statuses, then the total. Under the order status, one note on
+            what is happening after the sale. The order cell's link covers the row; phones show each row as a card with the headers as labels. {%- endcomment -%}
+          <table class="cv-ac__otable">
+            <thead><tr><th scope="col">{{ 'account.col_order' | t }}</th><th scope="col">{{ 'account.filter_status' | t }}</th><th scope="col">{{ 'account.filter_payment' | t }}</th><th scope="col">{{ 'account.state_shipping' | t }}</th><th scope="col" class="is-num">{{ 'cart.total' | t }}</th></tr></thead>
+            <tbody>
             {%- for ord in customer.orders.items -%}
-              <a class="cv-ac__row" role="row" href="{{ routes.account_url }}/orders/{{ ord.id }}">
-                <span role="cell"><strong>{{ ord.order_number }}</strong></span>
-                <span role="cell" class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at | date: 'medium' }}{% endif %}</span>
-                <span role="cell">{{ ord.status_label.name | default: ord.fulfillment_status_display }}</span>
-                <span role="cell">{{ ord.total | money: isolate: true, trim_zeros: cv_tz }}</span>
-              </a>
+              <tr>
+                <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><strong>{{ ord.order_number }}</strong><span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at | date: 'medium' }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
+                <td data-label="{{ 'account.filter_status' | t }}"><span>{{ ord.status_label.name }}</span>{%- assign cv_ak = '' -%}{%- assign cv_rc = ord.reship_count | default: 0 -%}{%- if ord.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}{%- elsif ord.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}{%- elsif ord.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}{%- elsif ord.return_status != blank and ord.return_status != 'cancelled' -%}{%- if ord.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: ord.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: ord.return_status -%}{%- endif -%}{%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</td>
+                <td data-label="{{ 'account.filter_payment' | t }}"><span>{{ ord.financial_status_display }}</span></td>
+                <td data-label="{{ 'account.state_shipping' | t }}"><span>{{ ord.fulfillment_status_display }}</span></td>
+                <td class="is-num" data-label="{{ 'cart.total' | t }}"><span>{{ ord.total | money: isolate: true, trim_zeros: cv_tz }}</span></td>
+              </tr>
             {%- endfor -%}
-          </div>
+            </tbody>
+          </table>
           {%- assign cv_orders_pages = customer.orders.pages | default: 0 -%}
           {%- if cv_orders_pages > 1 -%}
-            <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
-              {%- if customer.orders.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.prev_url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
-              <span class="cv-muted">{{ 'general.page_of' | t: page: customer.orders.page, pages: customer.orders.pages }}</span>
-              {%- if customer.orders.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.next_url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+            <nav class="cv-pager cv-ac__pager" aria-label="{{ 'general.pagination' | t }}">
+              {%- if customer.orders.prev_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
+              {%- comment -%} Wide screens: the platform's short page window (a gap entry is an ellipsis). Phones: "Page 3 of 100". {%- endcomment -%}
+              <span class="cv-muted cv-ac__pat{% if customer.orders.page_links.size > 0 %} cv-ac__pat--narrow{% endif %}">{{ 'general.page_of' | t: page: customer.orders.page, pages: customer.orders.pages }}</span>
+              {%- if customer.orders.page_links.size > 0 -%}
+                <ol class="cv-ac__pnums" role="list">{%- for pl in customer.orders.page_links -%}<li>{%- if pl.gap -%}<span aria-hidden="true">…</span>{%- elsif pl.current -%}<span class="is-on" aria-current="page">{{ pl.number }}</span>{%- else -%}<a href="{{ pl.url }}">{{ pl.number }}</a>{%- endif -%}</li>{%- endfor -%}</ol>
+              {%- endif -%}
+              {%- if customer.orders.next_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ customer.orders.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
             </nav>
           {%- endif -%}
         {%- elsif customer.orders.active -%}

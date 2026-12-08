@@ -723,5 +723,7 @@
   "fieldLabel.posts_per_page": "Articoli per pagina",
   "fieldLabel.comments_per_page": "Commenti per pagina",
   "fieldLabel.cards_follow_filters": "Le schede mostrano la variante filtrata",
-  "fieldInfo.cards_follow_filters": "Quando un cliente filtra per un’opzione, ogni scheda mostra la variante corrispondente: la sua foto e il prezzo. Disattivato: le schede mostrano sempre il prodotto nel suo insieme."
+  "fieldInfo.cards_follow_filters": "Quando un cliente filtra per un’opzione, ogni scheda mostra la variante corrispondente: la sua foto e il prezzo. Disattivato: le schede mostrano sempre il prodotto nel suo insieme.",
+  "fieldLabel.lowest_30d": "Mostra il prezzo più basso degli ultimi 30 giorni",
+  "fieldLabel.shipping_per_item": "Mostra il costo di spedizione per articolo"
 }

@@ -4,7 +4,9 @@
     {
       "type": "main-blog",
       "position": 1,
-      "settings": {}
+      "settings": {
+        "blocks": []
+      }
     }
   ]
 }

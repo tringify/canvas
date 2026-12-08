@@ -105,5 +105,8 @@
         "group": "design"
       }
     }
-  ]
+  ],
+  "blocks": {
+    "accept_app_blocks": true
+  }
 }

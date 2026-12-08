@@ -173,6 +173,8 @@ window.tfMyVote = window.tfMyVote || function (b, r) { if (!b || !r || !("my_vot
   function count(t) { var n = t.form && t.form.querySelector("[data-cv-rv-count]"); if (n) n.textContent = t.value.length; }
   function ready() { votes(); document.querySelectorAll("[data-cv-rv-content]").forEach(count); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+  // The editor redraws a section and runs this script again (this guard keeps listeners single): set up the new copy too.
+  document.addEventListener("tf:section-rendered", ready);
   addEventListener("load", votes);
   document.addEventListener("section:soft-nav", ready);
   document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("[data-cv-rv-content]")) count(e.target); });

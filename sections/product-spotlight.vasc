@@ -622,6 +622,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   function all() { document.querySelectorAll("[data-cv-gift]").forEach(sync); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   addEventListener("pageshow", all);
+  // The editor redraws a section and runs this script again (this guard keeps listeners single): set up the new copy too.
+  document.addEventListener("tf:section-rendered", all);
   document.addEventListener("section:soft-nav", all);
   function picker(e) { var g = e.target.closest && e.target.closest("[data-cv-gift]"); return g && g.__cvWhen; }
   document.addEventListener("change", function (e) {

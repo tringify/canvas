@@ -457,6 +457,24 @@
               "label": "show",
               "group": "content"
             }
+          },
+          {
+            "id": "lowest_30d",
+            "type": "checkbox",
+            "default": true,
+            "editor": {
+              "label": "lowest_30d",
+              "group": "content"
+            }
+          },
+          {
+            "id": "shipping_per_item",
+            "type": "checkbox",
+            "default": false,
+            "editor": {
+              "label": "shipping_per_item",
+              "group": "content"
+            }
           }
         ]
       },

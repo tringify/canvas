@@ -774,6 +774,7 @@
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(top); } }, { passive: true });
   top();
+  document.addEventListener("tf:section-rendered", function () { initSliders(); loadOpenLists(); });
   document.addEventListener("section:soft-nav", function () {
     initSliders(); loadOpenLists();
     if (wasOpen) { setOpen(true, false); wasOpen = false; }

@@ -85,6 +85,7 @@
       if (!i.__cvQtyT && i.value !== i.defaultValue) i.value = i.defaultValue;
     });
   }
+  document.addEventListener("tf:section-rendered", sync);
   function isCart(d) { return d && (d.action === "cart_update" || d.action === "cart_remove"); }
   document.addEventListener("tf:action-start", function (e) { if (isCart(e.detail)) busy(e.detail.form, true); });
   document.addEventListener("tf:action-done", function (e) { if (isCart(e.detail)) busy(e.detail.form, false); sync(); });

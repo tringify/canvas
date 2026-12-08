@@ -100,12 +100,15 @@
                     {%- if cv_gr.deliver_at_display != blank -%}<span><time datetime="{{ cv_gr.deliver_at }}">{{ 'cart.gift_send_on' | t: date: cv_gr.deliver_at_display }}</time></span>{%- endif -%}</span>
                   </p>
                 {%- endif -%}
+                {%- comment -%} The price each shows only for more than one unit (with one it repeats the total); a sale's struck price sits by the total. {%- endcomment -%}
+                {%- if line.quantity > 1 -%}
                 <p class="cv-line__unit cv-price">
                   {%- if line.on_sale -%}<span class="cv-price__sale">{{ line.unit_price | money: isolate: true, trim_zeros: cv_tz }}</span><s class="cv-price__was">{{ line.regular_unit_price | money: isolate: true, trim_zeros: cv_tz }}</s>
-                  {%- else -%}<span>{{ line.unit_price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}
+                  {%- else -%}<span>{{ line.unit_price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%} <span>{{ 'cart.each' | t }}</span>
                 </p>
+                {%- endif -%}
               </div>
-              <p class="cv-line__total">{{ line.total | money: isolate: true, trim_zeros: cv_tz }}</p>
+              <p class="cv-line__total cv-price">{%- if line.on_sale and line.regular_line_subtotal -%}<span class="cv-price__sale">{{ line.total | money: isolate: true, trim_zeros: cv_tz }}</span> <s class="cv-price__was">{{ line.regular_line_subtotal | money: isolate: true, trim_zeros: cv_tz }}</s>{%- else -%}{{ line.total | money: isolate: true, trim_zeros: cv_tz }}{%- endif -%}</p>
               {%- if cv_grouped -%}{%- assign cv_rm_name = 'cart.group_item' | t: index: line.series.index, count: line.series.count | prepend: ' – ' | prepend: line.product.title -%}{%- else -%}{%- assign cv_rm_name = line.product.title -%}{%- endif -%}
               {% form 'cart_remove', class: 'cv-line__remove' %}
                 <input type="hidden" name="product_id" value="{{ line.product_id }}">
@@ -1127,6 +1130,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       if (!i.__cvQtyT && i.value !== i.defaultValue) i.value = i.defaultValue;
     });
   }
+  document.addEventListener("tf:section-rendered", sync);
   function isCart(d) { return d && (d.action === "cart_update" || d.action === "cart_remove"); }
   document.addEventListener("tf:action-start", function (e) { if (isCart(e.detail)) busy(e.detail.form, true); });
   document.addEventListener("tf:action-done", function (e) { if (isCart(e.detail)) busy(e.detail.form, false); sync(); });

@@ -194,6 +194,16 @@
               {%- else -%}
                 <p class="cv-pdp__price cv-muted">{{ 'products.price_unavailable' | t }}</p>
               {%- endif -%}
+              {%- comment -%} The reference price for a reduction: the lowest price in the 30 days before it (the selected variant's), behind
+                the block's setting. Per-item shipping: what checkout adds to shipping for each unit, behind its own setting (off by default). {%- endcomment -%}
+              {%- if b.settings.lowest_30d != false and cv_price.on_sale and cv_price.lowest_price_30d -%}
+                {%- assign cv_l30 = cv_price.lowest_price_30d | money: isolate: true, trim_zeros: cv_tz -%}
+                <p class="cv-pdp__low cv-muted" dir="auto">{{ 'products.lowest_30d' | t: price: cv_l30 }}</p>
+              {%- endif -%}
+              {%- if b.settings.shipping_per_item -%}
+                {%- assign cv_shp = cv_show.shipping_price | default: product.shipping_price -%}
+                {%- if cv_shp -%}{%- assign cv_shp_m = cv_shp | money: isolate: true, trim_zeros: cv_tz -%}<p class="cv-pdp__low cv-muted" dir="auto">{{ 'products.shipping_per_item' | t: price: cv_shp_m }}</p>{%- endif -%}
+              {%- endif -%}
               {%- assign cv_tiers = cv_show.price_tiers | default: product.price_tiers -%}
               {%- if cv_tiers.size > 0 -%}
                 <table class="cv-pdp__tiers">
@@ -578,6 +588,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   function all() { document.querySelectorAll("[data-cv-gift]").forEach(sync); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
   addEventListener("pageshow", all);
+  // The editor redraws a section and runs this script again (this guard keeps listeners single): set up the new copy too.
+  document.addEventListener("tf:section-rendered", all);
   document.addEventListener("section:soft-nav", all);
   function picker(e) { var g = e.target.closest && e.target.closest("[data-cv-gift]"); return g && g.__cvWhen; }
   document.addEventListener("change", function (e) {
@@ -1151,6 +1163,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   }
   function syncAll() { document.querySelectorAll("[data-cv-gallery]").forEach(function (g) { if (g.querySelector("[data-cv-gallery-step]")) syncSteps(g); }); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncAll); else syncAll();
+  // The editor redraws a section and runs this script again (this guard keeps listeners single): set up the new copy too.
+  document.addEventListener("tf:section-rendered", syncAll);
   addEventListener("load", syncAll); addEventListener("resize", syncAll);
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-cv-gallery-step]");
@@ -1617,6 +1631,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       if (!i.__cvQtyT && i.value !== i.defaultValue) i.value = i.defaultValue;
     });
   }
+  document.addEventListener("tf:section-rendered", sync);
   function isCart(d) { return d && (d.action === "cart_update" || d.action === "cart_remove"); }
   document.addEventListener("tf:action-start", function (e) { if (isCart(e.detail)) busy(e.detail.form, true); });
   document.addEventListener("tf:action-done", function (e) { if (isCart(e.detail)) busy(e.detail.form, false); sync(); });
