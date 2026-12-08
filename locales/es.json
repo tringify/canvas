@@ -813,5 +813,7 @@
   "chat.you": "Tú",
   "sections.live_chat.button_label": "Chatea con nosotros",
   "sections.image_banner.room_heading_a": "Hecho para",
-  "sections.image_banner.room_heading_b": "cada día"
+  "sections.image_banner.room_heading_b": "cada día",
+  "gate.status_unavailable": "Volvemos pronto",
+  "gate.try_again": "Volver a intentarlo"
 }

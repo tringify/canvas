@@ -826,5 +826,7 @@
   "chat.you": "את/ה",
   "sections.live_chat.button_label": "צ׳אט איתנו",
   "sections.image_banner.room_heading_a": "נוצר",
-  "sections.image_banner.room_heading_b": "לכל יום"
+  "sections.image_banner.room_heading_b": "לכל יום",
+  "gate.status_unavailable": "נחזור בקרוב",
+  "gate.try_again": "נסו שוב"
 }

@@ -864,5 +864,7 @@
   "chat.you": "أنت",
   "sections.live_chat.button_label": "تحدّث معنا",
   "sections.image_banner.room_heading_a": "صُنع",
-  "sections.image_banner.room_heading_b": "لكل يوم"
+  "sections.image_banner.room_heading_b": "لكل يوم",
+  "gate.status_unavailable": "نعود قريبًا",
+  "gate.try_again": "حاول مرة أخرى"
 }

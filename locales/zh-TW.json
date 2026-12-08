@@ -813,5 +813,7 @@
   "chat.you": "你",
   "sections.live_chat.button_label": "與我們聊天",
   "sections.image_banner.room_heading_a": "為每一天",
-  "sections.image_banner.room_heading_b": "而生"
+  "sections.image_banner.room_heading_b": "而生",
+  "gate.status_unavailable": "即將回來",
+  "gate.try_again": "再試一次"
 }

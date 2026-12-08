@@ -814,5 +814,7 @@
   "chat.you": "Vous",
   "sections.live_chat.button_label": "Discuter avec nous",
   "sections.image_banner.room_heading_a": "Fait pour",
-  "sections.image_banner.room_heading_b": "tous les jours"
+  "sections.image_banner.room_heading_b": "tous les jours",
+  "gate.status_unavailable": "De retour bientôt",
+  "gate.try_again": "Réessayer"
 }

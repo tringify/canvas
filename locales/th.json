@@ -813,5 +813,7 @@
   "chat.you": "คุณ",
   "sections.live_chat.button_label": "แชทกับเรา",
   "sections.image_banner.room_heading_a": "ทำมาเพื่อ",
-  "sections.image_banner.room_heading_b": "ทุกวัน"
+  "sections.image_banner.room_heading_b": "ทุกวัน",
+  "gate.status_unavailable": "กลับมาเร็วๆ นี้",
+  "gate.try_again": "ลองอีกครั้ง"
 }

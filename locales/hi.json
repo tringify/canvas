@@ -813,5 +813,7 @@
   "chat.you": "आप",
   "sections.live_chat.button_label": "हमसे चैट करें",
   "sections.image_banner.room_heading_a": "हर दिन",
-  "sections.image_banner.room_heading_b": "के लिए बना"
+  "sections.image_banner.room_heading_b": "के लिए बना",
+  "gate.status_unavailable": "जल्द वापस",
+  "gate.try_again": "फिर से कोशिश करें"
 }
