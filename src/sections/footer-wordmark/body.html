@@ -66,7 +66,7 @@
         </ul>
         {{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'footer.policies_hint' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'localization' -%}
         {%- assign cv_loc_c = false -%}{%- assign cv_loc_l = false -%}
@@ -290,7 +290,7 @@
         </div>
         {{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'footer.localization_hint' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'social' -%}
         {%- assign cv_soc_style = b.settings.style -%}
@@ -329,7 +329,7 @@
 </ul>
 {%- endif -%}
 {%- comment -%}/partial:social-icons{%- endcomment -%}
-        {%- if cv_has_social == false and design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'footer.social_hint' | t }}</p>{%- endif -%}
+        {%- if cv_has_social == false and design_mode -%}{%- endif -%}
         </div>
         {{ b._editor_block_close }}
         {%- endif -%}
@@ -347,7 +347,7 @@
   {%- for p in cv_pay -%}{%- assign cv_p = p | strip -%}{%- if cv_p != blank -%}<li dir="auto">{{ cv_p }}</li>{%- endif -%}{%- endfor -%}
 </ul>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-blk-hint" data-tf-field="payment_methods">{{ 'footer.payment_hint' | t }}</p>
+
 {%- endif -%}
 {%- comment -%}/partial:payment-list{%- endcomment -%}
         </div>
@@ -356,7 +356,7 @@
         {%- if b.settings.text != blank -%}
         {{ b._editor_block_open }}<div class="cv-ft__part cv-ft__note cv-rte" dir="auto" data-tf-field="text">{{ b.settings.text }}</div>{{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'powered_by' -%}
         {%- if b.settings.show_powered_by != false -%}
@@ -367,7 +367,7 @@
 </div>
 {%- endif -%}
 {%- comment -%}/partial:footer-bar{%- endcomment -%}
-    {%- if settings.blocks.size == 0 and design_mode -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
+    {%- if settings.blocks.size == 0 and design_mode -%}{%- endif -%}
   </div>
 
   {%- if settings.wordmark_position != 'top' -%}

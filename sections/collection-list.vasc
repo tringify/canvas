@@ -173,7 +173,6 @@
   @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
 
 /* Editor-only note on a section that shoppers can't see yet. */
-.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
 
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
@@ -299,13 +298,13 @@
 {%- case cv_pk -%}
   {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
   {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'collection-9' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'collection-7' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'collection-12' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'collection-10' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-3' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'banner-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'banner-4' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
         <a class="cv-cl__item cv-reveal{% if cv_ci == blank and cv_fb == blank %} cv-cl__item--plain{% endif %}" href="{{ c.url }}">
@@ -341,13 +340,13 @@
 {%- case cv_pk -%}
   {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
   {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'collection-9' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'collection-7' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'collection-12' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'collection-10' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-3' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'banner-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'banner-4' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
           <div class="cv-cl__item">

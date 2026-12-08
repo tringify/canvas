@@ -246,7 +246,7 @@ In the editor the prompt is also rendered hidden so selecting this section can o
     </div>
     {%- endif -%}
     <button class="cv-tbtn cv-lp__stay" type="button" data-cv-lp-close>{{ 'localization.stay' | t }}</button>
-    {%- if design_mode and lp.enabled == false -%}<p class="cv-editor-hint cv-lp__hint">{{ 'localization.editor_prompt_off' | t }}</p>{%- endif -%}
+    {%- if design_mode and lp.enabled == false -%}{%- endif -%}
   </div>
 </div>
 <script>

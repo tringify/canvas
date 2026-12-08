@@ -27,7 +27,7 @@
     </div>
     {%- endif -%}
     <div class="cv-popup__body cv-popup__body--{{ settings.align | default: 'start' }}">
-      {%- if settings.blocks.size > 0 -%}{% blocks %}{%- elsif design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'popup.editor_empty' | t }}</p>{%- endif -%}
+      {%- if settings.blocks.size > 0 -%}{% blocks %}{%- elsif design_mode -%}{%- endif -%}
       <p class="cv-notice cv-popup__notice" role="status" data-cv-notice hidden></p>
     </div>
   </div>

@@ -6,7 +6,7 @@
 {%- if picked_for_you.personal -%}{%- assign cv_pf_head = settings.heading -%}{%- assign cv_pf_field = 'heading' -%}
 {%- else -%}{%- assign cv_pf_head = settings.fallback_heading -%}{%- assign cv_pf_field = 'fallback_heading' -%}{%- endif -%}
 <section class="cv cv-section cv-recs tf-scheme-{{ settings.color_scheme }}" data-cv-rec="{{ picked_for_you.placement | default: 'picked_for_you' }}" data-csrf="{{ csrf_token }}">
-  {%- if design_mode -%}<p class="cv-editor-hint">{{ 'sections.editor_picked_for_you' | t }}</p>{%- endif -%}
+  {%- if design_mode -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if cv_pf_head != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="{{ cv_pf_field }}">{{ cv_pf_head }}</h2></div>{%- endif -%}
     <div class="cv-grid cv-recs__row" style="--cv-cols: {{ settings.columns }}; --cv-cols-m: 2">

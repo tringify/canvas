@@ -173,7 +173,6 @@
   @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
 
 /* Editor-only note on a section that shoppers can't see yet. */
-.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
 
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
@@ -272,7 +271,7 @@
 {%- assign cv_ready = false -%}{%- if cv_cols >= 2 and cv_rows >= 1 -%}{%- assign cv_ready = true -%}{%- endif -%}
 {%- if cv_ready or design_mode -%}
 <section class="cv cv-section cv-ctbl tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-ctbl-cols: {% if cv_cols > 0 %}{{ cv_cols }}{% else %}1{% endif %}">
-  {%- if design_mode and cv_ready != true -%}<p class="cv-editor-hint">{{ 'sections.editor_comparison_needs' | t }}</p>{%- endif -%}
+  {%- if design_mode and cv_ready != true -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank or settings.text != blank -%}
     <div class="cv-head cv-head--center">

@@ -74,7 +74,7 @@
 </script>
 {%- comment -%}/partial:rec-click{%- endcomment -%}
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-crec-hint">{{ 'sections.editor_recently_viewed' | t }}</p>
+
 {%- endif -%}
 {% schema %}
 {

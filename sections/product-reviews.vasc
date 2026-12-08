@@ -173,7 +173,6 @@
   @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
 
 /* Editor-only note on a section that shoppers can't see yet. */
-.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
 
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
@@ -310,7 +309,7 @@
 {%- assign cv_rv_signin = false -%}
 {%- if customer.logged_in != true -%}{%- if cv_rf.guests_allowed == false or cv_rf.purchase_required -%}{%- assign cv_rv_signin = true -%}{%- endif -%}{%- endif -%}
 <section data-cv-notice-host class="cv cv-section cv-rv tf-scheme-{{ settings.color_scheme }}" id="cv-reviews" data-tf-soft-nav="product-reviews">
-  {%- if design_mode and reviews.enabled != true -%}<p class="cv-editor-hint">{{ 'sections.editor_reviews_off' | t }}</p>{%- endif -%}
+  {%- if design_mode and reviews.enabled != true -%}{%- endif -%}
   <div class="cv-wrap cv-rv__grid">
     <div class="cv-rv__side">
       {%- if settings.heading != blank -%}<h2 dir="auto" data-tf-field="heading" class="cv-h2">{{ settings.heading }}</h2>{%- endif -%}

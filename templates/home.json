@@ -39,8 +39,8 @@
             "settings": {
               "product": "ceramic-mug",
               "position": {
-                "x": 72,
-                "y": 51
+                "x": 47,
+                "y": 45
               }
             }
           },
@@ -50,8 +50,8 @@
             "settings": {
               "product": "cotton-throw",
               "position": {
-                "x": 87,
-                "y": 53
+                "x": 45,
+                "y": 72
               }
             }
           },
@@ -61,8 +61,8 @@
             "settings": {
               "product": "stoneware-vase",
               "position": {
-                "x": 92,
-                "y": 37
+                "x": 67,
+                "y": 62
               }
             }
           }

@@ -7,7 +7,7 @@
   {%- if settings.button_label != blank -%}<a dir="auto" class="cv-btn cv-blk-btn{% case cv_bsize %}{% when 'sm' %} cv-btn--sm{% when 'lg' %} cv-btn--lg{% endcase %}{% case settings.button_style %}{% when 'outline' %} cv-btn--outline{% when 'ghost' %} cv-btn--ghost{% when 'link' %} cv-btn--link{% endcase %}{% if settings.button_scheme != blank %} tf-scheme-{{ settings.button_scheme }}{% endif %}" href="{{ settings.button_link | default: routes.shop_url }}" data-tf-field="button_label">{{ settings.button_label }}</a>{%- endif -%}
   {%- if cv_b2 -%}<a dir="auto" class="cv-btn cv-blk-btn{% case cv_bsize %}{% when 'sm' %} cv-btn--sm{% when 'lg' %} cv-btn--lg{% endcase %}{% case settings.button2_style %}{% when 'outline' %} cv-btn--outline{% when 'ghost' %} cv-btn--ghost{% when 'link' %} cv-btn--link{% endcase %}{% if settings.button2_scheme != blank %} tf-scheme-{{ settings.button2_scheme }}{% endif %}"{% if settings.button2_link != blank %} href="{{ settings.button2_link }}"{% endif %} data-tf-field="button2_label">{{ settings.button2_label }}</a>{%- endif -%}
 </div>
-{%- elsif design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>
+{%- elsif design_mode -%}
 {%- endif -%}
 {% schema %}
 {

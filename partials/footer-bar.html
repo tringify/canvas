@@ -29,7 +29,7 @@
         </ul>
         {{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'footer.policies_hint' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'localization' -%}
         {%- assign cv_loc_c = false -%}{%- assign cv_loc_l = false -%}
@@ -45,7 +45,7 @@
         </div>
         {{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'footer.localization_hint' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'social' -%}
         {%- assign cv_soc_style = b.settings.style -%}
@@ -53,7 +53,7 @@
         {{ b._editor_block_open }}
         <div class="cv-ft__part cv-ft__social">
 {%- comment -%}partial:social-icons{%- endcomment -%}{%- comment -%}/partial:social-icons{%- endcomment -%}
-        {%- if cv_has_social == false and design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'footer.social_hint' | t }}</p>{%- endif -%}
+        {%- if cv_has_social == false and design_mode -%}{%- endif -%}
         </div>
         {{ b._editor_block_close }}
         {%- endif -%}
@@ -68,7 +68,7 @@
         {%- if b.settings.text != blank -%}
         {{ b._editor_block_open }}<div class="cv-ft__part cv-ft__note cv-rte" dir="auto" data-tf-field="text">{{ b.settings.text }}</div>{{ b._editor_block_close }}
         {%- elsif design_mode -%}
-        {{ b._editor_block_open }}<p class="cv-ft__part cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>{{ b._editor_block_close }}
+        
         {%- endif -%}
       {%- when 'powered_by' -%}
         {%- if b.settings.show_powered_by != false -%}

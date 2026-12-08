@@ -1,5 +1,5 @@
 {%- comment -%} Eyebrow: a short line above a heading, in the theme's small capitals. {%- endcomment -%}
-{%- if settings.text != blank -%}<p dir="auto" class="cv-eyebrow cv-blk-eyebrow" data-tf-field="text">{{ settings.text }}</p>{%- elsif design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>{%- endif -%}
+{%- if settings.text != blank -%}<p dir="auto" class="cv-eyebrow cv-blk-eyebrow" data-tf-field="text">{{ settings.text }}</p>{%- elsif design_mode -%}{%- endif -%}
 {% schema %}
 {
   "name": "eyebrow",

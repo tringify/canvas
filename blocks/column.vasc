@@ -2,7 +2,7 @@
   theme photos are off), above the column's content blocks. The section sets the image's shape. {%- endcomment -%}
 <div class="cv-mc__col cv-reveal">
   {%- if settings.image -%}<div class="cv-mc__media cv-media"><img data-tf-field="image" src="{{ settings.image | image_url: width: 640 }}" srcset="{{ settings.image | image_srcset: max: 1080 }}" sizes="(min-width: 750px) 33vw, 100vw" alt="" {{ settings.image | image_loading }}></div>
-  {%- else -%}<div class="cv-mc__media cv-mc__media--fb cv-media" aria-hidden="true"><span class="cv-mc__fb">{{ 'lifestyle-2' | placeholder_svg }}</span></div>{%- endif -%}
+  {%- else -%}<div class="cv-mc__media cv-mc__media--fb cv-media" aria-hidden="true"><span class="cv-mc__fb">{{ 'collection-7' | placeholder_svg }}</span></div>{%- endif -%}
   {% blocks %}
 </div>
 {% schema %}

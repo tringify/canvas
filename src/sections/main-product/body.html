@@ -240,7 +240,7 @@
   {%- if cv_pn_d -%}{% if cv_pn_t %}&#32;{% endif %}<span>{{ cv_pn_d }}</span>{%- endif -%}
 </p>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-notes-hint">{{ 'price_notes.editor_empty' | t }}</p>
+
 {%- endif -%}
 {%- comment -%}/partial:price-notes{%- endcomment -%}
             {{ b._editor_block_close }}
@@ -289,7 +289,7 @@
               </div>
               {{ b._editor_block_close }}
             {%- elsif design_mode -%}
-              {{ b._editor_block_open }}<p class="cv-editor-hint cv-pdp__offers-hint">{{ 'products.offers_editor_hint' | t }}</p>{{ b._editor_block_close }}
+              {{ b._editor_block_open }}{{ b._editor_block_close }}
             {%- endif -%}
           {%- when 'variant_picker' -%}
             {%- if product.options.size > 0 -%}
@@ -863,7 +863,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {%- if express.available -%}
               {{ b._editor_block_open }}<div class="cv-xc">{{ express.slot }}</div>{{ b._editor_block_close }}
             {%- elsif design_mode and express.reason_label != blank -%}
-              {{ b._editor_block_open }}<p class="cv-editor-hint cv-xc-hint">{{ 'express.editor_off' | t: reason: express.reason_label }}</p>{{ b._editor_block_close }}
+              {{ b._editor_block_open }}{{ b._editor_block_close }}
             {%- endif -%}
           {%- when 'description' -%}
             {%- if product.description != blank -%}

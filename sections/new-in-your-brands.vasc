@@ -173,7 +173,6 @@
   @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
 
 /* Editor-only note on a section that shoppers can't see yet. */
-.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
 
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
@@ -376,7 +375,7 @@
 {%- if new_in_your_brands.personal -%}{%- assign cv_pf_head = settings.heading -%}{%- assign cv_pf_field = 'heading' -%}
 {%- else -%}{%- assign cv_pf_head = settings.fallback_heading -%}{%- assign cv_pf_field = 'fallback_heading' -%}{%- endif -%}
 <section class="cv cv-section cv-recs tf-scheme-{{ settings.color_scheme }}" data-cv-rec="{{ new_in_your_brands.placement | default: 'new_in_your_brands' }}" data-csrf="{{ csrf_token }}">
-  {%- if design_mode -%}<p class="cv-editor-hint">{{ 'sections.editor_new_in_your_brands' | t }}</p>{%- endif -%}
+  {%- if design_mode -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if cv_pf_head != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="{{ cv_pf_field }}">{{ cv_pf_head }}</h2></div>{%- endif -%}
     <div class="cv-grid cv-recs__row" style="--cv-cols: {{ settings.columns }}; --cv-cols-m: 2">

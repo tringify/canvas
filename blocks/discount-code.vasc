@@ -32,7 +32,7 @@
 })();
 </script>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-blk-hint" data-tf-field="code">{{ 'popup.code_hint' | t }}</p>
+
 {%- endif -%}
 {% schema %}
 {

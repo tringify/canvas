@@ -173,7 +173,6 @@
   @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
 
 /* Editor-only note on a section that shoppers can't see yet. */
-.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
 
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
@@ -958,7 +957,7 @@
   {%- if cv_pn_d -%}{% if cv_pn_t %}&#32;{% endif %}<span>{{ cv_pn_d }}</span>{%- endif -%}
 </p>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-notes-hint">{{ 'price_notes.editor_empty' | t }}</p>
+
 {%- endif -%}
 {%- comment -%}/partial:price-notes{%- endcomment -%}
             {{ b._editor_block_close }}
@@ -1007,7 +1006,7 @@
               </div>
               {{ b._editor_block_close }}
             {%- elsif design_mode -%}
-              {{ b._editor_block_open }}<p class="cv-editor-hint cv-pdp__offers-hint">{{ 'products.offers_editor_hint' | t }}</p>{{ b._editor_block_close }}
+              {{ b._editor_block_open }}{{ b._editor_block_close }}
             {%- endif -%}
           {%- when 'variant_picker' -%}
             {%- if product.options.size > 0 -%}
@@ -1581,7 +1580,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {%- if express.available -%}
               {{ b._editor_block_open }}<div class="cv-xc">{{ express.slot }}</div>{{ b._editor_block_close }}
             {%- elsif design_mode and express.reason_label != blank -%}
-              {{ b._editor_block_open }}<p class="cv-editor-hint cv-xc-hint">{{ 'express.editor_off' | t: reason: express.reason_label }}</p>{{ b._editor_block_close }}
+              {{ b._editor_block_open }}{{ b._editor_block_close }}
             {%- endif -%}
           {%- when 'description' -%}
             {%- if product.description != blank -%}

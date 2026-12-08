@@ -58,7 +58,7 @@ once). In the editor it is rendered hidden so selecting this section can open it
     {%- if consent.given -%}
       {% form 'consent_withdraw', class: 'cv-consent__withdraw' %}<button class="cv-tbtn" type="submit">{{ 'consent.withdraw' | t }}</button>{% endform %}
     {%- endif -%}
-    {%- if design_mode and consent.required == false -%}<p class="cv-editor-hint cv-consent__hint">{{ 'consent.editor_off' | t }}</p>{%- endif -%}
+    {%- if design_mode and consent.required == false -%}{%- endif -%}
   </div>
 </div>
 <script>

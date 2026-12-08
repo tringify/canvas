@@ -11,7 +11,7 @@
   {%- for p in cv_pay -%}{%- assign cv_p = p | strip -%}{%- if cv_p != blank -%}<li dir="auto">{{ cv_p }}</li>{%- endif -%}{%- endfor -%}
 </ul>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-blk-hint" data-tf-field="payment_methods">{{ 'footer.payment_hint' | t }}</p>
+
 {%- endif -%}
 {%- comment -%}/partial:payment-list{%- endcomment -%}
 {% schema %}

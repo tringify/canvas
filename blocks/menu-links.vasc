@@ -7,7 +7,7 @@
   {%- endfor -%}
 </ul>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-blk-hint" data-tf-field="menu">{{ 'footer.pick_menu' | t }}</p>
+
 {%- endif -%}
 {% schema %}
 {

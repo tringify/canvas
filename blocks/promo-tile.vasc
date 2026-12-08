@@ -3,7 +3,7 @@
 {%- assign cv_plain = false -%}
 <div class="cv-promo__tile cv-media cv-reveal{% if cv_plain %} cv-promo__tile--plain{% endif %}">
   {%- if settings.image -%}<img src="{{ settings.image | image_url: width: 1200 }}" srcset="{{ settings.image | image_srcset: max: 1800 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ settings.image.alt_text }}" loading="lazy" data-tf-field="image">
-  {%- elsif cv_plain == false -%}<span class="cv-promo__fb" aria-hidden="true">{{ 'lifestyle-2' | placeholder_svg }}</span>{%- endif -%}
+  {%- elsif cv_plain == false -%}<span class="cv-promo__fb" aria-hidden="true">{{ 'collection-9' | placeholder_svg }}</span>{%- endif -%}
   {%- if settings.link != blank -%}<a class="cv-tile-link" href="{{ settings.link }}" tabindex="-1" aria-hidden="true" data-tf-field="link"></a>{%- endif -%}
   <div class="cv-promo__text cv-tile-over">{% blocks %}</div>
 </div>

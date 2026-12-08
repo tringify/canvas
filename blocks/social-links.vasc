@@ -32,7 +32,7 @@
 </ul>
 {%- endif -%}
 {%- comment -%}/partial:social-icons{%- endcomment -%}
-{%- if cv_has_social == false and design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'footer.social_hint' | t }}</p>{%- endif -%}
+{%- if cv_has_social == false and design_mode -%}{%- endif -%}
 {% schema %}
 {
   "name": "social-links",

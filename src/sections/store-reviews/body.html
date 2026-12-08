@@ -1,6 +1,6 @@
 {%- if store_reviews.enabled and store_reviews.items.size > 0 or design_mode -%}
 <section class="cv cv-section cv-sr-s tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
-  {%- if design_mode and store_reviews.enabled != true -%}<p class="cv-editor-hint">{{ 'sections.editor_store_reviews_off' | t }}</p>{%- endif -%}
+  {%- if design_mode and store_reviews.enabled != true -%}{%- endif -%}
   <div class="cv-wrap">
     <div class="cv-head">
       <div>

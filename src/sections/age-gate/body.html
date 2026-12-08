@@ -13,7 +13,7 @@ photo filling the screen, a split screen (photo beside the panel), or a minimal 
     {%- if settings.image -%}
       <img src="{{ settings.image | image_url: width: 1600 }}" srcset="{{ settings.image | image_srcset: max: 2400 }}" sizes="{% if cv_ag == 'split' %}50vw{% else %}100vw{% endif %}" alt="" style="object-position: {{ settings.image_focus.x | default: 50 }}% {{ settings.image_focus.y | default: 50 }}%">
     {%- else -%}
-      {{ 'lifestyle-2' | placeholder_svg }}
+      {{ 'lifestyle-5' | placeholder_svg }}
     {%- endif -%}
   </div>
   {%- endif -%}
@@ -31,7 +31,7 @@ photo filling the screen, a split screen (photo beside the panel), or a minimal 
       <button class="cv-btn cv-agegate__btn" type="button" data-tf-age-gate-confirm>{{ age_gate.confirm_label }}</button>
       <button class="cv-btn cv-btn--outline cv-agegate__btn" type="button" data-tf-age-gate-decline>{{ age_gate.decline_label }}</button>
     </div>
-    {%- if design_mode and age_gate.enabled == false -%}<p class="cv-editor-hint cv-agegate__hint">{{ 'sections.editor_age_gate_off' | t }}</p>{%- endif -%}
+    {%- if design_mode and age_gate.enabled == false -%}{%- endif -%}
   </div>
 </div>
 {%- endif -%}

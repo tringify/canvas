@@ -5,7 +5,7 @@
 {%- assign cv_rv_signin = false -%}
 {%- if customer.logged_in != true -%}{%- if cv_rf.guests_allowed == false or cv_rf.purchase_required -%}{%- assign cv_rv_signin = true -%}{%- endif -%}{%- endif -%}
 <section data-cv-notice-host class="cv cv-section cv-rv tf-scheme-{{ settings.color_scheme }}" id="cv-reviews" data-tf-soft-nav="product-reviews">
-  {%- if design_mode and reviews.enabled != true -%}<p class="cv-editor-hint">{{ 'sections.editor_reviews_off' | t }}</p>{%- endif -%}
+  {%- if design_mode and reviews.enabled != true -%}{%- endif -%}
   <div class="cv-wrap cv-rv__grid">
     <div class="cv-rv__side">
       {%- if settings.heading != blank -%}<h2 dir="auto" data-tf-field="heading" class="cv-h2">{{ settings.heading }}</h2>{%- endif -%}

@@ -4,7 +4,7 @@
 <div class="cv-hm__promo">
   <span class="cv-hm__pimg cv-media" data-tf-field="image">
     {%- if settings.image -%}<img src="{{ settings.image | image_url: width: 720 }}" srcset="{{ settings.image | image_srcset: max: 960 }}" sizes="(min-width: 990px) 320px, 100vw" alt="{{ settings.image_alt }}" loading="lazy">
-    {%- elsif design_mode -%}{{ 'lifestyle-2' | placeholder_svg }}{%- endif -%}
+    {%- elsif design_mode -%}{{ 'collection-12' | placeholder_svg }}{%- endif -%}
   </span>
   {%- if settings.link != blank -%}<a class="cv-tile-link" href="{{ settings.link }}" tabindex="-1" aria-hidden="true" data-tf-field="link"></a>{%- endif -%}
   <div class="cv-hm__ptext cv-tile-over">{% blocks %}</div>

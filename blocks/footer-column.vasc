@@ -4,7 +4,7 @@
 {%- if settings.blocks.size > 0 -%}
 <div class="cv-ftc">{% blocks %}</div>
 {%- elsif design_mode -%}
-<div class="cv-ftc"><p class="cv-editor-hint cv-blk-hint">{{ 'sections.editor_add_content' | t }}</p></div>
+<div class="cv-ftc"></div>
 {%- endif -%}
 {% schema %}
 {

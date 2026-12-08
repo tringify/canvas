@@ -4,7 +4,7 @@
 {%- comment -%} Products this shopper looked at while they were sold out and can buy again. Shoppers with none don't see the section. {%- endcomment -%}
 {%- assign cv_pf_head = settings.heading -%}{%- assign cv_pf_field = 'heading' -%}
 <section class="cv cv-section cv-recs tf-scheme-{{ settings.color_scheme }}" data-cv-rec="back_in_stock_for_you" data-csrf="{{ csrf_token }}">
-  {%- if design_mode -%}<p class="cv-editor-hint">{{ 'sections.editor_back_in_stock' | t }}</p>{%- endif -%}
+  {%- if design_mode -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if cv_pf_head != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="{{ cv_pf_field }}">{{ cv_pf_head }}</h2></div>{%- endif -%}
     <div class="cv-grid cv-recs__row" style="--cv-cols: {{ settings.columns }}; --cv-cols-m: 2">

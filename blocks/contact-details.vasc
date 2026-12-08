@@ -9,7 +9,7 @@
   {%- if settings.hours != blank -%}<p dir="auto" class="cv-blk-contact__hours" data-tf-field="hours">{{ settings.hours | newline_to_br }}</p>{%- endif -%}
 </address>
 {%- elsif design_mode -%}
-<p class="cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>
+
 {%- endif -%}
 {% schema %}
 {

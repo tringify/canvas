@@ -1,5 +1,5 @@
 {%- comment -%} Text: formatted copy. Section's style takes the size and colour the section gives its body text. {%- endcomment -%}
-{%- if settings.text != blank -%}<div dir="auto" class="cv-rte cv-blk-text cv-blk-text--{{ settings.size | default: 'auto' }}" data-tf-field="text">{{ settings.text }}</div>{%- elsif design_mode -%}<p class="cv-editor-hint cv-blk-hint">{{ 'sections.editor_empty_block' | t }}</p>{%- endif -%}
+{%- if settings.text != blank -%}<div dir="auto" class="cv-rte cv-blk-text cv-blk-text--{{ settings.size | default: 'auto' }}" data-tf-field="text">{{ settings.text }}</div>{%- elsif design_mode -%}{%- endif -%}
 {% schema %}
 {
   "name": "text",

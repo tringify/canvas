@@ -3,7 +3,7 @@
 {%- for b in cv_msgs -%}{%- unless b.disabled -%}{%- assign cv_live = cv_live | plus: 1 -%}{%- endunless -%}{%- endfor -%}
 {%- if cv_live > 0 or settings.blocks.size > 0 or design_mode -%}
 <div class="cv cv-ann tf-scheme-{{ settings.color_scheme }}" data-cv-ann data-speed="{{ settings.speed }}" role="region" aria-label="{{ 'announcement.label' | t }}">
-  {%- if design_mode and cv_live == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
+  {%- if design_mode and cv_live == 0 -%}{%- endif -%}
   <div class="cv-wrap cv-ann__inner">
     {%- if cv_live > 1 -%}
     <button class="cv-ann__nav" type="button" data-cv-ann-step="-1"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span class="cv-sr">{{ 'general.previous' | t }}</span></button>

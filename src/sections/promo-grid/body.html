@@ -4,7 +4,7 @@
 {%- for b in settings.blocks -%}{%- unless b.disabled -%}{%- assign cv_tiles = cv_tiles | plus: 1 -%}{%- endunless -%}{%- endfor -%}
 {%- if cv_tiles > 0 or design_mode -%}
 <section class="cv cv-section cv-promo tf-scheme-{{ settings.color_scheme }} cv-promo--{{ settings.layout }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-promo-h: {{ settings.tile_height }}px; --cv-promo-overlay: {{ settings.overlay }}">
-  {%- if design_mode and cv_tiles == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
+  {%- if design_mode and cv_tiles == 0 -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
     <div class="cv-promo__grid">
@@ -30,13 +30,13 @@
 {%- case cv_pk -%}
   {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
   {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'collection-9' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'collection-7' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'collection-12' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'collection-10' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-3' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'banner-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'banner-4' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
         <div class="cv-promo__cell">{% blocks b %}</div>
