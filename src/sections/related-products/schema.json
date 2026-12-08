@@ -6,7 +6,8 @@
     "routes",
     "csrf_token",
     "customer_settings",
-    "design_mode", "shopping"
+    "design_mode",
+    "shopping"
   ],
   "settings": [
     {

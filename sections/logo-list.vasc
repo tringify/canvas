@@ -391,6 +391,15 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "logo-list-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

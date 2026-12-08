@@ -137,5 +137,14 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "testimonials-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

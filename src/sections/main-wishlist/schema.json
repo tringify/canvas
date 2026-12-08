@@ -6,7 +6,8 @@
     "customer.logged_in",
     "customer_settings",
     "routes",
-    "csrf_token", "shopping",
+    "csrf_token",
+    "shopping",
     "restock_notifications"
   ],
   "settings": [

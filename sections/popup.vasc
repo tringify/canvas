@@ -951,6 +951,15 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "popup-remove-size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "size"
+      }
+    }
   ]
 }
 {% endschema %}

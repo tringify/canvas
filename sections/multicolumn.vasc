@@ -509,6 +509,13 @@
       "op": "rename_block",
       "from_type": "column",
       "to_type": "theme:column"
+    },
+    {
+      "id": "multicolumn-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

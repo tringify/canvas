@@ -211,5 +211,14 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "icon-row-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

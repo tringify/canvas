@@ -171,5 +171,14 @@
       "name": "countdown",
       "category": "promotion"
     }
+  ],
+  "migrations": [
+    {
+      "id": "countdown-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

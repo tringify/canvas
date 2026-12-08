@@ -525,6 +525,13 @@
           }
         }
       ]
+    },
+    {
+      "id": "video-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

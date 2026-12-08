@@ -461,6 +461,13 @@
       "op": "rename_block",
       "from_type": "newsletter",
       "to_type": "theme:newsletter-form"
+    },
+    {
+      "id": "footer-wordmark-remove-spacing",
+      "op": "remove_setting",
+      "from": {
+        "setting": "spacing"
+      }
     }
   ]
 }

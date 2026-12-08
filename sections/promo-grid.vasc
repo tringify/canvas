@@ -509,6 +509,13 @@
       "op": "rename_block",
       "from_type": "tile",
       "to_type": "theme:promo-tile"
+    },
+    {
+      "id": "promo-grid-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

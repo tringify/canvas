@@ -33,7 +33,7 @@
 {%- assign cv_noimg = false -%}
 {%- if settings.image == blank and cv_fb == blank -%}{%- assign cv_noimg = true -%}{%- endif -%}
 <section class="cv cv-section cv-iwt cv-iwt--l-{% if cv_noimg %}text{% else %}{{ settings.layout | default: 'side' }}{% endif %} tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
-  <div class="cv-wrap cv-iwt__grid cv-iwt--{{ settings.image_position }}" style="--cv-iwt-w: {{ settings.image_width | default: 50 }}">
+  <div class="cv-wrap cv-iwt__grid cv-iwt--{{ settings.image_position }}" style="--cv-iwt-w: {{ settings.image_share | default: 50 }}">
     {%- unless cv_noimg -%}
     <div dir="auto" class="cv-iwt__media cv-media cv-iwt__media--{{ settings.image_ratio }}" data-tf-field="image">
       {%- if settings.image -%}<img data-tf-field="image_alt" src="{{ settings.image | image_url: width: 1080 }}" srcset="{{ settings.image | image_srcset: max: 2048 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ settings.image_alt }}" {{ settings.image | image_loading }}>

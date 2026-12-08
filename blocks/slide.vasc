@@ -158,6 +158,13 @@
         "text": "@t:sections.slideshow.slide.text",
         "button_label": "@t:sections.slideshow.slide.button_label"
       }
+    },
+    {
+      "id": "slide-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
     }
   ]
 }

@@ -476,6 +476,23 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "image-gallery-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    },
+    {
+      "id": "image-gallery-image-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo",
+        "block_type": "image"
+      }
+    }
   ]
 }
 {% endschema %}

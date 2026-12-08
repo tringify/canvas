@@ -157,6 +157,13 @@
       "op": "rename_block",
       "from_type": "tile",
       "to_type": "theme:split-tile"
+    },
+    {
+      "id": "split-promo-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

@@ -445,7 +445,7 @@
 {%- comment -%} "No photo" and no photo of the merchant's: the headline sits on the colour scheme (a video still plays behind it). {%- endcomment -%}
 {%- if cv_img == blank and cv_fb == blank and cv_video == blank -%}{%- unless design_mode and cv_style == 'video' -%}{%- assign cv_style = 'text' -%}{%- endunless -%}{%- endif -%}
 <section class="cv cv-banner cv-banner--{{ cv_style }} cv-banner--{{ settings.layout }} cv-banner--x-{{ settings.align_x }} cv-banner--y-{{ settings.align_y }}{% if settings.media_position == 'right' %} cv-banner--media-right{% endif %}{% if cv_spots > 0 %} cv-banner--spots{% endif %} tf-scheme-{{ settings.color_scheme }}"
-  data-cv-banner style="--cv-banner-h: {{ settings.height | default: 80 }}; --cv-banner-w: {{ settings.content_width | default: 760 }}px; --cv-banner-hs: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};{% if cv_ratio != 'auto' %} --cv-banner-ratio: {{ cv_ratio }};{% endif %}">
+  data-cv-banner style="--cv-banner-h: {{ settings.banner_height | default: 80 }}; --cv-banner-w: {{ settings.content_max_width | default: 760 }}px; --cv-banner-hs: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};{% if cv_ratio != 'auto' %} --cv-banner-ratio: {{ cv_ratio }};{% endif %}">
   <div class="cv-banner__frame">
     {%- unless cv_style == 'text' -%}
     {%- comment -%} Focal points (the platform's point picker on each image) keep the subject in frame wherever the image is cropped; the phone image has its own. {%- endcomment -%}
@@ -807,7 +807,7 @@
       }
     },
     {
-      "id": "height",
+      "id": "banner_height",
       "type": "range",
       "min": 40,
       "max": 100,
@@ -936,7 +936,7 @@
       }
     },
     {
-      "id": "content_width",
+      "id": "content_max_width",
       "type": "range",
       "min": 360,
       "max": 1200,
@@ -1237,6 +1237,34 @@
       "to": {
         "block_type": "hotspot",
         "setting": "position"
+      }
+    },
+    {
+      "id": "image-banner-remove-content_width",
+      "op": "remove_setting",
+      "from": {
+        "setting": "content_width"
+      }
+    },
+    {
+      "id": "image-banner-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "image-banner-remove-heading_size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "heading_size"
+      }
+    },
+    {
+      "id": "image-banner-remove-height",
+      "op": "remove_setting",
+      "from": {
+        "setting": "height"
       }
     }
   ]

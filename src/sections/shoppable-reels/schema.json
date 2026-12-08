@@ -204,5 +204,21 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "shoppable-reels-remove-card_size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "card_size"
+      }
+    },
+    {
+      "id": "shoppable-reels-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

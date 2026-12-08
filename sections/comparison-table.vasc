@@ -582,6 +582,15 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "comparison-table-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

@@ -99,5 +99,14 @@
         "group": "design"
       }
     }
+  ],
+  "migrations": [
+    {
+      "id": "main-list-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    }
   ]
 }

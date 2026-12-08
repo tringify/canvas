@@ -375,6 +375,15 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "marquee-remove-size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "size"
+      }
+    }
   ]
 }
 {% endschema %}

@@ -54,8 +54,8 @@
             }
           }
         ],
-        "height": 80,
-        "heading_scale": 150
+        "heading_scale": 150,
+        "banner_height": 80
       },
       "position": 1
     },

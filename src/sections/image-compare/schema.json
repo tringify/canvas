@@ -115,5 +115,21 @@
       "name": "before-after",
       "category": "image"
     }
+  ],
+  "migrations": [
+    {
+      "id": "image-compare-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "image-compare-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

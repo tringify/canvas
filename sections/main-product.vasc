@@ -2676,6 +2676,13 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
         "block_type": "price_notes",
         "setting": "show_shipping"
       }
+    },
+    {
+      "id": "main-product-remove-media_size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "media_size"
+      }
     }
   ],
   "icon": "package",

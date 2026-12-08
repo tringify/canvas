@@ -1019,6 +1019,15 @@
       "name": "featured-products",
       "category": "products"
     }
+  ],
+  "migrations": [
+    {
+      "id": "featured-products-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

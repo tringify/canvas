@@ -321,6 +321,13 @@
         "menu": "footer",
         "layout": "inline"
       }
+    },
+    {
+      "id": "footer-compact-remove-spacing",
+      "op": "remove_setting",
+      "from": {
+        "setting": "spacing"
+      }
     }
   ]
 }

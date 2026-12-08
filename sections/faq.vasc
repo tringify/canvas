@@ -413,6 +413,15 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "faq-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

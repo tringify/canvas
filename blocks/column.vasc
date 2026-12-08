@@ -69,6 +69,13 @@
         "title": "@t:sections.multicolumn.column.title",
         "text": "@t:sections.multicolumn.column.text"
       }
+    },
+    {
+      "id": "column-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
     }
   ]
 }

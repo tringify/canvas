@@ -340,6 +340,15 @@
       "name": "store-reviews",
       "category": "social_proof"
     }
+  ],
+  "migrations": [
+    {
+      "id": "store-reviews-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

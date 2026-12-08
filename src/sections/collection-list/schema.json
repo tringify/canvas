@@ -162,5 +162,21 @@
       "name": "collection-list",
       "category": "collections"
     }
+  ],
+  "migrations": [
+    {
+      "id": "collection-list-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "collection-list-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

@@ -85,7 +85,7 @@
       }
     },
     {
-      "id": "edge",
+      "id": "edge_distance",
       "type": "range",
       "min": 0,
       "max": 48,
@@ -123,6 +123,15 @@
       "editor": {
         "label": "color_scheme",
         "group": "design"
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "id": "live-chat-remove-edge",
+      "op": "remove_setting",
+      "from": {
+        "setting": "edge"
       }
     }
   ]

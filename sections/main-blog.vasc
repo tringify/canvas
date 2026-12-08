@@ -356,6 +356,15 @@
   ],
   "blocks": {
     "accept_app_blocks": true
-  }
+  },
+  "migrations": [
+    {
+      "id": "main-blog-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    }
+  ]
 }
 {% endschema %}

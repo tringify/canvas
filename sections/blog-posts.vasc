@@ -420,6 +420,22 @@
       "name": "blog-posts",
       "category": "blog"
     }
+  ],
+  "migrations": [
+    {
+      "id": "blog-posts-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "blog-posts-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

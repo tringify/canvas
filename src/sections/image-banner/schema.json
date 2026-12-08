@@ -115,7 +115,7 @@
       }
     },
     {
-      "id": "height",
+      "id": "banner_height",
       "type": "range",
       "min": 40,
       "max": 100,
@@ -244,7 +244,7 @@
       }
     },
     {
-      "id": "content_width",
+      "id": "content_max_width",
       "type": "range",
       "min": 360,
       "max": 1200,
@@ -545,6 +545,34 @@
       "to": {
         "block_type": "hotspot",
         "setting": "position"
+      }
+    },
+    {
+      "id": "image-banner-remove-content_width",
+      "op": "remove_setting",
+      "from": {
+        "setting": "content_width"
+      }
+    },
+    {
+      "id": "image-banner-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "image-banner-remove-heading_size",
+      "op": "remove_setting",
+      "from": {
+        "setting": "heading_size"
+      }
+    },
+    {
+      "id": "image-banner-remove-height",
+      "op": "remove_setting",
+      "from": {
+        "setting": "height"
       }
     }
   ]

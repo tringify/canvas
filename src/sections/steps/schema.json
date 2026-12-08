@@ -255,5 +255,22 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "steps-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    },
+    {
+      "id": "steps-step-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo",
+        "block_type": "step"
+      }
+    }
   ]
 }

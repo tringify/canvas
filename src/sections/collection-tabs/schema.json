@@ -156,5 +156,14 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "collection-tabs-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }

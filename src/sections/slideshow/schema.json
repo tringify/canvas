@@ -6,7 +6,7 @@
   ],
   "settings": [
     {
-      "id": "height",
+      "id": "slide_height",
       "type": "range",
       "min": 300,
       "max": 900,
@@ -121,6 +121,13 @@
       "op": "rename_block",
       "from_type": "slide",
       "to_type": "theme:slide"
+    },
+    {
+      "id": "slideshow-remove-height",
+      "op": "remove_setting",
+      "from": {
+        "setting": "height"
+      }
     }
   ]
 }

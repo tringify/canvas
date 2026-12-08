@@ -199,6 +199,20 @@
         "block_type": "spot",
         "setting": "position"
       }
+    },
+    {
+      "id": "image-hotspots-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "image-hotspots-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

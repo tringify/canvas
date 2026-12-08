@@ -134,6 +134,13 @@
         "heading": "@t:sections.promo_grid.tile.heading",
         "button_label": "@t:sections.promo_grid.tile.button_label"
       }
+    },
+    {
+      "id": "split-tile-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
     }
   ]
 }

@@ -377,6 +377,13 @@
         "heading": "@t:sections.rich_text.heading",
         "text": "@t:sections.rich_text.text"
       }
+    },
+    {
+      "id": "rich-text-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
     }
   ]
 }

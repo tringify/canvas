@@ -150,5 +150,22 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "timeline-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    },
+    {
+      "id": "timeline-milestone-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo",
+        "block_type": "milestone"
+      }
+    }
   ]
 }

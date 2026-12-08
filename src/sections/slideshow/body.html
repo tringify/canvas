@@ -1,7 +1,7 @@
 {%- comment -%} Slideshow: one slide per block. Slide blocks hold the image and the slide's content blocks (heading, text, buttons…). {%- endcomment -%}
 {%- assign cv_live = 0 -%}
 {%- for b in settings.blocks -%}{%- unless b.disabled -%}{%- assign cv_live = cv_live | plus: 1 -%}{%- endunless -%}{%- endfor -%}
-<section class="cv cv-ss tf-scheme-{{ settings.color_scheme }}" data-cv-ss data-autoplay="{{ settings.autoplay }}" data-speed="{{ settings.speed }}" aria-roledescription="{{ 'slideshow.carousel' | t }}" aria-label="{{ 'slideshow.label' | t }}" style="--cv-ss-h: {{ settings.height | default: 560 }}px;">
+<section class="cv cv-ss tf-scheme-{{ settings.color_scheme }}" data-cv-ss data-autoplay="{{ settings.autoplay }}" data-speed="{{ settings.speed }}" aria-roledescription="{{ 'slideshow.carousel' | t }}" aria-label="{{ 'slideshow.label' | t }}" style="--cv-ss-h: {{ settings.slide_height | default: 560 }}px;">
   <div class="cv-ss__track" data-cv-ss-track>
     {%- assign cv_i = 0 -%}
     {%- for b in settings.blocks -%}

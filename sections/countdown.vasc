@@ -445,6 +445,15 @@ the editor shows it with a note, so a section just added is never invisible. {%-
       "name": "countdown",
       "category": "promotion"
     }
+  ],
+  "migrations": [
+    {
+      "id": "countdown-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    }
   ]
 }
 {% endschema %}

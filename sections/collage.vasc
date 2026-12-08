@@ -672,6 +672,31 @@
         }
       ]
     }
+  ],
+  "migrations": [
+    {
+      "id": "collage-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
+      }
+    },
+    {
+      "id": "collage-image-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo",
+        "block_type": "image"
+      }
+    },
+    {
+      "id": "collage-collection-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo",
+        "block_type": "collection"
+      }
+    }
   ]
 }
 {% endschema %}

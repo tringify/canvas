@@ -65,7 +65,7 @@
       }
     },
     {
-      "id": "image_width",
+      "id": "image_share",
       "type": "range",
       "min": 30,
       "max": 70,
@@ -209,6 +209,27 @@
         "heading": "@t:sections.image_with_text.heading",
         "button_style": "outline",
         "button_label": "@t:sections.image_with_text.button_label"
+      }
+    },
+    {
+      "id": "image-with-text-remove-fallback_photo",
+      "op": "remove_setting",
+      "from": {
+        "setting": "fallback_photo"
+      }
+    },
+    {
+      "id": "image-with-text-remove-image_width",
+      "op": "remove_setting",
+      "from": {
+        "setting": "image_width"
+      }
+    },
+    {
+      "id": "image-with-text-remove-padding",
+      "op": "remove_setting",
+      "from": {
+        "setting": "padding"
       }
     }
   ]
