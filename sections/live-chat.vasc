@@ -1,0 +1,917 @@
+<style>
+  /* Canvas design system. Repeated in every section, because sections are standalone. */
+  :where(.cv) { --cv-pad-x: clamp(16px, 4vw, 56px); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --cv-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    --cv-soft: color-mix(in srgb, var(--text) 5%, var(--bg)); --cv-line: color-mix(in srgb, var(--text) 10%, transparent);
+    font-family: var(--tf-font-body_font, "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: 15px; line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "ss01", "cv11"; }
+  :where(.cv *) { box-sizing: border-box; }
+  .cv[hidden], .cv [hidden] { display: none !important; }
+  :where(.cv img) { max-width: 100%; display: block; }
+  :where(.cv a) { color: inherit; }
+  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
+  :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
+  :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
+  :where(.cv-app-blocks) { display: grid; gap: 16px; margin-top: 24px; }
+  .cv-app-blocks:empty { display: none; }
+  :where(.cv-h1, .cv-h2, .cv-h3, .cv-h4) { font-family: var(--tf-font-heading_font, inherit); font-weight: 500; line-height: 1.04;
+    letter-spacing: -0.035em; text-transform: var(--cv-heading-case, none); margin: 0; text-wrap: balance; }
+  :where(.cv-h1) { font-size: calc(clamp(40px, 6.4vw, 88px) * var(--cv-heading-scale, 1)); }
+  :where(.cv-h2) { font-size: calc(clamp(28px, 3.6vw, 48px) * var(--cv-heading-scale, 1)); }
+  :where(.cv-h3) { font-size: calc(clamp(19px, 1.8vw, 24px) * var(--cv-heading-scale, 1)); letter-spacing: -0.02em; line-height: 1.2; }
+  :where(.cv-h4) { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+  :where(.cv-eyebrow) { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); margin: 0; }
+  :where(.cv-muted) { color: var(--text-muted); }
+  :where(.cv-meta > * + *)::before { content: " · "; }
+  :where(.cv-rte) { line-height: 1.65; }
+  :where(.cv-rte > * + *) { margin-top: 0.9em; }
+  :where(.cv-rte a) { text-underline-offset: 3px; }
+  :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
+  :where(.cv-rte li + li) { margin-top: 0.3em; }
+
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+    background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
+    transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
+  :where(.cv-btn:hover) { background: color-mix(in srgb, var(--btn) 86%, var(--bg)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 6px 18px -6px rgb(0 0 0 / 0.35); }
+  :where(.cv-btn:active) { transform: scale(0.97); }
+  :where(.cv-btn--outline, .cv-btn--soft) { background: var(--cv-soft); color: var(--text); box-shadow: none; }
+  :where(.cv-btn--outline:hover, .cv-btn--soft:hover) { background: color-mix(in srgb, var(--text) 10%, var(--bg)); box-shadow: none; }
+  :where(.cv-btn--ghost) { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--cv-line); }
+  :where(.cv-btn--ghost:hover) { background: var(--cv-soft); box-shadow: inset 0 0 0 1px var(--cv-line); }
+  :where(.cv-btn--link) { min-height: 0; padding: 0; gap: 6px; background: none; box-shadow: none; color: var(--text); font-weight: 500; text-decoration: none; }
+  :where(.cv-btn--link)::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--cv-arrow) center / contain no-repeat; mask: var(--cv-arrow) center / contain no-repeat; transition: transform 0.25s var(--cv-ease); }
+  :where(.cv-btn--link:hover) { background: none; box-shadow: none; }
+  :where([dir="rtl"] .cv-btn--link)::after { transform: scaleX(-1); }
+  :where(.cv-btn--link:active) { transform: none; }
+  :where(.cv-btn--plain)::after { content: none; }
+  :where(.cv-btn--block) { width: 100%; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
+  :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+  :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
+  :where(.cv-btn.is-loading) > *, :where(.cv-btn.is-loading) { color: transparent; }
+  :where(.cv-btn.is-loading)::before { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    border: 2px solid var(--btn-text); border-right-color: transparent; animation: cv-spin 0.7s linear infinite; }
+  :where(.cv-btn--outline.is-loading, .cv-btn--soft.is-loading, .cv-btn--ghost.is-loading)::before { border-color: var(--text); border-right-color: transparent; }
+  /* A link button (wishlist, share) keeps its icon and label while busy and only dims: a spinner on a borderless button reads as the control vanishing. */
+  .cv-btn--link.is-loading, .cv-btn--link.is-loading > * { color: inherit; }
+  .cv-btn--link.is-loading { opacity: 0.55; }
+  .cv-btn--link.is-loading::before { content: none; }
+  :where(.cv-btn.is-done) { animation: cv-pop 0.4s var(--cv-ease); }
+  /* Text buttons: actions set as words (Clear cart, Create account, Edit, Show more), on <button>, <a> or <summary>. No underline and
+     no arrow, at rest or on hover: muted at rest, ink on hover. A surface with other colours sets --cv-tbtn and --cv-tbtn-hover.
+     Links inside running prose keep the browser underline; .cv-btn--link (with its arrow) is for navigation such as "Continue shopping". */
+  :where(.cv-tbtn) { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; font: inherit; font-weight: 500; letter-spacing: inherit;
+    color: var(--cv-tbtn, var(--text-muted)); text-align: start; text-decoration: none; background: none; border: 0; border-radius: 4px; cursor: pointer;
+    list-style: none; -webkit-tap-highlight-color: transparent; transition: color 0.2s var(--cv-ease); }
+  :where(.cv-tbtn:hover) { color: var(--cv-tbtn-hover, var(--text)); text-decoration: none; }
+  :where(.cv-tbtn)::-webkit-details-marker { display: none; }
+  :where(.cv-tbtn:disabled, .cv-tbtn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; }
+  @keyframes cv-spin { to { transform: rotate(360deg); } }
+  @keyframes cv-pop { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+  :where(.cv-field) { display: grid; gap: 6px; }
+  :where(.cv-label) { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  :where(.cv-input) { width: 100%; min-height: 50px; padding: 0 18px; font: inherit; font-size: 15px; color: var(--text); background: var(--cv-soft);
+    border: 1px solid transparent; border-radius: var(--cv-field-radius, 14px); outline: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+  :where(.cv-input::placeholder) { color: color-mix(in srgb, var(--text) 45%, transparent); }
+  :where(.cv-input:hover) { background: color-mix(in srgb, var(--text) 7%, var(--bg)); }
+  :where(.cv-input:focus) { background: var(--bg); border-color: var(--text); box-shadow: none; }
+  :where(textarea.cv-input) { min-height: 132px; padding: 14px 18px; resize: vertical; }
+  :where(select.cv-input) { appearance: none; padding-inline-end: 44px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 18px center; }
+  /* Focus. Fields (text, email, phone, code, search, quantity, select, textarea) show it with their own border only, for mouse, touch and
+     keyboard alike. Everything else (buttons, links, swatches, cards, checks, tabs, dots, chips) gets one thin ring, for keyboard focus only.
+     A field drawn by its wrapper (newsletter pill, search bar, quantity stepper) puts .cv-shell on the wrapper, which takes the border.
+     Sections only move the ring (offset, colour) or draw it on a proxy with var(--cv-ring); they never add their own. */
+  :where(.cv) { --cv-ring: 2px solid var(--text); --cv-ring-offset: 2px; }
+  :where(.cv :focus-visible) { outline: var(--cv-ring); outline-offset: var(--cv-ring-offset); }
+  :where(.cv [tabindex="-1"]:focus-visible) { outline: none; }
+  /* After a click or tap no ring shows, even where a script moved focus (a drawer focusing its close button). */
+  html.cv-pointer :where(.cv :focus-visible) { outline: none; }
+  :where(.cv) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"], [type="reset"], [type="image"], [type="color"]), select, textarea):focus { outline: none; }
+  .cv-shell:is(:focus, :has(input:focus, select:focus, textarea:focus)) { box-shadow: 0 0 0 1px var(--text); }
+  :where(.cv-check) { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+  :where(.cv-check input) { width: 18px; height: 18px; accent-color: var(--text); border-radius: 6px; }
+
+  :where(.cv-media) { position: relative; overflow: hidden; background: var(--surface); border-radius: var(--cv-radius, 16px); isolation: isolate; }
+  :where(.cv-media > img, .cv-media > svg, .cv-media > video, .cv-media > picture) { width: 100%; height: 100%; object-fit: cover; }
+  /* A real product (or post) without an image: a quiet tinted tile with its name, never a placeholder drawing. */
+  .cv-noimg { position: absolute; inset: 0; display: grid; place-items: center; padding: 12%; overflow: hidden; font-size: 13px; line-height: 1.35; text-align: center; color: var(--text-muted, currentColor);
+    background: color-mix(in srgb, var(--text) 6%, var(--bg)); overflow-wrap: anywhere; }
+  .cv-noimg--lg { font-family: var(--tf-font-heading_font, inherit); font-size: clamp(18px, 2vw, 26px); }
+  :where(.cv-price) { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+  :where(.cv-price__sale) { color: var(--accent); }
+  :where(.cv-price__was) { color: var(--text-muted); text-decoration: line-through; font-size: 0.9em; }
+  :where(.cv-badge) { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em;
+    border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  :where(.cv-badge--sale) { background: var(--accent); color: var(--bg); }
+  :where(.cv-badge--sold) { background: color-mix(in srgb, var(--text) 82%, transparent); color: var(--bg); }
+  :where(.cv-notice) { padding: 14px 18px; font-size: 14px; background: var(--cv-soft); border-radius: 14px; }
+  :where(.cv-notice--ok) { background: color-mix(in srgb, var(--status-ok) 10%, var(--bg)); color: color-mix(in srgb, var(--status-ok) 80%, var(--text)); }
+  /* A notice marked cv-toast floats at the bottom of the window instead of pushing the page down. */
+  .cv-toast { position: fixed; z-index: 400; inset-inline: 16px; bottom: max(24px, env(safe-area-inset-bottom)); width: auto; max-width: 440px; margin: 0 auto;
+    box-shadow: 0 0 0 1px var(--cv-line), 0 18px 44px -16px rgb(0 0 0 / 0.35); }
+  .cv-toast[hidden] { display: none; }
+  /* A confirmation toast wears the button colours of its scheme (Theme settings > Notifications); errors keep their warning colours. */
+  .cv-toast.cv-notice--ok { background: var(--btn); color: var(--btn-text); }
+  .cv-toast--top_center { top: max(20px, env(safe-area-inset-top)); bottom: auto; }
+  .cv-toast--bottom_end { inset-inline: auto 20px; margin: 0; }
+  /* The in-theme confirm dialog for destructive actions (data-cv-confirm). */
+  .cv-confirm { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); border: 0; padding: 24px; width: min(420px, calc(100vw - 32px)); border-radius: var(--cv-field-radius, 14px); background: var(--bg); color: var(--text);
+    box-shadow: 0 0 0 1px var(--cv-line), 0 24px 64px -20px rgb(0 0 0 / 0.4); }
+  .cv-confirm::backdrop { background: rgb(0 0 0 / 0.4); }
+  .cv-confirm__msg { margin: 0 0 20px; font-size: 1rem; line-height: 1.5; }
+  .cv-confirm__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  @media (prefers-reduced-motion: no-preference) { .cv-toast:not([hidden]) { animation: cv-toast-in 0.2s ease-out; } @keyframes cv-toast-in { from { opacity: 0; transform: translateY(8px); } } }
+  :where(.cv-notice--error) { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); color: color-mix(in srgb, var(--accent) 75%, var(--text)); }
+  :where(.cv-sr) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :where(.cv-icon) { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  :where([dir="rtl"] .cv-icon--dir) { transform: scaleX(-1); }
+  :where(.cv-pk-ico) { width: 1.15em; height: 1.15em; vertical-align: -0.2em; stroke-width: 1.6; }
+  :where(.cv-grid) { display: grid; gap: var(--cv-grid-gap, clamp(28px, 3vw, 40px)) var(--cv-grid-gap-x, clamp(12px, 1.6vw, 24px)); grid-template-columns: repeat(var(--cv-cols-m, 2), minmax(0, 1fr)); }
+  @media (min-width: 750px) { :where(.cv-grid) { grid-template-columns: repeat(var(--cv-cols, 4), minmax(0, 1fr)); } }
+  :where(.cv-head) { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 3.4vw, 48px); }
+  :where(.cv-head--center) { flex-direction: column; align-items: center; text-align: center; }
+  /* Tile cards are panels: rows sit as close as columns, so the gutters read as one even grid. */
+  :where(.cv-grid:has(> .cv-card--tile)) { row-gap: var(--cv-grid-gap-x, clamp(12px, 1.6vw, 24px)); }
+  :where(.cv-head p) { margin: 10px 0 0; max-width: 56ch; }
+  :where(.cv-stars) { --cv-star: var(--text); display: inline-block; width: 72px; height: 13px;
+    background: linear-gradient(90deg, var(--cv-star) var(--cv-rating, 0%), color-mix(in srgb, var(--text) 16%, transparent) var(--cv-rating, 0%));
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1L8 11.8l-4.7 2.4.9-5.1L.5 5.5l5.2-.8z'/%3E%3C/svg%3E") 0 0 / 14.4px 13px repeat-x;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 0l2.3 4.7 5.2.8-3.7 3.6.9 5.1L8 11.8l-4.7 2.4.9-5.1L.5 5.5l5.2-.8z'/%3E%3C/svg%3E") 0 0 / 14.4px 13px repeat-x; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      :where(.cv-reveal) { animation: cv-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      @keyframes cv-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+  /* Section spacing (each section's "Space above and below"). */
+  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
+  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
+  .cv-section.cv-pad--none { padding-block: 0; }
+  .cv-section.cv-pad--top-none { padding-top: 0; }
+
+  /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
+  @media (max-width: 749px) {
+    :where(.cv-btn--link) { min-height: 44px; padding-block: 12px; }
+    :where(.cv-btn--sm) { min-height: 44px; padding-block: 12px; }
+    /* The padding gives a 44px target; the equal negative margin keeps the line where it was, also inside a sentence. */
+    :where(.cv-tbtn) { padding-block: 12px; margin-block: -12px; }
+  }
+  /* Wishlist limit: when the wishlist is full, hearts that would add are dimmed and explain at the button (on a card, across the foot of its image). */
+  :where([data-cv-wish].is-full) { opacity: 0.5; cursor: not-allowed; }
+  :where(.cv-wishmsg) { position: absolute; z-index: 6; inset-block-start: calc(100% + 8px); inset-inline-start: 0; width: max-content; max-width: min(280px, 80vw); margin: 0; padding: 9px 12px;
+    font-size: 13px; line-height: 1.4; text-align: start; color: var(--bg); background: var(--text); border-radius: 10px; box-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.35); }
+  :where(.cv-wishmsg[hidden]) { display: none; }
+  :where(.cv-card__media > .cv-wishmsg) { inset: auto 8px 8px; width: auto; max-width: none; }
+  @media (prefers-reduced-motion: no-preference) { :where(.cv-wishmsg) { animation: cv-wishmsg-in 0.2s var(--cv-ease, ease-out); } @keyframes cv-wishmsg-in { from { opacity: 0; transform: translateY(4px); } } }
+
+/* Editor-only note on a section that shoppers can't see yet. */
+.cv-editor-hint { margin: 0 auto 16px; max-width: 640px; padding: 10px 14px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--text-muted); border: 1px dashed var(--cv-line); border-radius: 12px; }
+
+/* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
+   section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
+  :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-text--small) { font-size: 14px; }
+  :where(.cv-blk-text--medium) { font-size: 17px; }
+  :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
+  :where(.cv-blk-buttons) { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  :where(.cv-blk-image) { width: var(--cv-blk-w, 100%); max-width: 100%; }
+  :where(.cv-blk-image img) { display: block; width: 100%; height: auto; }
+  :where(.cv-blk-image--square img) { aspect-ratio: 1 / 1; object-fit: cover; }
+  :where(.cv-blk-image--portrait img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  :where(.cv-blk-image--landscape img) { aspect-ratio: 4 / 3; object-fit: cover; }
+  :where(.cv-blk-image__ph) { display: block; aspect-ratio: 4 / 3; background: var(--cv-soft); border-radius: var(--cv-radius, 16px); overflow: hidden; }
+  :where(.cv-blk-image__ph svg) { width: 100%; height: 100%; }
+  :where(.cv-blk-spacer) { height: var(--cv-blk-h, 32px); width: 100%; }
+  :where(.cv-blk-spacer--line) { display: flex; align-items: center; }
+  :where(.cv-blk-spacer--line)::before { content: ""; flex: 1; border-top: 1px solid var(--cv-line); }
+  .cv-blk-hint { margin: 0; }
+  :where(.cv-blk-heading__link) { color: inherit; text-decoration: none; }
+  :where(.cv-blk-heading__link:hover) { text-decoration: underline; text-underline-offset: 0.12em; text-decoration-thickness: 1px; }
+  /* An eyebrow that links (the product page's vendor): underlined on hover only. */
+  :where(.cv-eyebrow__link) { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :where(.cv-eyebrow__link:hover) { text-decoration: underline; }
+/* A tile's own link (promo and split tiles, mega menu promotions): the pointer target over the whole tile. Its heading and button blocks carry the
+   same link for keyboards and screen readers; they sit above it, and the rest of the content lets clicks through to it. */
+  :where(.cv-tile-link) { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  :where(.cv-tile-over) { position: relative; z-index: 2; }
+  :where(.cv-tile-link ~ .cv-tile-over) { pointer-events: none; }
+  :where(.cv-tile-link ~ .cv-tile-over :is(a, button, input, select, textarea, video, [tabindex])) { pointer-events: auto; }
+  /* The platform metafield block (theme:metafield): the storefront writes its markup (tf-metafield); Canvas styles it. */
+  :where(.tf-metafield) { display: grid; gap: 4px; }
+  :where(.tf-metafield__label) { font-size: 13px; color: var(--text-muted); }
+  :where(.tf-metafield__value) { font-size: 15px; overflow-wrap: anywhere; }
+  :where(.tf-metafield__list) { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  :where(.tf-metafield--list-product-reference, .tf-metafield--list-variant-reference) :where(.tf-metafield__reference) { display: inline-flex; padding: 6px 14px; font-size: 14px; text-decoration: none; background: var(--cv-soft); border-radius: 999px; }
+  :where(.tf-metafield__image, .tf-metafield__video) { max-width: 100%; height: auto; border-radius: 12px; }
+  :where(.tf-metafield__file) { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 8px 14px; font-size: 14px; text-decoration: none; background: var(--cv-soft); border-radius: 999px; }
+  :where(.tf-metafield__json) { margin: 0; font: inherit; white-space: pre-wrap; }
+  :where(.tf-metafield-notice) { font-size: 14px; }
+  :where(.cv-pl__block) { margin-block: 12px; }
+
+/* The chat floats over the page: no section background behind its button (every .cv section gets var(--bg)). */
+.cv-chat { background: none; --cv-chat-lift: 0px; --cv-chat-edge: 16px; position: fixed; z-index: 70; bottom: calc(var(--cv-chat-edge) + env(safe-area-inset-bottom, 0px) + var(--cv-chat-lift)); inset-inline-end: max(var(--cv-chat-edge), env(safe-area-inset-right, 0px)); transition: bottom 0.3s var(--cv-ease); }
+.cv-chat--start { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge), env(safe-area-inset-left, 0px)); }
+.cv-chat--edge-small { --cv-chat-edge: 10px; }
+.cv-chat--edge-large { --cv-chat-edge: 28px; }
+.cv-chat[hidden] { display: none; }
+.cv-chat.is-tucked:not(.is-open) .cv-chat__fab { opacity: 0; pointer-events: none; }
+.cv-chat__fab { max-width: calc(100vw - 2 * var(--cv-chat-edge)); padding-block: 8px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); transition: background-color 0.2s, color 0.2s, transform 0.2s var(--cv-ease), opacity 0.2s; }
+.cv-chat__fab-label { white-space: normal; text-align: start; line-height: 1.2; overflow-wrap: anywhere; }
+.cv-chat--btn-icon .cv-chat__fab { width: 50px; min-width: 50px; padding: 0; }
+.cv-chat--btn-icon .cv-chat__fab-label { display: none; }
+
+.cv-chat__fab svg { flex: none; }
+.cv-chat.is-open .cv-chat__fab { display: none; }
+.cv-chat__badge { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--lift);
+  font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+.cv-chat__badge[hidden] { display: none; }
+.cv-chat__panel { position: fixed; z-index: 1; bottom: calc(var(--cv-chat-edge) + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(var(--cv-chat-edge), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column;
+  width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 32px)); background: var(--bg); color: var(--text); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); animation: cv-chat-in 0.35s var(--cv-ease); }
+.cv-chat--start .cv-chat__panel { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge), env(safe-area-inset-left, 0px)); }
+.cv-chat__panel[hidden] { display: none; }
+@keyframes cv-chat-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.cv-chat__head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 14px 20px; background: var(--text); color: var(--bg); }
+.cv-chat__who { flex: 1; min-width: 0; }
+.cv-chat__title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.cv-chat__status { display: flex; align-items: center; gap: 7px; margin: 3px 0 0; font-size: 13px; opacity: 0.8; }
+.cv-chat__status i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.45; }
+.cv-chat.is-online .cv-chat__status i { background: var(--status-ok-inverse); opacity: 1; }
+.cv-chat__x { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.cv-chat__x:hover { background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.cv-chat__log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; }
+.cv-chat__msg { max-width: 85%; padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg))); font-size: 15px; line-height: 1.45; }
+.cv-chat__msg p { margin: 0; }
+.cv-chat__msg--shopper { align-self: flex-end; border-radius: 18px 18px 6px 18px; background: var(--text); color: var(--bg); }
+.cv-chat__msg--shopper.is-sending { opacity: 0.6; }
+.cv-chat__msg--assistant { box-shadow: inset 0 0 0 2px var(--accent); }
+.cv-chat__msg--system, .cv-chat__sys { align-self: center; max-width: 100%; padding: 0; background: none; font-size: 13px; color: var(--text-muted); text-align: center; }
+.cv-chat__by { font-size: 12.5px; font-weight: 700; margin-bottom: 2px !important; overflow-wrap: anywhere; }
+.cv-chat__text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cv-chat__time { display: block; margin-top: 4px; font-size: 11.5px; opacity: 0.6; }
+.cv-chat__att { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; color: inherit; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.cv-chat__att small { font-weight: 400; opacity: 0.7; }
+.cv-chat__att--img img { display: block; max-width: 100%; max-height: 240px; height: auto; border-radius: 12px; }
+.cv-chat__offer { align-self: stretch; display: grid; gap: 10px; padding: 14px; border-radius: 16px; box-shadow: inset 0 0 0 2px var(--text); font-size: 15px; }
+.cv-chat__offer p { margin: 0; }
+.cv-chat__offer-do { display: flex; flex-wrap: wrap; gap: 8px; }
+.cv-chat__offer-do .cv-btn { flex: 1 1 auto; }
+/* Typing: a bubble with three dots that rise in turn, like a messaging app. Reduced motion: the dots fade instead. */
+.cv-chat__typing { display: inline-flex; align-self: flex-start; align-items: center; min-height: 40px; padding: 12px 16px; animation: cv-chat-pop 0.25s var(--cv-ease); }
+.cv-chat__dots { display: inline-flex; gap: 5px; }
+.cv-chat__dots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.45; animation: cv-chat-dot 1.2s ease-in-out infinite; }
+.cv-chat__dots i:nth-child(2) { animation-delay: 0.15s; }
+.cv-chat__dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cv-chat-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes cv-chat-pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+.cv-chat__typing[hidden], .cv-chat__email[hidden], .cv-chat__note[hidden], .cv-chat__err[hidden], .cv-chat__files[hidden] { display: none; }
+.cv-chat__email { display: grid; gap: 8px; padding: 12px 16px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.cv-chat__note { margin: 0; font-size: 14px; color: var(--text-muted); }
+.cv-chat__note--set { padding: 10px 16px 0; }
+.cv-chat__email input { min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg))); color: var(--text); font: inherit; font-size: 16px; }
+.cv-chat__email .cv-btn { justify-self: start; }
+.cv-chat__err { margin: 0; padding: 8px 16px 0; font-size: 14px; color: var(--text); font-weight: 600; }
+.cv-chat__files { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 10px 16px 0; list-style: none; }
+.cv-chat__files li { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 4px 4px 12px; border-radius: 999px; background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg))); font-size: 13px; }
+.cv-chat__files li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 180px; }
+.cv-chat__files small { opacity: 0.7; }
+.cv-chat__file-x { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 18px; cursor: pointer; }
+.cv-chat__compose { display: flex; align-items: flex-end; gap: 6px; padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px)) 10px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.cv-chat__attach { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; color: var(--text-muted); }
+.cv-chat__attach:hover { color: var(--text); background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg))); }
+.cv-chat__attach input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cv-chat__compose textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 140px; padding: 11px 14px; border: 0; border-radius: 22px; resize: none; background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg)));
+  color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; }
+.cv-chat__send { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--text); color: var(--bg); cursor: pointer; }
+.cv-chat__send:disabled { opacity: 0.5; cursor: default; }
+.cv-chat__cart { display: none; }
+.cv-chat button:focus, .cv-chat button:focus-visible, .cv-chat textarea:focus, .cv-chat input:focus, .cv-chat a:focus { outline: none; }
+@media (max-width: 639px) {
+  .cv-chat--btn-auto .cv-chat__fab { width: 50px; min-width: 50px; padding: 0; }
+  .cv-chat--btn-auto .cv-chat__fab-label { display: none; }
+  .cv-chat__panel { inset: var(--cv-vv-top, 0px) 0 auto 0 !important; width: 100%; height: 100%; height: var(--cv-vv-h, 100dvh); border-radius: 0; box-shadow: none; animation: none; }
+  .cv-chat__head { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  html.cv-chat-on { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .cv-chat, .cv-chat__fab, .cv-chat__panel, .cv-chat__typing { transition: none; animation: none; }
+  .cv-chat__dots i { animation-name: cv-chat-fade; } }
+@keyframes cv-chat-fade { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.cv-chat__modes { display: inline-flex; gap: 2px; margin-top: 10px; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.cv-chat__modes[hidden], .cv-chat__case[hidden] { display: none; }
+.cv-chat__modes button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13.5px; font-weight: 650; line-height: 1.2; cursor: pointer; opacity: 0.8; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
+.cv-chat__modes button[aria-pressed="true"] { background: var(--bg); color: var(--text); opacity: 1; }
+.cv-chat__modes button:disabled { cursor: default; }
+.cv-chat__case { margin: 10px 0 0; font-size: 13px; font-weight: 650; opacity: 0.85; overflow-wrap: anywhere; }
+.cv-chat__offer--link { gap: 8px; }
+.cv-chat__offer--link .cv-btn { justify-self: start; }
+.cv-chat__msg--assistant:has(.cv-chat__cards) { max-width: 100%; }
+.cv-chat__cards { display: flex; gap: 8px; margin: 10px -4px 2px; padding: 0 4px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+.cv-chat__card { flex: 0 0 168px; display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 14px; background: var(--bg); color: var(--text); scroll-snap-align: start; }
+.cv-chat__card-img { display: block; aspect-ratio: 1; border-radius: 10px; background: var(--cv-soft, color-mix(in srgb, var(--text) 6%, var(--bg))); overflow: hidden; }
+.cv-chat__card-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cv-chat__card-title { font-size: 14px; font-weight: 650; line-height: 1.3; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.cv-chat__card-price { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; font-size: 14px; }
+.cv-chat__card-price s { color: var(--text-muted); }
+.cv-chat__card-opts { display: grid; gap: 6px; }
+.cv-chat__opt-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.cv-chat__opt { min-height: 30px; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; line-height: 1.2; cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.cv-chat__opt[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); }
+.cv-chat__opt.is-out { opacity: 0.5; text-decoration: line-through; }
+.cv-chat__card-add { margin-top: auto; width: 100%; white-space: normal; }
+/* Voice: the Talk button sits by Send; during a call the compose bar gives way to the call bar. */
+.cv-chat__talk { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cv-soft, color-mix(in srgb, var(--text) 7%, var(--bg))); color: var(--text); cursor: pointer; }
+.cv-chat__talk:hover { background: color-mix(in srgb, var(--text) 14%, var(--bg)); }
+.cv-chat__talk[hidden], .cv-chat__call[hidden] { display: none; }
+.cv-chat.is-call .cv-chat__compose, .cv-chat.is-call .cv-chat__files, .cv-chat.is-call .cv-chat__email { display: none; }
+.cv-chat__call { display: flex; align-items: center; gap: 12px; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px)) 16px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: var(--text); color: var(--bg); }
+.cv-chat__call-text { flex: 1; min-width: 0; display: grid; gap: 1px; font-size: 13.5px; line-height: 1.3; }
+.cv-chat__call-text strong { font-size: 15px; }
+.cv-chat__call-text span { opacity: 0.75; }
+.cv-chat__call-end { flex: none; background: var(--bg); color: var(--text); }
+.cv-chat__wave { display: inline-flex; align-items: center; gap: 3px; height: 28px; flex: none; }
+.cv-chat__wave i { width: 4px; height: 8px; border-radius: 2px; background: var(--status-ok-inverse); opacity: 0.5; }
+.cv-chat__call.is-live .cv-chat__wave i { opacity: 1; animation: cv-chat-wave 1s ease-in-out infinite; }
+.cv-chat__call.is-live .cv-chat__wave i:nth-child(2) { animation-delay: 0.15s; }
+.cv-chat__call.is-live .cv-chat__wave i:nth-child(3) { animation-delay: 0.3s; }
+.cv-chat__call.is-live .cv-chat__wave i:nth-child(4) { animation-delay: 0.45s; }
+.cv-chat__call:not(.is-live) .cv-chat__wave i { animation: cv-chat-fade 1.2s ease-in-out infinite; }
+@keyframes cv-chat-wave { 0%, 100% { height: 8px; } 50% { height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .cv-chat__call.is-live .cv-chat__wave i { animation: cv-chat-fade 1.2s ease-in-out infinite; height: 14px; } }
+</style>
+{%- comment -%} Live Chat. The platform runs the chat (shop.live_chat.script_url defines window.TringifyChat); this block is its design.
+Shown only while the store has Live Chat on. Whether staff are online is read live in the browser, never printed into the page (pages are cached). {%- endcomment -%}
+{%- if shop.live_chat.enabled -%}
+{%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
+{%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
+<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--edge-{{ settings.edge | default: 'medium' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" data-cv-chat data-store="{{ shop.name | escape }}">
+  <button class="cv-btn cv-chat__fab" type="button" data-cv-chat-open aria-expanded="false" aria-controls="cv-chat-panel" aria-label="{{ cv_ch_label | escape }}">
+    {%- case settings.icon -%}
+    {%- when 'message' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z M4 7l8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    {%- when 'help' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
+    {%- else -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6a.5.5 0 0 1-.8-.4V16h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    {%- endcase -%}
+    <span class="cv-chat__fab-label" dir="auto" aria-hidden="true">{{ cv_ch_label }}</span>
+    <span class="cv-chat__badge" data-cv-chat-unread hidden></span>
+  </button>
+  <section class="cv-chat__panel" id="cv-chat-panel" data-cv-chat-panel role="dialog" aria-modal="false" aria-labelledby="cv-chat-title" hidden>
+    <header class="cv-chat__head">
+      <div class="cv-chat__who">
+        <p class="cv-chat__title" id="cv-chat-title" dir="auto">{{ cv_ch_title }}</p>
+        <p class="cv-chat__status" data-cv-chat-status aria-live="polite"><i aria-hidden="true"></i><span data-cv-chat-status-text>{{ 'chat.connecting' | t }}</span></p>
+        {%- comment -%} With the team and the AI Sales Assistant both on, the chat opens on the assistant and this switcher moves it to the team. {%- endcomment -%}
+        <div class="cv-chat__modes" role="group" aria-label="{{ 'chat.mode_label' | t }}" data-cv-chat-modes{% unless shop.live_chat.team and shop.live_chat.ai_assistant %} hidden{% endunless %}><button type="button" data-cv-chat-mode="ai" aria-pressed="{% if shop.live_chat.ai_assistant %}true{% else %}false{% endif %}">{{ 'chat.mode_ai' | t }}</button><button type="button" data-cv-chat-mode="team" aria-pressed="{% if shop.live_chat.ai_assistant %}false{% else %}true{% endif %}">{{ 'chat.mode_team' | t }}</button></div>
+        <p class="cv-chat__case" data-cv-chat-case hidden></p>
+      </div>
+      <button class="cv-chat__x" type="button" data-cv-chat-close aria-label="{{ 'chat.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="cv-chat__log" data-cv-chat-log role="log" aria-live="polite" aria-relevant="additions">
+      <div class="cv-chat__msg cv-chat__msg--staff cv-chat__msg--welcome"><p class="cv-chat__by" dir="auto">{{ shop.name }}</p><p class="cv-chat__text" dir="auto">{{ shop.live_chat.welcome_message }}</p></div>
+    </div>
+    {%- comment -%} Typing: a chat bubble with three bouncing dots, placed at the end of the conversation while the other side writes.
+    The words are for screen readers only. {%- endcomment -%}
+    <div class="cv-chat__msg cv-chat__msg--staff cv-chat__typing" data-cv-chat-typing hidden><span class="cv-chat__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cv-sr" data-cv-chat-typing-text>{{ 'chat.typing' | t }}</span></div>
+    <form class="cv-chat__email" data-cv-chat-email hidden novalidate>
+      <p class="cv-chat__note">{{ 'chat.offline_note' | t }}</p>
+      <label class="cv-sr" for="cv-chat-email">{{ 'chat.email' | t }}</label>
+      <input id="cv-chat-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="{{ 'chat.email' | t }}">
+      <label class="cv-sr" for="cv-chat-name">{{ 'chat.name' | t }}</label>
+      <input id="cv-chat-name" type="text" name="name" autocomplete="name" placeholder="{{ 'chat.name_optional' | t }}">
+      <button class="cv-btn cv-btn--sm" type="submit">{{ 'chat.email_save' | t }}</button>
+    </form>
+    <p class="cv-chat__note cv-chat__note--set" data-cv-chat-email-set hidden></p>
+    <p class="cv-chat__err" data-cv-chat-err role="alert" hidden></p>
+    <ul class="cv-chat__files" data-cv-chat-files hidden></ul>
+    {%- comment -%} A voice call with the assistant (shown while the store offers voice): who is talking, a live sign and End.
+    What both sides say arrives as chat messages above. {%- endcomment -%}
+    <div class="cv-chat__call" data-cv-chat-call role="status" aria-live="polite" hidden>
+      <span class="cv-chat__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="cv-chat__call-text"><strong>{{ 'chat.call_title' | t }}</strong><span data-cv-chat-call-state>{{ 'chat.call_connecting' | t }}</span></span>
+      <button class="cv-btn cv-btn--sm cv-chat__call-end" type="button" data-cv-chat-talk-end>{{ 'chat.call_end' | t }}</button>
+    </div>
+    <form class="cv-chat__compose" data-cv-chat-compose>
+      <label class="cv-chat__attach" aria-label="{{ 'chat.attach' | t }}" title="{{ 'chat.attach' | t }}">
+        <input type="file" data-cv-chat-file multiple accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </label>
+      <label class="cv-sr" for="cv-chat-input">{{ 'chat.message' | t }}</label>
+      <textarea id="cv-chat-input" data-cv-chat-input rows="1" maxlength="2000" dir="auto" placeholder="{{ 'chat.placeholder' | t }}"></textarea>
+      <button class="cv-chat__talk" type="button" data-cv-chat-talk aria-label="{{ 'chat.talk' | t }}" title="{{ 'chat.talk' | t }}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="cv-chat__send" type="submit" aria-label="{{ 'chat.send' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+  {%- comment -%} The theme's own add-to-bag, used when the store's assistant offers a product and the shopper agrees. {%- endcomment -%}
+  {% form 'cart_add', class: 'cv-chat__cart', data-cv-chat-cart: '' %}<input type="hidden" name="product_id" value=""><input type="hidden" name="variant_id" value=""><input type="hidden" name="quantity" value="1">{% endform %}
+  <span hidden data-cv-chat-copy data-t-online="{{ 'chat.online' | t | escape }}" data-t-offline="{{ 'chat.offline' | t | escape }}" data-t-connecting="{{ 'chat.connecting' | t | escape }}" data-t-typing="{{ 'chat.typing' | t | escape }}" data-t-you="{{ 'chat.you' | t | escape }}" data-t-assistant="{{ 'chat.assistant' | t | escape }}" data-t-reply-to="{{ 'chat.reply_to' | t | escape }}" data-t-too-big="{{ 'chat.too_big' | t | escape }}" data-t-bad-type="{{ 'chat.bad_type' | t | escape }}" data-t-too-many="{{ 'chat.too_many' | t | escape }}" data-t-failed="{{ 'chat.failed' | t | escape }}" data-t-bad-email="{{ 'chat.bad_email' | t | escape }}" data-t-ended="{{ 'chat.ended' | t | escape }}" data-t-offer="{{ 'chat.offer' | t | escape }}" data-t-offer-yes="{{ 'chat.offer_yes' | t | escape }}" data-t-offer-no="{{ 'chat.offer_no' | t | escape }}" data-t-added="{{ 'chat.added' | t | escape }}" data-t-remove="{{ 'chat.remove_file' | t | escape }}" data-t-ai-status="{{ 'chat.ai_status' | t | escape }}" data-t-assistant-typing="{{ 'chat.assistant_typing' | t | escape }}" data-t-handed-over="{{ 'chat.handed_over' | t | escape }}" data-t-person-asked="{{ 'chat.person_asked' | t | escape }}" data-t-now-team="{{ 'chat.now_team' | t | escape }}" data-t-now-ai="{{ 'chat.now_ai' | t | escape }}" data-t-view-product="{{ 'chat.view_product' | t | escape }}" data-t-see-results="{{ 'chat.see_results' | t | escape }}" data-t-open-page="{{ 'chat.open_page' | t | escape }}" data-t-choose="{{ 'chat.choose' | t | escape }}" data-t-sold-out="{{ 'chat.sold_out' | t | escape }}" data-t-added-short="{{ 'chat.added_short' | t | escape }}" data-t-buy-now="{{ 'chat.buy_now' | t | escape }}" data-t-options="{{ 'chat.options' | t | escape }}" data-t-call-connecting="{{ 'chat.call_connecting' | t | escape }}" data-t-call-listening="{{ 'chat.call_listening' | t | escape }}" data-t-call-ended="{{ 'chat.call_ended' | t | escape }}" data-t-call-time-limit="{{ 'chat.call_time_limit' | t | escape }}" data-t-call-unavailable="{{ 'chat.call_unavailable' | t | escape }}" data-t-call-microphone="{{ 'chat.call_microphone' | t | escape }}" data-t-call-handover="{{ 'chat.call_handover' | t | escape }}" data-t-case-ref="{{ 'chat.case_ref' | t | escape }}" data-t-new="{{ 'chat.unread' | t | escape }}"></span>
+</div>
+{%- comment -%} What the assistant should know about this page: the bag here, and the product from the product section (data-cv-pdp-slug). {%- endcomment -%}
+<span hidden data-cv-chat-page data-count="{{ cart.item_count }}" data-total="{% if cart.total %}{{ cart.total | money: trim_zeros: true | escape }}{% endif %}"></span>
+<script src="{{ shop.live_chat.script_url }}" defer></script>
+<script>
+(function () {
+  var root = document.querySelector("[data-cv-chat]"); if (!root || root.__cv) return; root.__cv = 1;
+  var $ = function (s) { return root.querySelector(s); };
+  var T = {}, cp = $("[data-cv-chat-copy]").dataset; for (var k in cp) if (k.indexOf("t") === 0) T[k.charAt(1).toLowerCase() + k.slice(2).replace(/[A-Z]/g, function (c) { return "_" + c.toLowerCase(); })] = cp[k];
+  var fab = $("[data-cv-chat-open]"), panel = $("[data-cv-chat-panel]"), log = $("[data-cv-chat-log]"), input = $("[data-cv-chat-input]"),
+      compose = $("[data-cv-chat-compose]"), fileIn = $("[data-cv-chat-file]"), filesUl = $("[data-cv-chat-files]"), err = $("[data-cv-chat-err]"),
+      emailForm = $("[data-cv-chat-email]"), emailSet = $("[data-cv-chat-email-set]"), typingEl = $("[data-cv-chat-typing]"), unread = $("[data-cv-chat-unread]");
+  var store = root.getAttribute("data-store") || "", seen = {}, echoed = {}, files = [], chat = null, started = null, typingTimer, unreadN = 0, limits = { message_max_chars: 2000, attachment_max_bytes: 10485760, attachments_per_message: 5, attachment_types: ["image/jpeg","image/png","image/gif","image/webp","application/pdf","text/plain"] };
+
+  /* Keep the button clear of add-to-bag: the sticky bar and any add-to-bag button showing at the bottom of the screen. */
+  var lifting = 0;
+  function lift() {
+    lifting = 0;
+    var h = innerHeight, band = h - 16 - 56, fx = fab.getBoundingClientRect(), x0 = fx.left - 8, x1 = fx.right + 8, up = 0, hide = false;
+    if (!fx.width) return;
+    document.querySelectorAll("[data-cv-satc].is-shown, .cv-pdp__add").forEach(function (o) {
+      if (root.contains(o)) return;
+      var r = o.getBoundingClientRect();
+      if (!r.height || r.bottom <= band || r.top >= h || r.right <= x0 || r.left >= x1) return;
+      var need = h - r.top + 8 - 16;
+      if (need > 220) hide = true; else up = Math.max(up, need);
+    });
+    root.style.setProperty("--cv-chat-lift", up + "px");
+    root.classList.toggle("is-tucked", hide);
+  }
+  function queue() { if (!lifting) lifting = requestAnimationFrame(lift); }
+  var bar0 = document.querySelector("[data-cv-satc]");
+  if (bar0 && window.MutationObserver) new MutationObserver(queue).observe(bar0, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", queue); addEventListener("scroll", queue, { passive: true }); setTimeout(lift, 300);
+
+  function showErr(t) { err.textContent = t || ""; err.hidden = !t; }
+  /* Who answers: "ai" (the store's AI Sales Assistant) or "team". The assistant answers right away; for the team, online is live. */
+  var mode = null, modes = $("[data-cv-chat-modes]");
+  function setMode(m) {
+    mode = m === "ai" ? "ai" : "team"; root.classList.toggle("is-ai", mode === "ai");
+    modes.querySelectorAll("[data-cv-chat-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cv-chat-mode") === mode)); });
+    status(); talkable();
+  }
+  function status() {
+    if (!chat) return;
+    var ai = mode === "ai", on = ai || !!chat.online;
+    root.classList.toggle("is-online", on);
+    $("[data-cv-chat-status-text]").textContent = ai ? T.ai_status : on ? T.online : T.offline;
+    /* An email is needed when the team answers later: the team is offline, or the chat became a help request. */
+    var later = (!ai && !chat.online) || !!chat.case;
+    emailForm.hidden = !later || !!chat.email;
+    emailSet.hidden = !chat.email || !later;
+    if (chat.email) emailSet.textContent = (T.reply_to || "").replace("{email}", chat.email);
+  }
+  function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(m, quiet) {
+    if (!m || (m.id && seen[m.id])) return; if (m.id) seen[m.id] = 1;
+    if (m.client_id) { echoed[m.client_id] = 1; var mine = log.querySelector('[data-client="' + m.client_id + '"]'); if (mine) mine.remove(); }
+    var kind = ["shopper","staff","assistant","system"].indexOf(m.author_kind) >= 0 ? m.author_kind : "staff";
+    if (kind === "system") {
+      /* The platform's system lines are English; show them in the shopper's language. A handover moves the chat to the team. */
+      var sys = m.text === "Handed over to the team" ? T.handed_over : m.text === "Asked to talk to a person" ? T.person_asked : m.text;
+      if (m.text === "Handed over to the team" || m.text === "Asked to talk to a person") { modes.hidden = true; setMode("team"); }
+      log.appendChild(el("p", "cv-chat__sys", sys)); scroll(); return;
+    }
+    var b = el("div", "cv-chat__msg cv-chat__msg--" + kind);
+    if (kind !== "shopper" && kind !== "system") b.appendChild(el("p", "cv-chat__by", m.author_name || (kind === "assistant" ? T.assistant : store))).dir = "auto";
+    if (m.text) { var p = el("p", "cv-chat__text", m.text); p.dir = "auto"; b.appendChild(p); }
+    (m.attachments || []).forEach(function (a) {
+      var link = el("a", "cv-chat__att"); link.href = a.url; link.target = "_blank"; link.rel = "noopener";
+      if (/^image\//.test(a.content_type || "")) { var img = el("img"); img.src = a.url; img.alt = a.filename || ""; img.loading = "lazy"; link.appendChild(img); link.classList.add("cv-chat__att--img"); }
+      else { link.appendChild(el("span", "", a.filename || "")); link.appendChild(el("small", "", fmtSize(a.size || 0))); }
+      b.appendChild(link);
+    });
+    if (kind === "assistant" && m.cards && m.cards.length) b.appendChild(cards(m.cards));
+    if (m.created_at) { var d = new Date(m.created_at); if (!isNaN(d)) { var t = el("time", "cv-chat__time", d.toLocaleTimeString(document.documentElement.lang || undefined, { hour: "numeric", minute: "2-digit" })); t.dateTime = m.created_at; b.appendChild(t); } }
+    log.appendChild(b);
+    if (!typingEl.hidden) log.appendChild(typingEl);
+    if (!quiet && kind !== "shopper" && panel.hidden) { unreadN++; unread.hidden = false; unread.textContent = unreadN; unread.setAttribute("aria-label", T.new || ""); }
+    scroll();
+  }
+  function scroll() { log.scrollTop = log.scrollHeight; }
+
+  /* Prices come as "1199.00 INR": shown in the page's language, whole amounts without decimals. */
+  function price(v) {
+    var m = /^(-?[\d.]+)\s*([A-Z]{3})?$/.exec(String(v || "").trim()); if (!m) return v || "";
+    var n = Number(m[1]); if (!m[2]) return m[1];
+    try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency: m[2], minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); } catch (x) { return m[1] + " " + m[2]; }
+  }
+  /* Product cards the assistant shows with a reply: photo (never cropped), price, an option picker and Add to bag. */
+  function cards(list) {
+    var row = el("div", "cv-chat__cards");
+    list.slice(0, 4).forEach(function (c) {
+      var card = el("article", "cv-chat__card"), vs = c.variants || [], pick = null;
+      var media = el("a", "cv-chat__card-img"); media.href = c.url; media.tabIndex = -1; media.setAttribute("aria-hidden", "true");
+      if (c.image) { var img = el("img"); img.src = c.image; img.alt = ""; img.loading = "lazy"; media.appendChild(img); }
+      card.appendChild(media);
+      var t = el("a", "cv-chat__card-title", c.title); t.href = c.url; t.dir = "auto"; card.appendChild(t);
+      var pr = el("p", "cv-chat__card-price"); var now = el("span", "", price(c.price)); pr.appendChild(now);
+      if (c.compare_at && c.compare_at !== c.price) pr.appendChild(el("s", "", price(c.compare_at)));
+      card.appendChild(pr);
+      var add = el("button", "cv-btn cv-btn--sm cv-chat__card-add"); add.type = "button";
+      function state() {
+        var v = pick || (vs.length === 1 ? vs[0] : null);
+        var gone = !c.available || (v ? !v.available : vs.length > 0 && !vs.some(function (x) { return x.available; }));
+        add.disabled = gone || (vs.length > 1 && !pick);
+        add.textContent = gone ? T.sold_out : vs.length > 1 && !pick ? T.choose : T.offer_yes;
+        if (v && v.price && v.price !== c.price) now.textContent = price(v.price);
+      }
+      if (vs.length > 1) {
+        /* Options grouped the way the variant titles name them ("Black / M": colour, then size): one row of values per
+           option, and the variant is the one matching every pick. A value no available variant offers is struck out. */
+        var parts = vs.map(function (v) { return String(v.title || "").split(" / "); }), n = parts[0].length;
+        if (!parts.every(function (x) { return x.length === n; })) { n = 1; parts = vs.map(function (v) { return [String(v.title || "")]; }); }
+        var chosen = [], groups = [];
+        var box = el("div", "cv-chat__card-opts"); box.setAttribute("role", "group"); box.setAttribute("aria-label", T.options || "");
+        for (var g = 0; g < n; g++) {
+          var vals = []; parts.forEach(function (x) { if (vals.indexOf(x[g]) < 0) vals.push(x[g]); });
+          var rowg = el("div", "cv-chat__opt-row"); groups.push(rowg);
+          vals.forEach(function (val) {
+            var o = el("button", "cv-chat__opt", val); o.type = "button"; o.dir = "auto"; o.setAttribute("aria-pressed", "false"); o.dataset.g = g; o.dataset.v = val;
+            o.onclick = function () { var gi = Number(this.dataset.g); chosen[gi] = chosen[gi] === this.dataset.v ? undefined : this.dataset.v; refresh(); };
+            rowg.appendChild(o);
+          });
+          box.appendChild(rowg);
+        }
+        var refresh = function () {
+          groups.forEach(function (rowg, gi) {
+            rowg.querySelectorAll(".cv-chat__opt").forEach(function (o) {
+              o.setAttribute("aria-pressed", String(chosen[gi] === o.dataset.v));
+              var can = vs.some(function (v, vi) { return v.available && parts[vi].every(function (pv, k) { return k === gi ? pv === o.dataset.v : chosen[k] === undefined || pv === chosen[k]; }); });
+              o.classList.toggle("is-out", !can);
+            });
+          });
+          var vi = -1; for (var x = 0; x < vs.length; x++) if (parts[x].every(function (pv, k) { return pv === chosen[k]; })) { vi = x; break; }
+          pick = vi >= 0 ? vs[vi] : null; state();
+        };
+        card.appendChild(box);
+      }
+      add.onclick = function () {
+        var v = pick || (vs.length === 1 ? vs[0] : null); add.disabled = true; showErr("");
+        chat.addToCart(c.product_id, v ? v.id : null, 1).then(function () { add.textContent = T.added_short; setTimeout(state, 2000); },
+          function (x) { state(); showErr((x && x.message) || T.failed); });
+      };
+      state(); card.appendChild(add); row.appendChild(card);
+    });
+    return row;
+  }
+  function ensure() {
+    if (!chat) return Promise.reject(new Error("not loaded"));
+    if (!started) started = chat.start().then(function (r) { status(); return r; }, function (e) { started = null; throw e; });
+    return started;
+  }
+  function wire(c) {
+    chat = c;
+    c.on("message", function (m) { render(m); });
+    c.on("history", function (list) { (list || []).forEach(function (m) { render(m, true); }); if (list && list.length) ensure().catch(function () {}); });
+    c.on("case", showCase);
+    c.on("online", status);
+    c.on("typing", function (t) {
+      if (!t || t.author_kind === "shopper") return;
+      var ai = t.author_kind === "assistant";
+      typingEl.className = "cv-chat__msg cv-chat__msg--" + (ai ? "assistant" : "staff") + " cv-chat__typing";
+      typingEl.querySelector("[data-cv-chat-typing-text]").textContent = ai ? T.assistant_typing : T.typing;
+      log.appendChild(typingEl); typingEl.hidden = false; scroll();
+      clearTimeout(typingTimer); typingTimer = setTimeout(function () { typingEl.hidden = true; }, 6000);
+    });
+    c.on("message", function (m) { if (m && m.author_kind !== "shopper") { typingEl.hidden = true; clearTimeout(typingTimer); } });
+    c.on("error", function (e) { showErr((e && e.message) || T.failed); });
+    c.on("ended", function () { started = null; log.appendChild(el("p", "cv-chat__sys", T.ended)); scroll(); });
+    c.on("mode", setMode);
+    c.on("voice", voiceState);
+    c.on("action", function (a) {
+      if (a.name === "checkout") {
+        /* Buy now: checkout opens only when the shopper taps. */
+        var buy = el("div", "cv-chat__offer"), bn = el("button", "cv-btn cv-btn--sm", T.buy_now); bn.type = "button";
+        if (a.label) buy.appendChild(el("p", "", a.label));
+        bn.onclick = function () { bn.disabled = true; Promise.resolve(a.confirm()).catch(function () { bn.disabled = false; showErr(T.failed); }); };
+        buy.appendChild(bn); log.appendChild(buy); scroll(); return;
+      }
+      if (a.name !== "add_to_cart") {
+        /* The assistant suggests a page (a product, filtered results or another page): the shopper opens it with a tap,
+           and the chat opens again on the next page. */
+        if (!a.url) return;
+        a.preventDefault();
+        var go = el("div", "cv-chat__offer cv-chat__offer--link"); if (a.label) go.appendChild(el("p", "", a.label));
+        var open1 = el("a", "cv-btn cv-btn--sm", a.name === "open_product" ? T.view_product : a.name === "apply_filter" ? T.see_results : T.open_page);
+        open1.href = a.url; open1.onclick = function () { try { sessionStorage.setItem("cv_chat_reopen", "1"); } catch (x) {} };
+        go.appendChild(open1); log.appendChild(go); scroll(); return;
+      }
+      var card = el("div", "cv-chat__offer"); card.appendChild(el("p", "", a.label || T.offer));
+      var row = el("div", "cv-chat__offer-do"), yes = el("button", "cv-btn cv-btn--sm", T.offer_yes), no = el("button", "cv-btn cv-btn--sm cv-btn--outline", T.offer_no);
+      yes.type = no.type = "button"; row.appendChild(yes); row.appendChild(no); card.appendChild(row); log.appendChild(card); scroll();
+      yes.onclick = function () { yes.disabled = no.disabled = true; Promise.resolve(a.confirm()).then(function () { card.replaceChildren(el("p", "", T.added)); }, function () { yes.disabled = no.disabled = false; showErr(T.failed); }); };
+      no.onclick = function () { card.remove(); };
+    });
+    /* Adding to the bag uses the theme's own cart_add form, so the bag drawer and header count update as usual;
+       it resolves when the add is done and fails with the platform's message. */
+    c.handlers.add_to_cart = function (o) {
+      var f = $("[data-cv-chat-cart]");
+      if (!o || !o.product_id || !f) return Promise.reject(new Error(T.failed));
+      f.elements.product_id.value = o.product_id; f.elements.variant_id.value = o.variant_id || ""; f.elements.quantity.value = o.quantity || 1;
+      return new Promise(function (ok, no) {
+        function done(e) { if (!e.detail || e.detail.form !== f) return; off(); ok(); }
+        function fail(e) { if (!e.detail || e.detail.form !== f) return; off(); var u = e.detail.result && e.detail.result.user_errors; no(new Error((u && u[0] && u[0].message) || (e.detail.error && e.detail.error.message) || T.failed)); }
+        function off() { document.removeEventListener("tf:action-done", done); document.removeEventListener("tf:action-error", fail); }
+        document.addEventListener("tf:action-done", done); document.addEventListener("tf:action-error", fail);
+        if (f.requestSubmit) f.requestSubmit(); else f.submit();
+      });
+    };
+    /* The page context: the product shown and the bag, kept current as the bag changes. */
+    var pg = root.parentNode.querySelector("[data-cv-chat-page]") || document.querySelector("[data-cv-chat-page]"), bagN = pg ? Number(pg.dataset.count) || 0 : 0, bagT = pg ? pg.dataset.total || "" : "";
+    function context() { if (!c.setContext) return; var x = { cart: { count: bagN, total: bagT } }, pd = document.querySelector("[data-cv-pdp-slug]"); if (pd && pd.getAttribute("data-cv-pdp-slug")) x.product = pd.getAttribute("data-cv-pdp-slug"); c.setContext(x); }
+    /* The product section can be redrawn in place (soft navigation): read the product again. */
+    document.addEventListener("tf:section-rendered", context);
+    document.addEventListener("tf:action-success", function (e) {
+      var r = e.detail && e.detail.result, k = r && r.cart; if (!k || !/^cart_/.test(e.detail.action || "")) return;
+      /* cart_add answers with a compact cart (items only): count its quantities; its total is not known until the bag is
+         re-read, so none is sent rather than an old one. */
+      if (typeof k.item_count === "number") bagN = k.item_count;
+      else if (Array.isArray(k.items)) bagN = k.items.reduce(function (sum, it) { return sum + (Number(it.quantity) || 0); }, 0);
+      var tt = k.total; if (tt && typeof tt === "object") tt = tt.formatted || (tt.amount != null ? price(tt.amount + " " + (tt.currency_code || "")) : "");
+      bagT = typeof tt === "string" ? tt : "";
+      context();
+    });
+    context();
+    c.ready().then(function (cfg) {
+      if (cfg && cfg.limits) limits = cfg.limits;
+      input.maxLength = limits.message_max_chars || 2000;
+      if (!cfg || !cfg.enabled) { root.hidden = true; return; }
+      voiceOn = !!cfg.voice;
+      modes.hidden = !(cfg.team && cfg.ai_assistant) || !!c.case; setMode(c.mode); showCase(c.case);
+      var again = false; try { again = sessionStorage.getItem("cv_chat_reopen") === "1"; sessionStorage.removeItem("cv_chat_reopen"); } catch (x) {}
+      if (again) open();
+    }, function () { root.hidden = true; });
+  }
+  if (window.TringifyChat) wire(window.TringifyChat);
+  else document.addEventListener("tringify:chat-loaded", function () { wire(window.TringifyChat); }, { once: true });
+
+  /* A help request: the chat's number, once the team has it. */
+  var caseNote = $("[data-cv-chat-case]");
+  function showCase(k) {
+    if (!k) return;
+    if (k.reference) { caseNote.textContent = (T.case_ref || "").replace("{ref}", k.reference); caseNote.hidden = false; }
+    status();
+  }
+  (function () {
+    modes.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-cv-chat-mode]"); if (!b || !chat) return;
+      var want = b.getAttribute("data-cv-chat-mode"); if (want === mode) return;
+      modes.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); showErr("");
+      chat.setMode(want).then(function (r) {
+        var got = (r && r.mode) || want; setMode(got);
+        if (got === want) { log.appendChild(el("p", "cv-chat__sys", got === "team" ? T.now_team : T.now_ai)); scroll(); }
+        else modes.hidden = true;
+      }, function (x) { showErr((x && x.message) || T.failed); })
+        .then(function () { modes.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
+    });
+  })();
+
+  /* Voice: Talk starts a call with the assistant (the browser asks for the microphone); End or closing the chat stops it.
+     The call bar says where it is (connecting, listening); how it ended is a line in the conversation. */
+  var talkBtn = $("[data-cv-chat-talk]"), callBar = $("[data-cv-chat-call]"), callState = $("[data-cv-chat-call-state]"), voiceOn = false, inCall = false;
+  function talkable() { talkBtn.hidden = !voiceOn || mode !== "ai" || inCall; }
+  var ENDED = { stopped: "call_ended", shopper_left: "call_ended", time_limit: "call_time_limit", credits: "call_unavailable", voice_unavailable: "call_unavailable", microphone: "call_microphone", handover: "call_handover" };
+  function voiceState(v) {
+    var st = v && v.state;
+    if (st === "connecting" || st === "listening") {
+      inCall = true; root.classList.add("is-call"); callBar.hidden = false; callBar.classList.toggle("is-live", st === "listening");
+      callState.textContent = st === "listening" ? T.call_listening : T.call_connecting;
+    } else if (st === "ended") {
+      if (inCall) { log.appendChild(el("p", "cv-chat__sys", T[ENDED[v.reason] || "call_ended"] || T.call_ended)); scroll(); }
+      inCall = false; root.classList.remove("is-call"); callBar.hidden = true; callBar.classList.remove("is-live");
+    }
+    talkable();
+  }
+  talkBtn.addEventListener("click", function () {
+    if (!chat || inCall) return; showErr("");
+    ensure().then(function () { return chat.talk(); }).catch(function (x) {
+      if (x && x.code === "LIVE_CHAT_VOICE_UNAVAILABLE") { voiceOn = false; talkable(); }
+    });
+  });
+  $("[data-cv-chat-talk-end]").addEventListener("click", function () { if (chat && chat.stopTalking) chat.stopTalking(); });
+
+  function open() {
+    panel.hidden = false; fab.setAttribute("aria-expanded", "true"); root.classList.add("is-open"); document.documentElement.classList.add("cv-chat-on");
+    unreadN = 0; unread.hidden = true; status(); scroll();
+    if (chat) ensure().catch(function (e) { showErr((e && e.message) || T.failed); });
+    fit();
+    if (!touch.matches) setTimeout(function () { (emailForm.hidden ? input : emailForm.elements.email).focus({ preventScroll: true }); }, 30);
+  }
+  /* On phones the panel fills the visible area: when the keyboard opens, Safari shrinks and scrolls the visual viewport,
+     so the panel follows it (top and height) instead of staying a full-screen box the page shows through. */
+  var touch = matchMedia("(pointer: coarse)"), phone = matchMedia("(max-width: 639px)"), vv = window.visualViewport;
+  function fit() {
+    if (!vv || panel.hidden || !phone.matches) { panel.style.removeProperty("--cv-vv-top"); panel.style.removeProperty("--cv-vv-h"); return; }
+    panel.style.setProperty("--cv-vv-top", vv.offsetTop + "px"); panel.style.setProperty("--cv-vv-h", vv.height + "px"); scroll();
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  function close() { if (inCall && chat && chat.stopTalking) chat.stopTalking(); panel.hidden = true; fab.setAttribute("aria-expanded", "false"); root.classList.remove("is-open"); document.documentElement.classList.remove("cv-chat-on"); fab.focus({ preventScroll: true }); }
+  fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
+  $("[data-cv-chat-close]").addEventListener("click", close);
+  root.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.stopPropagation(); close(); } });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-cv-chat-launch]")) { e.preventDefault(); open(); } });
+
+  function grow() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; }
+  input.addEventListener("input", function () { grow(); if (chat && started) chat.typing(); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); compose.requestSubmit ? compose.requestSubmit() : compose.dispatchEvent(new Event("submit", { cancelable: true })); } });
+
+  function drawFiles() {
+    filesUl.replaceChildren(); filesUl.hidden = !files.length;
+    files.forEach(function (f, i) {
+      var li = el("li"), x = el("button", "cv-chat__file-x"); li.appendChild(el("span", "", f.file.name)); li.appendChild(el("small", "", fmtSize(f.file.size)));
+      x.type = "button"; x.setAttribute("aria-label", (T.remove || "") + " " + f.file.name); x.textContent = "×"; x.onclick = function () { files.splice(i, 1); drawFiles(); };
+      li.appendChild(x); filesUl.appendChild(li);
+    });
+  }
+  fileIn.addEventListener("change", function () {
+    showErr("");
+    Array.prototype.forEach.call(fileIn.files, function (f) {
+      if (files.length >= (limits.attachments_per_message || 5)) return showErr(T.too_many);
+      if ((limits.attachment_types || []).indexOf(f.type) < 0) return showErr(T.bad_type);
+      if (f.size > (limits.attachment_max_bytes || 10485760)) return showErr(T.too_big);
+      files.push({ file: f });
+    });
+    fileIn.value = ""; drawFiles();
+  });
+
+  compose.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!chat) return;
+    var text = input.value.trim(); if (!text && !files.length) return;
+    showErr(""); var send = files.slice(), btn = compose.querySelector(".cv-chat__send"); btn.disabled = true;
+    var pending = el("div", "cv-chat__msg cv-chat__msg--shopper is-sending"); if (text) { var p = el("p", "cv-chat__text", text); p.dir = "auto"; pending.appendChild(p); }
+    send.forEach(function (f) { pending.appendChild(el("span", "cv-chat__att", f.file.name)); });
+    log.appendChild(pending); scroll();
+    input.value = ""; grow(); files = []; drawFiles();
+    ensure().then(function () { return Promise.all(send.map(function (f) { return chat.attach(f.file); })); })
+      .then(function (atts) { return chat.send(text, { attachments: atts }); })
+      /* The server's copy can arrive before the send resolves: then the pending bubble goes at once. */
+      .then(function (r) { if (r && r.client_id && !echoed[r.client_id]) pending.setAttribute("data-client", r.client_id); else if (r) pending.remove(); })
+      .catch(function (x) { pending.remove(); input.value = text; grow(); files = send; drawFiles(); showErr((x && x.message) || T.failed); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  emailForm.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!chat) return;
+    var em = emailForm.elements.email.value.trim();
+    if (!emailForm.elements.email.checkValidity() || !em) { showErr(T.bad_email); emailForm.elements.email.focus(); return; }
+    showErr(""); var b = emailForm.querySelector("button"); b.disabled = true;
+    ensure().then(function () { return chat.setEmail(em, emailForm.elements.name.value.trim()); })
+      .then(function () { status(); input.focus({ preventScroll: true }); }, function (x) { showErr((x && x.message) || T.failed); })
+      .then(function () { b.disabled = false; });
+  });
+
+  /* Theme editor: selecting the section opens the panel. */
+  document.addEventListener("tf:section-selected", function (e) { if (e.detail && e.detail.type === "live-chat") open(); });
+  document.addEventListener("tf:section-deselected", function (e) { if (e.detail && e.detail.type === "live-chat") close(); });
+})();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "live-chat",
+  "kind": "embed",
+  "target": "global_overlay",
+  "icon": "message",
+  "ctx_needs": [
+    "shop",
+    "routes",
+    "csrf_token",
+    "design_mode",
+    "cart.item_count",
+    "cart.total"
+  ],
+  "settings": [
+    {
+      "id": "button_style",
+      "type": "select",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "opt_chat_btn_auto"
+        },
+        {
+          "value": "icon",
+          "label": "opt_chat_btn_icon"
+        },
+        {
+          "value": "label",
+          "label": "opt_chat_btn_label"
+        }
+      ],
+      "editor": {
+        "label": "chat_button_style",
+        "group": "content"
+      }
+    },
+    {
+      "id": "button_label",
+      "type": "text",
+      "default": "@t:sections.live_chat.button_label",
+      "visible_if": {
+        "setting": "button_style",
+        "values": [
+          "auto",
+          "label"
+        ]
+      },
+      "editor": {
+        "label": "chat_button_label",
+        "group": "content"
+      }
+    },
+    {
+      "id": "icon",
+      "type": "select",
+      "default": "bubble",
+      "options": [
+        {
+          "value": "bubble",
+          "label": "opt_chat_icon_bubble"
+        },
+        {
+          "value": "message",
+          "label": "opt_chat_icon_message"
+        },
+        {
+          "value": "help",
+          "label": "opt_chat_icon_help"
+        }
+      ],
+      "editor": {
+        "label": "chat_icon",
+        "group": "content"
+      }
+    },
+    {
+      "id": "panel_title",
+      "type": "text",
+      "default": "",
+      "editor": {
+        "label": "chat_panel_title",
+        "info": "chat_panel_title_info",
+        "group": "content"
+      }
+    },
+    {
+      "id": "edge",
+      "type": "select",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "opt_small"
+        },
+        {
+          "value": "medium",
+          "label": "opt_medium"
+        },
+        {
+          "value": "large",
+          "label": "opt_large"
+        }
+      ],
+      "editor": {
+        "label": "chat_edge",
+        "group": "design"
+      }
+    },
+    {
+      "id": "position",
+      "type": "select",
+      "default": "end",
+      "options": [
+        {
+          "value": "end",
+          "label": "opt_chat_end"
+        },
+        {
+          "value": "start",
+          "label": "opt_chat_start"
+        }
+      ],
+      "editor": {
+        "label": "chat_position",
+        "group": "design"
+      }
+    },
+    {
+      "id": "color_scheme",
+      "type": "color_scheme",
+      "default": "default",
+      "editor": {
+        "label": "color_scheme",
+        "group": "design"
+      }
+    }
+  ]
+}
+{% endschema %}

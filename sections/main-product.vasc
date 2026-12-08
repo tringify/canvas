@@ -779,7 +779,7 @@
 {%- comment -%} Wide carousel puts the details in two columns below the images: buying on one side, description, tabs and metafield blocks on the other. {%- endcomment -%}
 {%- assign cv_cols = 1 -%}{%- if cv_layout == 'wide' -%}{%- assign cv_cols = 2 -%}{%- endif -%}
 {%- assign cv_detail_types = ',description,text,collapsible,theme:metafield,' -%}
-<section data-cv-notice-host class="cv cv-section cv-pdp tf-scheme-{{ settings.color_scheme }}" data-tf-soft-nav="main-product" data-tf-refresh="main-product">
+<section data-cv-notice-host class="cv cv-section cv-pdp tf-scheme-{{ settings.color_scheme }}" data-tf-soft-nav="main-product" data-tf-refresh="main-product" data-cv-pdp-slug="{{ product.slug | escape }}">
   <div class="cv-wrap cv-pdp__grid cv-pdp--layout-{{ cv_layout }} cv-pdp--media-{{ settings.media_size }} cv-pdp--gallery-{{ cv_gl }} cv-pdp--media-{{ settings.media_position }}{% if settings.sticky_info == false and cv_layout != 'stacked' %} cv-pdp--static{% endif %}"{% if settings.image_ratio != blank and settings.image_ratio != 'natural' %} style="--cv-pdp-ratio: {{ settings.image_ratio }}"{% endif %}>
     <div class="cv-pdp__gallery" data-cv-gallery>
       {%- comment -%} The variant's media leads, then the rest of the gallery in order. Images carry their stored size so the page does not move as they load; a video plays in place with its poster; a 3D model shows its preview and opens the model file. {%- endcomment -%}
@@ -799,13 +799,23 @@
                 {%- when 'video' -%}
                   <video src="{{ img.url }}" controls playsinline preload="none" aria-label="{{ cv_alt }}"{% if img.preview_image %} poster="{{ img.preview_image | image_url: width: 1440 }}"{% endif %}{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %}></video>
                 {%- when 'model_3d' -%}
-                  {%- comment -%} The poster and a link to the model file come first and stay as the fallback; the script below swaps in a 3D viewer when the slide comes into view or the shopper presses View in 3D. {%- endcomment -%}
-                  <div class="cv-pdp__model" data-cv-model data-src="{{ img.url }}"{% if img.preview_image %} data-poster="{{ img.preview_image | image_url: width: 1440 }}"{% endif %} data-alt="{{ cv_alt }}" data-ar-label="{{ 'products.view_in_your_space' | t }}" data-rotate-label="{{ 'products.model_rotate' | t }}" data-variants-label="{{ 'products.model_variants' | t }}">
+                  {%- if img.mime_type == 'model/vnd.usdz+zip' or img.url contains '.usdz' or img.model_viewer_url == blank -%}
+                  {%- comment -%} A USDZ file opens in AR Quick Look on Apple devices; elsewhere its poster shows. {%- endcomment -%}
+                  <div class="cv-pdp__model">
+                    <a class="cv-pdp__model-link" rel="ar" href="{{ img.url }}">
+                      {%- if img.preview_image -%}<img src="{{ img.preview_image | image_url: width: 1080 }}" srcset="{{ img.preview_image | image_srcset: max: 2048 }}" sizes="(min-width: 990px) 55vw, 100vw" alt="{{ cv_alt }}" {{ img.preview_image | image_loading }}>{%- else -%}<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="{{ cv_alt }}">{%- endif -%}
+                      <span class="cv-pdp__model-cta"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>{{ 'products.view_in_your_space' | t }}</span>
+                    </a>
+                  </div>
+                  {%- else -%}
+                  {%- comment -%} The poster and a link to the model file come first and stay as the fallback; the script below loads the platform's 3D viewer (model_viewer_url) and swaps it in when the slide comes into view or the shopper presses View in 3D. {%- endcomment -%}
+                  <div class="cv-pdp__model" data-cv-model data-lib="{{ img.model_viewer_url }}" data-src="{{ img.url }}"{% if img.preview_image %} data-poster="{{ img.preview_image | image_url: width: 1440 }}"{% endif %} data-alt="{{ cv_alt }}" data-ar-label="{{ 'products.view_in_your_space' | t }}" data-rotate-label="{{ 'products.model_rotate' | t }}" data-done-label="{{ 'products.model_done' | t }}" data-variants-label="{{ 'products.model_variants' | t }}">
                     <a class="cv-pdp__model-link" href="{{ img.url }}" target="_blank" rel="noopener" data-cv-model-open>
                       {%- if img.preview_image -%}<img src="{{ img.preview_image | image_url: width: 1080 }}" srcset="{{ img.preview_image | image_srcset: max: 2048 }}" sizes="(min-width: 990px) 55vw, 100vw" alt="{{ cv_alt }}" {{ img.preview_image | image_loading }}>{%- endif -%}
                       <span class="cv-pdp__model-cta"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>{{ 'products.view_in_3d' | t }}</span>
                     </a>
                   </div>
+                  {%- endif -%}
                 {%- else -%}
                   <img src="{{ img.url | image_url: width: 1080 }}" srcset="{{ img.url | image_srcset: max: 2048 }}" sizes="(min-width: 990px) 55vw, 100vw" alt="{{ cv_alt }}"{% if img.width and img.height %} width="{{ img.width }}" height="{{ img.height }}"{% endif %} {{ img.url | image_loading }}>
               {%- endcase -%}
@@ -2160,16 +2170,15 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   // and takes over the slide; if it cannot load, the poster and link stay. Touch screens rotate the model
   // only after Rotate is pressed, so a swipe still moves the gallery.
   if (window.__cvModels) return; window.__cvModels = true;
-  var LIB = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.3.1/dist/model-viewer.min.js";
-  var SRI = "sha384-cprcVQt7wbUl0xngF3PGP6yBB7n4/t+4AoAMG9biiMCGFiWOdzUH10Ie2COTqFNW";
   var lib = null, failed = false;
   var still = matchMedia("(prefers-reduced-motion: reduce)"), coarse = matchMedia("(pointer: coarse)");
-  function load() {
+  // The viewer script is the platform's own (media.model_viewer_url), the same for every model on the page.
+  function load(src) {
     if (window.customElements && customElements.get("model-viewer")) return Promise.resolve();
     if (lib) return lib;
     lib = new Promise(function (ok, fail) {
       var s = document.createElement("script");
-      s.type = "module"; s.src = LIB; s.integrity = SRI; s.crossOrigin = "anonymous";
+      s.type = "module"; s.src = src;
       s.onload = function () { customElements.whenDefined("model-viewer").then(ok, fail); };
       s.onerror = fail;
       document.head.appendChild(s);
@@ -2187,7 +2196,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   function mount(box, focus) {
     if (box.__cvMounted || box.__cvFailed || failed) return;
     box.__cvMounted = true; box.classList.add("is-loading"); box.setAttribute("aria-busy", "true");
-    load().then(function () {
+    load(box.getAttribute("data-lib")).then(function () {
       var mv = document.createElement("model-viewer");
       mv.setAttribute("src", box.getAttribute("data-src"));
       if (box.getAttribute("data-poster")) mv.setAttribute("poster", box.getAttribute("data-poster"));
@@ -2247,6 +2256,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     if (!rot) return;
     var mv = rot.closest("[data-cv-model]").querySelector("model-viewer"), on = rot.getAttribute("aria-pressed") !== "true";
     rot.setAttribute("aria-pressed", on ? "true" : "false");
+    var mb = rot.closest("[data-cv-model]"); rot.textContent = mb.getAttribute(on ? "data-done-label" : "data-rotate-label");
     if (!mv) return;
     if (on) { mv.setAttribute("camera-controls", ""); mv.setAttribute("touch-action", "none"); } else { mv.removeAttribute("camera-controls"); mv.setAttribute("touch-action", "pan-y"); }
   });

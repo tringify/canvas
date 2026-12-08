@@ -725,5 +725,21 @@
   "fieldLabel.cards_follow_filters": "Cards show the filtered variant",
   "fieldInfo.cards_follow_filters": "When a shopper filters by an option, each card shows the matching variant: its photo and price. Off: cards always show the product as a whole.",
   "fieldLabel.lowest_30d": "Show lowest price in the last 30 days",
-  "fieldLabel.shipping_per_item": "Show shipping price per item"
+  "fieldLabel.shipping_per_item": "Show shipping price per item",
+  "fieldInfo.chat_panel_title_info": "Leave empty to show the store name.",
+  "fieldLabel.chat_button_label": "Button label",
+  "fieldLabel.chat_button_style": "Button",
+  "fieldLabel.chat_edge": "Distance from the edge",
+  "fieldLabel.chat_icon": "Icon",
+  "fieldLabel.chat_panel_title": "Chat title",
+  "fieldLabel.chat_position": "Button position",
+  "fieldLabel.opt_chat_btn_auto": "Icon on phones, icon and label on larger screens",
+  "fieldLabel.opt_chat_btn_icon": "Icon only",
+  "fieldLabel.opt_chat_btn_label": "Icon and label",
+  "fieldLabel.opt_chat_end": "Bottom right",
+  "fieldLabel.opt_chat_icon_bubble": "Chat bubble",
+  "fieldLabel.opt_chat_icon_help": "Help",
+  "fieldLabel.opt_chat_icon_message": "Message",
+  "fieldLabel.opt_chat_start": "Bottom left",
+  "sectionName.live-chat": "Live Chat"
 }

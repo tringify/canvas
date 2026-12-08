@@ -1,0 +1,139 @@
+{
+ "name": "live-chat",
+ "kind": "embed",
+ "target": "global_overlay",
+ "icon": "message",
+ "ctx_needs": [
+  "shop",
+  "routes",
+  "csrf_token",
+  "design_mode",
+  "cart.item_count",
+  "cart.total"
+ ],
+ "settings": [
+  {
+   "id": "button_style",
+   "type": "select",
+   "default": "auto",
+   "options": [
+    {
+     "value": "auto",
+     "label": "opt_chat_btn_auto"
+    },
+    {
+     "value": "icon",
+     "label": "opt_chat_btn_icon"
+    },
+    {
+     "value": "label",
+     "label": "opt_chat_btn_label"
+    }
+   ],
+   "editor": {
+    "label": "chat_button_style",
+    "group": "content"
+   }
+  },
+  {
+   "id": "button_label",
+   "type": "text",
+   "default": "@t:sections.live_chat.button_label",
+   "visible_if": {
+    "setting": "button_style",
+    "values": [
+     "auto",
+     "label"
+    ]
+   },
+   "editor": {
+    "label": "chat_button_label",
+    "group": "content"
+   }
+  },
+  {
+   "id": "icon",
+   "type": "select",
+   "default": "bubble",
+   "options": [
+    {
+     "value": "bubble",
+     "label": "opt_chat_icon_bubble"
+    },
+    {
+     "value": "message",
+     "label": "opt_chat_icon_message"
+    },
+    {
+     "value": "help",
+     "label": "opt_chat_icon_help"
+    }
+   ],
+   "editor": {
+    "label": "chat_icon",
+    "group": "content"
+   }
+  },
+  {
+   "id": "panel_title",
+   "type": "text",
+   "default": "",
+   "editor": {
+    "label": "chat_panel_title",
+    "info": "chat_panel_title_info",
+    "group": "content"
+   }
+  },
+  {
+   "id": "edge",
+   "type": "select",
+   "default": "medium",
+   "options": [
+    {
+     "value": "small",
+     "label": "opt_small"
+    },
+    {
+     "value": "medium",
+     "label": "opt_medium"
+    },
+    {
+     "value": "large",
+     "label": "opt_large"
+    }
+   ],
+   "editor": {
+    "label": "chat_edge",
+    "group": "design"
+   }
+  },
+  {
+   "id": "position",
+   "type": "select",
+   "default": "end",
+   "options": [
+    {
+     "value": "end",
+     "label": "opt_chat_end"
+    },
+    {
+     "value": "start",
+     "label": "opt_chat_start"
+    }
+   ],
+   "editor": {
+    "label": "chat_position",
+    "group": "design"
+   }
+  },
+  {
+   "id": "color_scheme",
+   "type": "color_scheme",
+   "default": "default",
+   "editor": {
+    "label": "color_scheme",
+    "group": "design"
+   }
+  }
+ ]
+}

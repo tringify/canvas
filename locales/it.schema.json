@@ -725,5 +725,21 @@
   "fieldLabel.cards_follow_filters": "Le schede mostrano la variante filtrata",
   "fieldInfo.cards_follow_filters": "Quando un cliente filtra per un’opzione, ogni scheda mostra la variante corrispondente: la sua foto e il prezzo. Disattivato: le schede mostrano sempre il prodotto nel suo insieme.",
   "fieldLabel.lowest_30d": "Mostra il prezzo più basso degli ultimi 30 giorni",
-  "fieldLabel.shipping_per_item": "Mostra il costo di spedizione per articolo"
+  "fieldLabel.shipping_per_item": "Mostra il costo di spedizione per articolo",
+  "fieldInfo.chat_panel_title_info": "Lascia vuoto per mostrare il nome del negozio.",
+  "fieldLabel.chat_button_label": "Testo del pulsante",
+  "fieldLabel.chat_button_style": "Pulsante",
+  "fieldLabel.chat_edge": "Distanza dal bordo",
+  "fieldLabel.chat_icon": "Icona",
+  "fieldLabel.chat_panel_title": "Titolo della chat",
+  "fieldLabel.chat_position": "Posizione del pulsante",
+  "fieldLabel.opt_chat_btn_auto": "Icona su smartphone, icona e testo su schermi grandi",
+  "fieldLabel.opt_chat_btn_icon": "Solo icona",
+  "fieldLabel.opt_chat_btn_label": "Icona e testo",
+  "fieldLabel.opt_chat_end": "In basso a destra",
+  "fieldLabel.opt_chat_icon_bubble": "Fumetto",
+  "fieldLabel.opt_chat_icon_help": "Aiuto",
+  "fieldLabel.opt_chat_icon_message": "Messaggio",
+  "fieldLabel.opt_chat_start": "In basso a sinistra",
+  "sectionName.live-chat": "Chat dal vivo"
 }

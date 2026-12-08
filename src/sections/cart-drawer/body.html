@@ -840,7 +840,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     // Adds from the cart itself, or from the video viewer (which shows its own confirmation), stay where they are.
     // On the cart page the page is the cart; its refresh can detach the form before this runs.
     if (document.querySelector("[data-tf-refresh='main-cart']")) return;
-    if (d.form && d.form.closest && d.form.closest("[data-cv-cart-drawer], .cv-cart, [data-cv-story]")) return;
+    if (d.form && d.form.closest && d.form.closest("[data-cv-cart-drawer], .cv-cart, [data-cv-story], [data-cv-chat]")) return;
     var type = drawer() ? drawer().getAttribute("data-cart-type") : "page";
     if (type === "drawer") open();
     else if (type === "page") window.location.assign(document.querySelector("[data-cv-cart-link]") ? document.querySelector("[data-cv-cart-link]").getAttribute("href") : "/cart");

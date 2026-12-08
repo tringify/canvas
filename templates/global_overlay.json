@@ -70,6 +70,11 @@
       "settings": {
         "blocks": []
       }
+    },
+    {
+      "type": "live-chat",
+      "position": 5,
+      "settings": {}
     }
   ]
 }

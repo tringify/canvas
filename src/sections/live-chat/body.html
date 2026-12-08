@@ -1,0 +1,425 @@
+{%- comment -%} Live Chat. The platform runs the chat (shop.live_chat.script_url defines window.TringifyChat); this block is its design.
+Shown only while the store has Live Chat on. Whether staff are online is read live in the browser, never printed into the page (pages are cached). {%- endcomment -%}
+{%- if shop.live_chat.enabled -%}
+{%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
+{%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
+<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--edge-{{ settings.edge | default: 'medium' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" data-cv-chat data-store="{{ shop.name | escape }}">
+  <button class="cv-btn cv-chat__fab" type="button" data-cv-chat-open aria-expanded="false" aria-controls="cv-chat-panel" aria-label="{{ cv_ch_label | escape }}">
+    {%- case settings.icon -%}
+    {%- when 'message' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z M4 7l8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    {%- when 'help' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
+    {%- else -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6a.5.5 0 0 1-.8-.4V16h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    {%- endcase -%}
+    <span class="cv-chat__fab-label" dir="auto" aria-hidden="true">{{ cv_ch_label }}</span>
+    <span class="cv-chat__badge" data-cv-chat-unread hidden></span>
+  </button>
+  <section class="cv-chat__panel" id="cv-chat-panel" data-cv-chat-panel role="dialog" aria-modal="false" aria-labelledby="cv-chat-title" hidden>
+    <header class="cv-chat__head">
+      <div class="cv-chat__who">
+        <p class="cv-chat__title" id="cv-chat-title" dir="auto">{{ cv_ch_title }}</p>
+        <p class="cv-chat__status" data-cv-chat-status aria-live="polite"><i aria-hidden="true"></i><span data-cv-chat-status-text>{{ 'chat.connecting' | t }}</span></p>
+        {%- comment -%} With the team and the AI Sales Assistant both on, the chat opens on the assistant and this switcher moves it to the team. {%- endcomment -%}
+        <div class="cv-chat__modes" role="group" aria-label="{{ 'chat.mode_label' | t }}" data-cv-chat-modes{% unless shop.live_chat.team and shop.live_chat.ai_assistant %} hidden{% endunless %}><button type="button" data-cv-chat-mode="ai" aria-pressed="{% if shop.live_chat.ai_assistant %}true{% else %}false{% endif %}">{{ 'chat.mode_ai' | t }}</button><button type="button" data-cv-chat-mode="team" aria-pressed="{% if shop.live_chat.ai_assistant %}false{% else %}true{% endif %}">{{ 'chat.mode_team' | t }}</button></div>
+        <p class="cv-chat__case" data-cv-chat-case hidden></p>
+      </div>
+      <button class="cv-chat__x" type="button" data-cv-chat-close aria-label="{{ 'chat.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="cv-chat__log" data-cv-chat-log role="log" aria-live="polite" aria-relevant="additions">
+      <div class="cv-chat__msg cv-chat__msg--staff cv-chat__msg--welcome"><p class="cv-chat__by" dir="auto">{{ shop.name }}</p><p class="cv-chat__text" dir="auto">{{ shop.live_chat.welcome_message }}</p></div>
+    </div>
+    {%- comment -%} Typing: a chat bubble with three bouncing dots, placed at the end of the conversation while the other side writes.
+    The words are for screen readers only. {%- endcomment -%}
+    <div class="cv-chat__msg cv-chat__msg--staff cv-chat__typing" data-cv-chat-typing hidden><span class="cv-chat__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="cv-sr" data-cv-chat-typing-text>{{ 'chat.typing' | t }}</span></div>
+    <form class="cv-chat__email" data-cv-chat-email hidden novalidate>
+      <p class="cv-chat__note">{{ 'chat.offline_note' | t }}</p>
+      <label class="cv-sr" for="cv-chat-email">{{ 'chat.email' | t }}</label>
+      <input id="cv-chat-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="{{ 'chat.email' | t }}">
+      <label class="cv-sr" for="cv-chat-name">{{ 'chat.name' | t }}</label>
+      <input id="cv-chat-name" type="text" name="name" autocomplete="name" placeholder="{{ 'chat.name_optional' | t }}">
+      <button class="cv-btn cv-btn--sm" type="submit">{{ 'chat.email_save' | t }}</button>
+    </form>
+    <p class="cv-chat__note cv-chat__note--set" data-cv-chat-email-set hidden></p>
+    <p class="cv-chat__err" data-cv-chat-err role="alert" hidden></p>
+    <ul class="cv-chat__files" data-cv-chat-files hidden></ul>
+    {%- comment -%} A voice call with the assistant (shown while the store offers voice): who is talking, a live sign and End.
+    What both sides say arrives as chat messages above. {%- endcomment -%}
+    <div class="cv-chat__call" data-cv-chat-call role="status" aria-live="polite" hidden>
+      <span class="cv-chat__wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="cv-chat__call-text"><strong>{{ 'chat.call_title' | t }}</strong><span data-cv-chat-call-state>{{ 'chat.call_connecting' | t }}</span></span>
+      <button class="cv-btn cv-btn--sm cv-chat__call-end" type="button" data-cv-chat-talk-end>{{ 'chat.call_end' | t }}</button>
+    </div>
+    <form class="cv-chat__compose" data-cv-chat-compose>
+      <label class="cv-chat__attach" aria-label="{{ 'chat.attach' | t }}" title="{{ 'chat.attach' | t }}">
+        <input type="file" data-cv-chat-file multiple accept="image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </label>
+      <label class="cv-sr" for="cv-chat-input">{{ 'chat.message' | t }}</label>
+      <textarea id="cv-chat-input" data-cv-chat-input rows="1" maxlength="2000" dir="auto" placeholder="{{ 'chat.placeholder' | t }}"></textarea>
+      <button class="cv-chat__talk" type="button" data-cv-chat-talk aria-label="{{ 'chat.talk' | t }}" title="{{ 'chat.talk' | t }}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="cv-chat__send" type="submit" aria-label="{{ 'chat.send' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+  </section>
+  {%- comment -%} The theme's own add-to-bag, used when the store's assistant offers a product and the shopper agrees. {%- endcomment -%}
+  {% form 'cart_add', class: 'cv-chat__cart', data-cv-chat-cart: '' %}<input type="hidden" name="product_id" value=""><input type="hidden" name="variant_id" value=""><input type="hidden" name="quantity" value="1">{% endform %}
+  <span hidden data-cv-chat-copy data-t-online="{{ 'chat.online' | t | escape }}" data-t-offline="{{ 'chat.offline' | t | escape }}" data-t-connecting="{{ 'chat.connecting' | t | escape }}" data-t-typing="{{ 'chat.typing' | t | escape }}" data-t-you="{{ 'chat.you' | t | escape }}" data-t-assistant="{{ 'chat.assistant' | t | escape }}" data-t-reply-to="{{ 'chat.reply_to' | t | escape }}" data-t-too-big="{{ 'chat.too_big' | t | escape }}" data-t-bad-type="{{ 'chat.bad_type' | t | escape }}" data-t-too-many="{{ 'chat.too_many' | t | escape }}" data-t-failed="{{ 'chat.failed' | t | escape }}" data-t-bad-email="{{ 'chat.bad_email' | t | escape }}" data-t-ended="{{ 'chat.ended' | t | escape }}" data-t-offer="{{ 'chat.offer' | t | escape }}" data-t-offer-yes="{{ 'chat.offer_yes' | t | escape }}" data-t-offer-no="{{ 'chat.offer_no' | t | escape }}" data-t-added="{{ 'chat.added' | t | escape }}" data-t-remove="{{ 'chat.remove_file' | t | escape }}" data-t-ai-status="{{ 'chat.ai_status' | t | escape }}" data-t-assistant-typing="{{ 'chat.assistant_typing' | t | escape }}" data-t-handed-over="{{ 'chat.handed_over' | t | escape }}" data-t-person-asked="{{ 'chat.person_asked' | t | escape }}" data-t-now-team="{{ 'chat.now_team' | t | escape }}" data-t-now-ai="{{ 'chat.now_ai' | t | escape }}" data-t-view-product="{{ 'chat.view_product' | t | escape }}" data-t-see-results="{{ 'chat.see_results' | t | escape }}" data-t-open-page="{{ 'chat.open_page' | t | escape }}" data-t-choose="{{ 'chat.choose' | t | escape }}" data-t-sold-out="{{ 'chat.sold_out' | t | escape }}" data-t-added-short="{{ 'chat.added_short' | t | escape }}" data-t-buy-now="{{ 'chat.buy_now' | t | escape }}" data-t-options="{{ 'chat.options' | t | escape }}" data-t-call-connecting="{{ 'chat.call_connecting' | t | escape }}" data-t-call-listening="{{ 'chat.call_listening' | t | escape }}" data-t-call-ended="{{ 'chat.call_ended' | t | escape }}" data-t-call-time-limit="{{ 'chat.call_time_limit' | t | escape }}" data-t-call-unavailable="{{ 'chat.call_unavailable' | t | escape }}" data-t-call-microphone="{{ 'chat.call_microphone' | t | escape }}" data-t-call-handover="{{ 'chat.call_handover' | t | escape }}" data-t-case-ref="{{ 'chat.case_ref' | t | escape }}" data-t-new="{{ 'chat.unread' | t | escape }}"></span>
+</div>
+{%- comment -%} What the assistant should know about this page: the bag here, and the product from the product section (data-cv-pdp-slug). {%- endcomment -%}
+<span hidden data-cv-chat-page data-count="{{ cart.item_count }}" data-total="{% if cart.total %}{{ cart.total | money: trim_zeros: true | escape }}{% endif %}"></span>
+<script src="{{ shop.live_chat.script_url }}" defer></script>
+<script>
+(function () {
+  var root = document.querySelector("[data-cv-chat]"); if (!root || root.__cv) return; root.__cv = 1;
+  var $ = function (s) { return root.querySelector(s); };
+  var T = {}, cp = $("[data-cv-chat-copy]").dataset; for (var k in cp) if (k.indexOf("t") === 0) T[k.charAt(1).toLowerCase() + k.slice(2).replace(/[A-Z]/g, function (c) { return "_" + c.toLowerCase(); })] = cp[k];
+  var fab = $("[data-cv-chat-open]"), panel = $("[data-cv-chat-panel]"), log = $("[data-cv-chat-log]"), input = $("[data-cv-chat-input]"),
+      compose = $("[data-cv-chat-compose]"), fileIn = $("[data-cv-chat-file]"), filesUl = $("[data-cv-chat-files]"), err = $("[data-cv-chat-err]"),
+      emailForm = $("[data-cv-chat-email]"), emailSet = $("[data-cv-chat-email-set]"), typingEl = $("[data-cv-chat-typing]"), unread = $("[data-cv-chat-unread]");
+  var store = root.getAttribute("data-store") || "", seen = {}, echoed = {}, files = [], chat = null, started = null, typingTimer, unreadN = 0, limits = { message_max_chars: 2000, attachment_max_bytes: 10485760, attachments_per_message: 5, attachment_types: ["image/jpeg","image/png","image/gif","image/webp","application/pdf","text/plain"] };
+
+  /* Keep the button clear of add-to-bag: the sticky bar and any add-to-bag button showing at the bottom of the screen. */
+  var lifting = 0;
+  function lift() {
+    lifting = 0;
+    var h = innerHeight, band = h - 16 - 56, fx = fab.getBoundingClientRect(), x0 = fx.left - 8, x1 = fx.right + 8, up = 0, hide = false;
+    if (!fx.width) return;
+    document.querySelectorAll("[data-cv-satc].is-shown, .cv-pdp__add").forEach(function (o) {
+      if (root.contains(o)) return;
+      var r = o.getBoundingClientRect();
+      if (!r.height || r.bottom <= band || r.top >= h || r.right <= x0 || r.left >= x1) return;
+      var need = h - r.top + 8 - 16;
+      if (need > 220) hide = true; else up = Math.max(up, need);
+    });
+    root.style.setProperty("--cv-chat-lift", up + "px");
+    root.classList.toggle("is-tucked", hide);
+  }
+  function queue() { if (!lifting) lifting = requestAnimationFrame(lift); }
+  var bar0 = document.querySelector("[data-cv-satc]");
+  if (bar0 && window.MutationObserver) new MutationObserver(queue).observe(bar0, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", queue); addEventListener("scroll", queue, { passive: true }); setTimeout(lift, 300);
+
+  function showErr(t) { err.textContent = t || ""; err.hidden = !t; }
+  /* Who answers: "ai" (the store's AI Sales Assistant) or "team". The assistant answers right away; for the team, online is live. */
+  var mode = null, modes = $("[data-cv-chat-modes]");
+  function setMode(m) {
+    mode = m === "ai" ? "ai" : "team"; root.classList.toggle("is-ai", mode === "ai");
+    modes.querySelectorAll("[data-cv-chat-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cv-chat-mode") === mode)); });
+    status(); talkable();
+  }
+  function status() {
+    if (!chat) return;
+    var ai = mode === "ai", on = ai || !!chat.online;
+    root.classList.toggle("is-online", on);
+    $("[data-cv-chat-status-text]").textContent = ai ? T.ai_status : on ? T.online : T.offline;
+    /* An email is needed when the team answers later: the team is offline, or the chat became a help request. */
+    var later = (!ai && !chat.online) || !!chat.case;
+    emailForm.hidden = !later || !!chat.email;
+    emailSet.hidden = !chat.email || !later;
+    if (chat.email) emailSet.textContent = (T.reply_to || "").replace("{email}", chat.email);
+  }
+  function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(m, quiet) {
+    if (!m || (m.id && seen[m.id])) return; if (m.id) seen[m.id] = 1;
+    if (m.client_id) { echoed[m.client_id] = 1; var mine = log.querySelector('[data-client="' + m.client_id + '"]'); if (mine) mine.remove(); }
+    var kind = ["shopper","staff","assistant","system"].indexOf(m.author_kind) >= 0 ? m.author_kind : "staff";
+    if (kind === "system") {
+      /* The platform's system lines are English; show them in the shopper's language. A handover moves the chat to the team. */
+      var sys = m.text === "Handed over to the team" ? T.handed_over : m.text === "Asked to talk to a person" ? T.person_asked : m.text;
+      if (m.text === "Handed over to the team" || m.text === "Asked to talk to a person") { modes.hidden = true; setMode("team"); }
+      log.appendChild(el("p", "cv-chat__sys", sys)); scroll(); return;
+    }
+    var b = el("div", "cv-chat__msg cv-chat__msg--" + kind);
+    if (kind !== "shopper" && kind !== "system") b.appendChild(el("p", "cv-chat__by", m.author_name || (kind === "assistant" ? T.assistant : store))).dir = "auto";
+    if (m.text) { var p = el("p", "cv-chat__text", m.text); p.dir = "auto"; b.appendChild(p); }
+    (m.attachments || []).forEach(function (a) {
+      var link = el("a", "cv-chat__att"); link.href = a.url; link.target = "_blank"; link.rel = "noopener";
+      if (/^image\//.test(a.content_type || "")) { var img = el("img"); img.src = a.url; img.alt = a.filename || ""; img.loading = "lazy"; link.appendChild(img); link.classList.add("cv-chat__att--img"); }
+      else { link.appendChild(el("span", "", a.filename || "")); link.appendChild(el("small", "", fmtSize(a.size || 0))); }
+      b.appendChild(link);
+    });
+    if (kind === "assistant" && m.cards && m.cards.length) b.appendChild(cards(m.cards));
+    if (m.created_at) { var d = new Date(m.created_at); if (!isNaN(d)) { var t = el("time", "cv-chat__time", d.toLocaleTimeString(document.documentElement.lang || undefined, { hour: "numeric", minute: "2-digit" })); t.dateTime = m.created_at; b.appendChild(t); } }
+    log.appendChild(b);
+    if (!typingEl.hidden) log.appendChild(typingEl);
+    if (!quiet && kind !== "shopper" && panel.hidden) { unreadN++; unread.hidden = false; unread.textContent = unreadN; unread.setAttribute("aria-label", T.new || ""); }
+    scroll();
+  }
+  function scroll() { log.scrollTop = log.scrollHeight; }
+
+  /* Prices come as "1199.00 INR": shown in the page's language, whole amounts without decimals. */
+  function price(v) {
+    var m = /^(-?[\d.]+)\s*([A-Z]{3})?$/.exec(String(v || "").trim()); if (!m) return v || "";
+    var n = Number(m[1]); if (!m[2]) return m[1];
+    try { return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: "currency", currency: m[2], minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n); } catch (x) { return m[1] + " " + m[2]; }
+  }
+  /* Product cards the assistant shows with a reply: photo (never cropped), price, an option picker and Add to bag. */
+  function cards(list) {
+    var row = el("div", "cv-chat__cards");
+    list.slice(0, 4).forEach(function (c) {
+      var card = el("article", "cv-chat__card"), vs = c.variants || [], pick = null;
+      var media = el("a", "cv-chat__card-img"); media.href = c.url; media.tabIndex = -1; media.setAttribute("aria-hidden", "true");
+      if (c.image) { var img = el("img"); img.src = c.image; img.alt = ""; img.loading = "lazy"; media.appendChild(img); }
+      card.appendChild(media);
+      var t = el("a", "cv-chat__card-title", c.title); t.href = c.url; t.dir = "auto"; card.appendChild(t);
+      var pr = el("p", "cv-chat__card-price"); var now = el("span", "", price(c.price)); pr.appendChild(now);
+      if (c.compare_at && c.compare_at !== c.price) pr.appendChild(el("s", "", price(c.compare_at)));
+      card.appendChild(pr);
+      var add = el("button", "cv-btn cv-btn--sm cv-chat__card-add"); add.type = "button";
+      function state() {
+        var v = pick || (vs.length === 1 ? vs[0] : null);
+        var gone = !c.available || (v ? !v.available : vs.length > 0 && !vs.some(function (x) { return x.available; }));
+        add.disabled = gone || (vs.length > 1 && !pick);
+        add.textContent = gone ? T.sold_out : vs.length > 1 && !pick ? T.choose : T.offer_yes;
+        if (v && v.price && v.price !== c.price) now.textContent = price(v.price);
+      }
+      if (vs.length > 1) {
+        /* Options grouped the way the variant titles name them ("Black / M": colour, then size): one row of values per
+           option, and the variant is the one matching every pick. A value no available variant offers is struck out. */
+        var parts = vs.map(function (v) { return String(v.title || "").split(" / "); }), n = parts[0].length;
+        if (!parts.every(function (x) { return x.length === n; })) { n = 1; parts = vs.map(function (v) { return [String(v.title || "")]; }); }
+        var chosen = [], groups = [];
+        var box = el("div", "cv-chat__card-opts"); box.setAttribute("role", "group"); box.setAttribute("aria-label", T.options || "");
+        for (var g = 0; g < n; g++) {
+          var vals = []; parts.forEach(function (x) { if (vals.indexOf(x[g]) < 0) vals.push(x[g]); });
+          var rowg = el("div", "cv-chat__opt-row"); groups.push(rowg);
+          vals.forEach(function (val) {
+            var o = el("button", "cv-chat__opt", val); o.type = "button"; o.dir = "auto"; o.setAttribute("aria-pressed", "false"); o.dataset.g = g; o.dataset.v = val;
+            o.onclick = function () { var gi = Number(this.dataset.g); chosen[gi] = chosen[gi] === this.dataset.v ? undefined : this.dataset.v; refresh(); };
+            rowg.appendChild(o);
+          });
+          box.appendChild(rowg);
+        }
+        var refresh = function () {
+          groups.forEach(function (rowg, gi) {
+            rowg.querySelectorAll(".cv-chat__opt").forEach(function (o) {
+              o.setAttribute("aria-pressed", String(chosen[gi] === o.dataset.v));
+              var can = vs.some(function (v, vi) { return v.available && parts[vi].every(function (pv, k) { return k === gi ? pv === o.dataset.v : chosen[k] === undefined || pv === chosen[k]; }); });
+              o.classList.toggle("is-out", !can);
+            });
+          });
+          var vi = -1; for (var x = 0; x < vs.length; x++) if (parts[x].every(function (pv, k) { return pv === chosen[k]; })) { vi = x; break; }
+          pick = vi >= 0 ? vs[vi] : null; state();
+        };
+        card.appendChild(box);
+      }
+      add.onclick = function () {
+        var v = pick || (vs.length === 1 ? vs[0] : null); add.disabled = true; showErr("");
+        chat.addToCart(c.product_id, v ? v.id : null, 1).then(function () { add.textContent = T.added_short; setTimeout(state, 2000); },
+          function (x) { state(); showErr((x && x.message) || T.failed); });
+      };
+      state(); card.appendChild(add); row.appendChild(card);
+    });
+    return row;
+  }
+  function ensure() {
+    if (!chat) return Promise.reject(new Error("not loaded"));
+    if (!started) started = chat.start().then(function (r) { status(); return r; }, function (e) { started = null; throw e; });
+    return started;
+  }
+  function wire(c) {
+    chat = c;
+    c.on("message", function (m) { render(m); });
+    c.on("history", function (list) { (list || []).forEach(function (m) { render(m, true); }); if (list && list.length) ensure().catch(function () {}); });
+    c.on("case", showCase);
+    c.on("online", status);
+    c.on("typing", function (t) {
+      if (!t || t.author_kind === "shopper") return;
+      var ai = t.author_kind === "assistant";
+      typingEl.className = "cv-chat__msg cv-chat__msg--" + (ai ? "assistant" : "staff") + " cv-chat__typing";
+      typingEl.querySelector("[data-cv-chat-typing-text]").textContent = ai ? T.assistant_typing : T.typing;
+      log.appendChild(typingEl); typingEl.hidden = false; scroll();
+      clearTimeout(typingTimer); typingTimer = setTimeout(function () { typingEl.hidden = true; }, 6000);
+    });
+    c.on("message", function (m) { if (m && m.author_kind !== "shopper") { typingEl.hidden = true; clearTimeout(typingTimer); } });
+    c.on("error", function (e) { showErr((e && e.message) || T.failed); });
+    c.on("ended", function () { started = null; log.appendChild(el("p", "cv-chat__sys", T.ended)); scroll(); });
+    c.on("mode", setMode);
+    c.on("voice", voiceState);
+    c.on("action", function (a) {
+      if (a.name === "checkout") {
+        /* Buy now: checkout opens only when the shopper taps. */
+        var buy = el("div", "cv-chat__offer"), bn = el("button", "cv-btn cv-btn--sm", T.buy_now); bn.type = "button";
+        if (a.label) buy.appendChild(el("p", "", a.label));
+        bn.onclick = function () { bn.disabled = true; Promise.resolve(a.confirm()).catch(function () { bn.disabled = false; showErr(T.failed); }); };
+        buy.appendChild(bn); log.appendChild(buy); scroll(); return;
+      }
+      if (a.name !== "add_to_cart") {
+        /* The assistant suggests a page (a product, filtered results or another page): the shopper opens it with a tap,
+           and the chat opens again on the next page. */
+        if (!a.url) return;
+        a.preventDefault();
+        var go = el("div", "cv-chat__offer cv-chat__offer--link"); if (a.label) go.appendChild(el("p", "", a.label));
+        var open1 = el("a", "cv-btn cv-btn--sm", a.name === "open_product" ? T.view_product : a.name === "apply_filter" ? T.see_results : T.open_page);
+        open1.href = a.url; open1.onclick = function () { try { sessionStorage.setItem("cv_chat_reopen", "1"); } catch (x) {} };
+        go.appendChild(open1); log.appendChild(go); scroll(); return;
+      }
+      var card = el("div", "cv-chat__offer"); card.appendChild(el("p", "", a.label || T.offer));
+      var row = el("div", "cv-chat__offer-do"), yes = el("button", "cv-btn cv-btn--sm", T.offer_yes), no = el("button", "cv-btn cv-btn--sm cv-btn--outline", T.offer_no);
+      yes.type = no.type = "button"; row.appendChild(yes); row.appendChild(no); card.appendChild(row); log.appendChild(card); scroll();
+      yes.onclick = function () { yes.disabled = no.disabled = true; Promise.resolve(a.confirm()).then(function () { card.replaceChildren(el("p", "", T.added)); }, function () { yes.disabled = no.disabled = false; showErr(T.failed); }); };
+      no.onclick = function () { card.remove(); };
+    });
+    /* Adding to the bag uses the theme's own cart_add form, so the bag drawer and header count update as usual;
+       it resolves when the add is done and fails with the platform's message. */
+    c.handlers.add_to_cart = function (o) {
+      var f = $("[data-cv-chat-cart]");
+      if (!o || !o.product_id || !f) return Promise.reject(new Error(T.failed));
+      f.elements.product_id.value = o.product_id; f.elements.variant_id.value = o.variant_id || ""; f.elements.quantity.value = o.quantity || 1;
+      return new Promise(function (ok, no) {
+        function done(e) { if (!e.detail || e.detail.form !== f) return; off(); ok(); }
+        function fail(e) { if (!e.detail || e.detail.form !== f) return; off(); var u = e.detail.result && e.detail.result.user_errors; no(new Error((u && u[0] && u[0].message) || (e.detail.error && e.detail.error.message) || T.failed)); }
+        function off() { document.removeEventListener("tf:action-done", done); document.removeEventListener("tf:action-error", fail); }
+        document.addEventListener("tf:action-done", done); document.addEventListener("tf:action-error", fail);
+        if (f.requestSubmit) f.requestSubmit(); else f.submit();
+      });
+    };
+    /* The page context: the product shown and the bag, kept current as the bag changes. */
+    var pg = root.parentNode.querySelector("[data-cv-chat-page]") || document.querySelector("[data-cv-chat-page]"), bagN = pg ? Number(pg.dataset.count) || 0 : 0, bagT = pg ? pg.dataset.total || "" : "";
+    function context() { if (!c.setContext) return; var x = { cart: { count: bagN, total: bagT } }, pd = document.querySelector("[data-cv-pdp-slug]"); if (pd && pd.getAttribute("data-cv-pdp-slug")) x.product = pd.getAttribute("data-cv-pdp-slug"); c.setContext(x); }
+    /* The product section can be redrawn in place (soft navigation): read the product again. */
+    document.addEventListener("tf:section-rendered", context);
+    document.addEventListener("tf:action-success", function (e) {
+      var r = e.detail && e.detail.result, k = r && r.cart; if (!k || !/^cart_/.test(e.detail.action || "")) return;
+      /* cart_add answers with a compact cart (items only): count its quantities; its total is not known until the bag is
+         re-read, so none is sent rather than an old one. */
+      if (typeof k.item_count === "number") bagN = k.item_count;
+      else if (Array.isArray(k.items)) bagN = k.items.reduce(function (sum, it) { return sum + (Number(it.quantity) || 0); }, 0);
+      var tt = k.total; if (tt && typeof tt === "object") tt = tt.formatted || (tt.amount != null ? price(tt.amount + " " + (tt.currency_code || "")) : "");
+      bagT = typeof tt === "string" ? tt : "";
+      context();
+    });
+    context();
+    c.ready().then(function (cfg) {
+      if (cfg && cfg.limits) limits = cfg.limits;
+      input.maxLength = limits.message_max_chars || 2000;
+      if (!cfg || !cfg.enabled) { root.hidden = true; return; }
+      voiceOn = !!cfg.voice;
+      modes.hidden = !(cfg.team && cfg.ai_assistant) || !!c.case; setMode(c.mode); showCase(c.case);
+      var again = false; try { again = sessionStorage.getItem("cv_chat_reopen") === "1"; sessionStorage.removeItem("cv_chat_reopen"); } catch (x) {}
+      if (again) open();
+    }, function () { root.hidden = true; });
+  }
+  if (window.TringifyChat) wire(window.TringifyChat);
+  else document.addEventListener("tringify:chat-loaded", function () { wire(window.TringifyChat); }, { once: true });
+
+  /* A help request: the chat's number, once the team has it. */
+  var caseNote = $("[data-cv-chat-case]");
+  function showCase(k) {
+    if (!k) return;
+    if (k.reference) { caseNote.textContent = (T.case_ref || "").replace("{ref}", k.reference); caseNote.hidden = false; }
+    status();
+  }
+  (function () {
+    modes.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-cv-chat-mode]"); if (!b || !chat) return;
+      var want = b.getAttribute("data-cv-chat-mode"); if (want === mode) return;
+      modes.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); showErr("");
+      chat.setMode(want).then(function (r) {
+        var got = (r && r.mode) || want; setMode(got);
+        if (got === want) { log.appendChild(el("p", "cv-chat__sys", got === "team" ? T.now_team : T.now_ai)); scroll(); }
+        else modes.hidden = true;
+      }, function (x) { showErr((x && x.message) || T.failed); })
+        .then(function () { modes.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
+    });
+  })();
+
+  /* Voice: Talk starts a call with the assistant (the browser asks for the microphone); End or closing the chat stops it.
+     The call bar says where it is (connecting, listening); how it ended is a line in the conversation. */
+  var talkBtn = $("[data-cv-chat-talk]"), callBar = $("[data-cv-chat-call]"), callState = $("[data-cv-chat-call-state]"), voiceOn = false, inCall = false;
+  function talkable() { talkBtn.hidden = !voiceOn || mode !== "ai" || inCall; }
+  var ENDED = { stopped: "call_ended", shopper_left: "call_ended", time_limit: "call_time_limit", credits: "call_unavailable", voice_unavailable: "call_unavailable", microphone: "call_microphone", handover: "call_handover" };
+  function voiceState(v) {
+    var st = v && v.state;
+    if (st === "connecting" || st === "listening") {
+      inCall = true; root.classList.add("is-call"); callBar.hidden = false; callBar.classList.toggle("is-live", st === "listening");
+      callState.textContent = st === "listening" ? T.call_listening : T.call_connecting;
+    } else if (st === "ended") {
+      if (inCall) { log.appendChild(el("p", "cv-chat__sys", T[ENDED[v.reason] || "call_ended"] || T.call_ended)); scroll(); }
+      inCall = false; root.classList.remove("is-call"); callBar.hidden = true; callBar.classList.remove("is-live");
+    }
+    talkable();
+  }
+  talkBtn.addEventListener("click", function () {
+    if (!chat || inCall) return; showErr("");
+    ensure().then(function () { return chat.talk(); }).catch(function (x) {
+      if (x && x.code === "LIVE_CHAT_VOICE_UNAVAILABLE") { voiceOn = false; talkable(); }
+    });
+  });
+  $("[data-cv-chat-talk-end]").addEventListener("click", function () { if (chat && chat.stopTalking) chat.stopTalking(); });
+
+  function open() {
+    panel.hidden = false; fab.setAttribute("aria-expanded", "true"); root.classList.add("is-open"); document.documentElement.classList.add("cv-chat-on");
+    unreadN = 0; unread.hidden = true; status(); scroll();
+    if (chat) ensure().catch(function (e) { showErr((e && e.message) || T.failed); });
+    fit();
+    if (!touch.matches) setTimeout(function () { (emailForm.hidden ? input : emailForm.elements.email).focus({ preventScroll: true }); }, 30);
+  }
+  /* On phones the panel fills the visible area: when the keyboard opens, Safari shrinks and scrolls the visual viewport,
+     so the panel follows it (top and height) instead of staying a full-screen box the page shows through. */
+  var touch = matchMedia("(pointer: coarse)"), phone = matchMedia("(max-width: 639px)"), vv = window.visualViewport;
+  function fit() {
+    if (!vv || panel.hidden || !phone.matches) { panel.style.removeProperty("--cv-vv-top"); panel.style.removeProperty("--cv-vv-h"); return; }
+    panel.style.setProperty("--cv-vv-top", vv.offsetTop + "px"); panel.style.setProperty("--cv-vv-h", vv.height + "px"); scroll();
+  }
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  function close() { if (inCall && chat && chat.stopTalking) chat.stopTalking(); panel.hidden = true; fab.setAttribute("aria-expanded", "false"); root.classList.remove("is-open"); document.documentElement.classList.remove("cv-chat-on"); fab.focus({ preventScroll: true }); }
+  fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
+  $("[data-cv-chat-close]").addEventListener("click", close);
+  root.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.stopPropagation(); close(); } });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-cv-chat-launch]")) { e.preventDefault(); open(); } });
+
+  function grow() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; }
+  input.addEventListener("input", function () { grow(); if (chat && started) chat.typing(); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); compose.requestSubmit ? compose.requestSubmit() : compose.dispatchEvent(new Event("submit", { cancelable: true })); } });
+
+  function drawFiles() {
+    filesUl.replaceChildren(); filesUl.hidden = !files.length;
+    files.forEach(function (f, i) {
+      var li = el("li"), x = el("button", "cv-chat__file-x"); li.appendChild(el("span", "", f.file.name)); li.appendChild(el("small", "", fmtSize(f.file.size)));
+      x.type = "button"; x.setAttribute("aria-label", (T.remove || "") + " " + f.file.name); x.textContent = "×"; x.onclick = function () { files.splice(i, 1); drawFiles(); };
+      li.appendChild(x); filesUl.appendChild(li);
+    });
+  }
+  fileIn.addEventListener("change", function () {
+    showErr("");
+    Array.prototype.forEach.call(fileIn.files, function (f) {
+      if (files.length >= (limits.attachments_per_message || 5)) return showErr(T.too_many);
+      if ((limits.attachment_types || []).indexOf(f.type) < 0) return showErr(T.bad_type);
+      if (f.size > (limits.attachment_max_bytes || 10485760)) return showErr(T.too_big);
+      files.push({ file: f });
+    });
+    fileIn.value = ""; drawFiles();
+  });
+
+  compose.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!chat) return;
+    var text = input.value.trim(); if (!text && !files.length) return;
+    showErr(""); var send = files.slice(), btn = compose.querySelector(".cv-chat__send"); btn.disabled = true;
+    var pending = el("div", "cv-chat__msg cv-chat__msg--shopper is-sending"); if (text) { var p = el("p", "cv-chat__text", text); p.dir = "auto"; pending.appendChild(p); }
+    send.forEach(function (f) { pending.appendChild(el("span", "cv-chat__att", f.file.name)); });
+    log.appendChild(pending); scroll();
+    input.value = ""; grow(); files = []; drawFiles();
+    ensure().then(function () { return Promise.all(send.map(function (f) { return chat.attach(f.file); })); })
+      .then(function (atts) { return chat.send(text, { attachments: atts }); })
+      /* The server's copy can arrive before the send resolves: then the pending bubble goes at once. */
+      .then(function (r) { if (r && r.client_id && !echoed[r.client_id]) pending.setAttribute("data-client", r.client_id); else if (r) pending.remove(); })
+      .catch(function (x) { pending.remove(); input.value = text; grow(); files = send; drawFiles(); showErr((x && x.message) || T.failed); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  emailForm.addEventListener("submit", function (e) {
+    e.preventDefault(); if (!chat) return;
+    var em = emailForm.elements.email.value.trim();
+    if (!emailForm.elements.email.checkValidity() || !em) { showErr(T.bad_email); emailForm.elements.email.focus(); return; }
+    showErr(""); var b = emailForm.querySelector("button"); b.disabled = true;
+    ensure().then(function () { return chat.setEmail(em, emailForm.elements.name.value.trim()); })
+      .then(function () { status(); input.focus({ preventScroll: true }); }, function (x) { showErr((x && x.message) || T.failed); })
+      .then(function () { b.disabled = false; });
+  });
+
+  /* Theme editor: selecting the section opens the panel. */
+  document.addEventListener("tf:section-selected", function (e) { if (e.detail && e.detail.type === "live-chat") open(); });
+  document.addEventListener("tf:section-deselected", function (e) { if (e.detail && e.detail.type === "live-chat") close(); });
+})();
+</script>
+{%- endif -%}

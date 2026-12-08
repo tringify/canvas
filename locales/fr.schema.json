@@ -725,5 +725,21 @@
   "fieldLabel.cards_follow_filters": "Les cartes affichent la variante filtrée",
   "fieldInfo.cards_follow_filters": "Quand un client filtre par une option, chaque carte montre la variante correspondante : sa photo et son prix. Désactivé : les cartes montrent toujours le produit dans son ensemble.",
   "fieldLabel.lowest_30d": "Afficher le prix le plus bas des 30 derniers jours",
-  "fieldLabel.shipping_per_item": "Afficher le prix de livraison par article"
+  "fieldLabel.shipping_per_item": "Afficher le prix de livraison par article",
+  "fieldInfo.chat_panel_title_info": "Laissez vide pour afficher le nom de la boutique.",
+  "fieldLabel.chat_button_label": "Texte du bouton",
+  "fieldLabel.chat_button_style": "Bouton",
+  "fieldLabel.chat_edge": "Distance au bord",
+  "fieldLabel.chat_icon": "Icône",
+  "fieldLabel.chat_panel_title": "Titre du chat",
+  "fieldLabel.chat_position": "Position du bouton",
+  "fieldLabel.opt_chat_btn_auto": "Icône sur mobile, icône et texte sur grand écran",
+  "fieldLabel.opt_chat_btn_icon": "Icône seule",
+  "fieldLabel.opt_chat_btn_label": "Icône et texte",
+  "fieldLabel.opt_chat_end": "En bas à droite",
+  "fieldLabel.opt_chat_icon_bubble": "Bulle de discussion",
+  "fieldLabel.opt_chat_icon_help": "Aide",
+  "fieldLabel.opt_chat_icon_message": "Message",
+  "fieldLabel.opt_chat_start": "En bas à gauche",
+  "sectionName.live-chat": "Chat en direct"
 }
