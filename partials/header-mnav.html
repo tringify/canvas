@@ -28,20 +28,20 @@
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}
           {% if item.children.size > 0 %}
-            <details class="cv-mnav__group">
+            <details class="cv-mnav__group"{% if item.active %} open{% endif %}>
               <summary class="cv-mnav__row">{{ item.title }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <div class="cv-mnav__children">
-                {% if item.url != blank %}<a class="cv-mnav__child" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>{% endif %}
+                {% if item.url != blank %}<a class="cv-mnav__child" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>{% endif %}
                 {% for child in item.children %}
-                  {% if child.url != blank %}<a class="cv-mnav__child" href="{{ child.url }}"{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span class="cv-mnav__child">{{ child.title }}</span>{% endif %}
+                  {% if child.url != blank %}<a class="cv-mnav__child" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span class="cv-mnav__child">{{ child.title }}</span>{% endif %}
                   {% for grand in child.children %}
-                    {% if grand.url != blank %}<a class="cv-mnav__child cv-mnav__child--deep" href="{{ grand.url }}"{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span class="cv-mnav__child cv-mnav__child--deep">{{ grand.title }}</span>{% endif %}
+                    {% if grand.url != blank %}<a class="cv-mnav__child cv-mnav__child--deep" href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span class="cv-mnav__child cv-mnav__child--deep">{{ grand.title }}</span>{% endif %}
                   {% endfor %}
                 {% endfor %}
               </div>
             </details>
           {% else %}
-            {% if item.url != blank %}<a class="cv-mnav__row" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-mnav__row">{{ item.title }}</span>{% endif %}
+            {% if item.url != blank %}<a class="cv-mnav__row" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-mnav__row">{{ item.title }}</span>{% endif %}
           {% endif %}
         {% endfor %}
       </nav>

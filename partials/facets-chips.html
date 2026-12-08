@@ -35,6 +35,10 @@
           {%- assign cv_rw = cv_whole -%}{%- if cv_rp and cv_tz -%}{%- assign cv_frac = cv_r.applied_max | modulo: 1 -%}{%- if cv_frac == 0 -%}{%- assign cv_rw = true -%}{%- endif -%}{%- endif -%}
           {%- if cv_rw -%}{%- assign cv_hi = cv_r.applied_max | round | format_number -%}{%- else -%}{%- assign cv_hi = cv_r.applied_max | format_number -%}{%- endif -%}
         {%- endif -%}
+        {%- comment -%} The range's unit (range.unit) words its bounds: percent as "10%", rating as "4★"; money stays money. {%- endcomment -%}
+            {%- if cv_r.unit == 'percent' or cv_r.unit == 'rating' -%}{%- assign cv_ukey = 'filters.unit_' | append: cv_r.unit -%}
+              {%- if cv_lo != blank -%}{%- assign cv_lo = cv_ukey | t: value: cv_lo -%}{%- endif -%}{%- if cv_hi != blank -%}{%- assign cv_hi = cv_ukey | t: value: cv_hi -%}{%- endif -%}
+            {%- endif -%}
         {%- comment -%} The price prints as money from the platform's applied bounds. {%- endcomment -%}
         {%- if cv_rp -%}
           {%- if filters.price.applied_min_money -%}{%- assign cv_lo = filters.price.applied_min_money | money: isolate: true, trim_zeros: cv_tz -%}{%- endif -%}

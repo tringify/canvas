@@ -400,3 +400,7 @@
     .cv-qv__ph--media { max-height: 44svh; }
   }
 /* /partial:quick-view */
+
+  /* The page being shown (aria-current) and the branch it sits in (is-active) are marked, from the menu's own flags. */
+  :is(.cv-hd__item, .cv-hm__item).is-active > :is(.cv-hd__link, .cv-hd__dd > .cv-hd__link), .cv-hd__link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  :is(.cv-hd__sublink, .cv-hd__sub3 a, .cv-mnav__row, .cv-mnav__child)[aria-current="page"] { font-weight: 600; color: var(--text); }

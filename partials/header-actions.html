@@ -19,7 +19,7 @@
         {%- case b.type -%}
           {%- when 'search' -%}
             {%- comment -%} header-mega shows search as a field of its own (cv_search_inline), not as an icon. {%- endcomment -%}
-            {%- if b.settings.show_search != false and cv_search_inline != true -%}
+            {%- if b.settings.show_search != false and cv_search_inline != true and shop.search_enabled -%}
             {{ b._editor_block_open }}
             <button class="cv-hd__icon" type="button" data-cv-open="cv-search" aria-controls="cv-search" aria-expanded="false">
               <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

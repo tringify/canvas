@@ -718,5 +718,10 @@
   "fieldLabel.wishlist_toast": "Show a message after saving to the wishlist",
   "fieldLabel.show_privacy_request": "Show “Your data” link",
   "sectionName.main-metaobject": "Custom content entry",
-  "sectionName.main-metaobject-list": "Custom content list"
+  "sectionName.main-metaobject-list": "Custom content list",
+  "fieldLabel.show_contact": "Show “Contact us” link (your store’s contact email)",
+  "fieldLabel.posts_per_page": "Posts per page",
+  "fieldLabel.comments_per_page": "Comments per page",
+  "fieldLabel.cards_follow_filters": "Cards show the filtered variant",
+  "fieldInfo.cards_follow_filters": "When a shopper filters by an option, each card shows the matching variant: its photo and price. Off: cards always show the product as a whole."
 }

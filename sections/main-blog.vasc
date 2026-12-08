@@ -237,7 +237,7 @@
     <header class="cv-bl__head">
       <h1 dir="auto" data-tf-field="title" class="cv-h2 cv-page-title">{%- if blog_category -%}{{ blog_category.name }}{%- elsif blog_author -%}{{ blog_author.name }}{%- elsif blog_tag -%}{{ blog_tag.name }}{%- else -%}{{ settings.title }}{%- endif -%}</h1>
       {%- if blog_category.description != blank -%}<p class="cv-muted">{{ blog_category.description }}</p>{%- elsif blog_author.bio != blank -%}<p class="cv-muted" dir="auto">{{ blog_author.bio }}</p>{%- endif -%}
-      {%- if blog.search -%}
+      {%- if blog.search.enabled -%}
         <form class="cv-bl__search" method="get" role="search"><label class="cv-sr" for="cv-bl-q">{{ 'blog.search' | t }}</label>
           <input class="cv-input" id="cv-bl-q" type="search" name="q" value="{{ blog.search.query }}" maxlength="{{ blog.search.max_length | default: 100 }}" placeholder="{{ 'blog.search' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
       {%- endif -%}
@@ -387,6 +387,18 @@
       "default": 3,
       "editor": {
         "label": "columns_desktop",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "page_size",
+      "type": "range",
+      "min": 1,
+      "max": 48,
+      "step": 1,
+      "default": 12,
+      "editor": {
+        "label": "posts_per_page",
         "group": "layout"
       }
     },

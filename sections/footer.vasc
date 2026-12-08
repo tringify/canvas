@@ -506,11 +506,14 @@
         {%- assign cv_pol = false -%}{%- if b.settings.show_policies != false and policies.size > 0 -%}{%- assign cv_pol = true -%}{%- endif -%}
         {%- assign cv_cons = false -%}{%- if b.settings.show_consent != false and consent.required -%}{%- assign cv_cons = true -%}{%- endif -%}
         {%- assign cv_priv = false -%}{%- if b.settings.show_privacy_request != false and customer_settings.privacy_request_url != blank -%}{%- assign cv_priv = true -%}{%- endif -%}
-        {%- if cv_pol or cv_cons or cv_priv -%}
+        {%- comment -%} Contact us: the store's public contact email (Settings › General), shown while set. {%- endcomment -%}
+        {%- assign cv_mail = false -%}{%- if b.settings.show_contact != false and shop.contact_email != blank -%}{%- assign cv_mail = true -%}{%- endif -%}
+        {%- if cv_pol or cv_cons or cv_priv or cv_mail -%}
         {{ b._editor_block_open }}
         <ul class="cv-ft__part cv-ft__policies" role="list">
           {%- if cv_pol -%}{%- for p in policies -%}<li><a dir="auto" href="{{ p.url }}">{{ p.title }}</a></li>{%- endfor -%}{%- endif -%}
           {%- if cv_priv -%}<li><a dir="auto" href="{{ customer_settings.privacy_request_url }}">{{ 'footer.privacy_request' | t }}</a></li>{%- endif -%}
+          {%- if cv_mail -%}<li><a dir="auto" href="mailto:{{ shop.contact_email }}">{{ 'footer.contact_us' | t }}</a></li>{%- endif -%}
           {%- if cv_cons -%}<li><button class="cv-ft__consent" type="button" data-cv-consent-open>{{ 'consent.preferences' | t }}</button></li>{%- endif -%}
         </ul>
         {{ b._editor_block_close }}
@@ -1168,6 +1171,15 @@
             "default": true,
             "editor": {
               "label": "show_privacy_request",
+              "group": "content"
+            }
+          },
+          {
+            "id": "show_contact",
+            "type": "checkbox",
+            "default": true,
+            "editor": {
+              "label": "show_contact",
               "group": "content"
             }
           }

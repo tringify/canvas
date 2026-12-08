@@ -718,5 +718,10 @@
   "fieldLabel.wishlist_toast": "Mostra un messaggio dopo il salvataggio nella lista dei desideri",
   "fieldLabel.show_privacy_request": "Mostra il link «I tuoi dati»",
   "sectionName.main-metaobject": "Voce di contenuto personalizzato",
-  "sectionName.main-metaobject-list": "Elenco di contenuti personalizzati"
+  "sectionName.main-metaobject-list": "Elenco di contenuti personalizzati",
+  "fieldLabel.show_contact": "Mostra il link «Contattaci» (email di contatto del negozio)",
+  "fieldLabel.posts_per_page": "Articoli per pagina",
+  "fieldLabel.comments_per_page": "Commenti per pagina",
+  "fieldLabel.cards_follow_filters": "Le schede mostrano la variante filtrata",
+  "fieldInfo.cards_follow_filters": "Quando un cliente filtra per un’opzione, ogni scheda mostra la variante corrispondente: la sua foto e il prezzo. Disattivato: le schede mostrano sempre il prodotto nel suo insieme."
 }

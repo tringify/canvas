@@ -106,6 +106,16 @@
       }
     },
     {
+      "id": "cards_follow_filters",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "cards_follow_filters",
+        "group": "layout",
+        "info": "cards_follow_filters"
+      }
+    },
+    {
       "id": "paging",
       "type": "select",
       "default": "numbered",

@@ -718,5 +718,10 @@
   "fieldLabel.wishlist_toast": "Nach dem Speichern auf der Wunschliste eine Meldung anzeigen",
   "fieldLabel.show_privacy_request": "Link „Ihre Daten“ anzeigen",
   "sectionName.main-metaobject": "Eintrag mit eigenen Inhalten",
-  "sectionName.main-metaobject-list": "Liste mit eigenen Inhalten"
+  "sectionName.main-metaobject-list": "Liste mit eigenen Inhalten",
+  "fieldLabel.show_contact": "Link „Kontakt“ anzeigen (Kontakt-E-Mail des Shops)",
+  "fieldLabel.posts_per_page": "Beiträge pro Seite",
+  "fieldLabel.comments_per_page": "Kommentare pro Seite",
+  "fieldLabel.cards_follow_filters": "Karten zeigen die gefilterte Variante",
+  "fieldInfo.cards_follow_filters": "Filtert jemand nach einer Option, zeigt jede Karte die passende Variante: ihr Foto und ihren Preis. Aus: Karten zeigen immer das Produkt als Ganzes."
 }

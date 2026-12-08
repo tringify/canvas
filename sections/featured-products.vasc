@@ -437,8 +437,8 @@
 {%- assign cv_tr = cv_p.price.tax_display.regular -%}
 {%- assign cv_cur = cv_p.price.current -%}
 {%- assign cv_reg = cv_p.price.regular -%}
-{%- if cv_td and cv_td.status != 'unavailable' and cv_td.status != 'not_applicable' -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
-{%- if cv_tr and cv_tr.status != 'unavailable' and cv_tr.status != 'not_applicable' -%}{%- assign cv_reg = cv_tr.primary -%}{%- endif -%}
+{%- if cv_td -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
+{%- if cv_tr -%}{%- assign cv_reg = cv_tr.primary -%}{%- endif -%}
 {%- assign cv_sale = cv_p.price.on_sale -%}{%- assign cv_range = cv_p.price_range.has_range -%}
 {%- assign cv_url = cv_p.url -%}
 {%- assign cv_img = cv_p.featured_image | default: cv_p.media -%}
@@ -448,7 +448,7 @@
   {%- if cv_wl.variant_id and cv_wl.price -%}
     {%- assign cv_range = false -%}{%- assign cv_sale = cv_wl.on_sale -%}{%- assign cv_reg = cv_wl_reg -%}
     {%- assign cv_cur = cv_wl.price -%}{%- assign cv_wl_td = cv_wl.price.tax_display -%}
-    {%- if cv_wl_td and cv_wl_td.status != 'unavailable' and cv_wl_td.status != 'not_applicable' -%}{%- assign cv_cur = cv_wl_td.primary -%}{%- if cv_wl_td.primary.amount != cv_wl_td.entered.amount -%}{%- assign cv_reg = nil -%}{%- endif -%}{%- endif -%}
+    {%- if cv_wl_td -%}{%- assign cv_cur = cv_wl_td.primary -%}{%- if cv_wl_td.primary.amount != cv_wl_td.entered.amount -%}{%- assign cv_reg = nil -%}{%- endif -%}{%- endif -%}
   {%- endif -%}
 {%- endif -%}
 {%- comment -%} A card shows a picture: a video or 3D model shows its generated poster, or the placeholder until there is one. {%- endcomment -%}

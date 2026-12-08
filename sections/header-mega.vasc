@@ -621,6 +621,10 @@
     .cv-qv__ph--media { max-height: 44svh; }
   }
 /* /partial:quick-view */
+
+  /* The page being shown (aria-current) and the branch it sits in (is-active) are marked, from the menu's own flags. */
+  :is(.cv-hd__item, .cv-hm__item).is-active > :is(.cv-hd__link, .cv-hd__dd > .cv-hd__link), .cv-hd__link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  :is(.cv-hd__sublink, .cv-hd__sub3 a, .cv-mnav__row, .cv-mnav__child)[aria-current="page"] { font-weight: 600; color: var(--text); }
 </style>
 {%- comment -%}partial:header-vars{%- endcomment -%}
 <style>
@@ -685,7 +689,7 @@
     {{ cv_logo_b._editor_block_close }}
     {%- endif -%}
 
-    {%- if cv_search_on -%}
+    {%- if cv_search_on and shop.search_enabled -%}
     {{ cv_search_b._editor_block_open }}
     <div class="cv-hm__search" data-cv-search data-cv-search-inline>
       <form class="cv-hd__sform cv-hm__sform cv-shell" action="{{ routes.search_url }}" method="get" role="search">
@@ -702,7 +706,7 @@
 {%- assign cv_sg_id = 'cv-suggest' -%}
 {%- comment -%}partial:header-suggest{%- endcomment -%}
       <div class="cv-hd__suggest" id="{{ cv_sg_id }}" role="listbox" data-cv-suggest
-           data-search-url="{{ routes.search_url }}" data-suggest-url="{{ routes.search_suggest_url }}" data-label-for="{{ 'header.search_for' | t: query: '__q__' }}" data-label-empty="{{ 'header.search_empty' | t }}"
+           data-search-url="{{ routes.search_url }}" {% if shop.predictive_search_enabled %}data-suggest-url="{{ routes.search_suggest_url }}"{% endif %} data-label-for="{{ 'header.search_for' | t: query: '__q__' }}" data-label-empty="{{ 'header.search_empty' | t }}"
            data-group-labels='{"product":"{{ 'search.group_products' | t }}","collection":"{{ 'search.group_collections' | t }}","category":"{{ 'search.group_categories' | t }}","page":"{{ 'search.group_pages' | t }}","blog_post":"{{ 'search.group_articles' | t }}","blog_category":"{{ 'search.group_articles' | t }}","vendor":"{{ 'search.group_vendors' | t }}","brand":"{{ 'search.group_brands' | t }}","policy":"{{ 'search.group_policies' | t }}"}'></div>
 {%- comment -%}/partial:header-suggest{%- endcomment -%}
       </div>
@@ -733,7 +737,7 @@
         {%- case b.type -%}
           {%- when 'search' -%}
             {%- comment -%} header-mega shows search as a field of its own (cv_search_inline), not as an icon. {%- endcomment -%}
-            {%- if b.settings.show_search != false and cv_search_inline != true -%}
+            {%- if b.settings.show_search != false and cv_search_inline != true and shop.search_enabled -%}
             {{ b._editor_block_open }}
             <button class="cv-hd__icon" type="button" data-cv-open="cv-search" aria-controls="cv-search" aria-expanded="false">
               <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1012,7 +1016,7 @@
       {%- if cv_menu.items.size > 0 -%}
       <ul class="cv-hm__menu" role="list">
         {%- for item in cv_menu.items -%}
-          <li class="cv-hm__item">
+          <li class="cv-hm__item{% if item.active %} is-active{% endif %}">
             {%- if item.children.size > 0 -%}
               {%- assign cv_key = item.title | strip | downcase -%}
               {%- assign cv_deep = false -%}
@@ -1025,11 +1029,11 @@
                       {%- if cv_deep -%}
                         {%- for child in item.children -%}
                           <div class="cv-hm__col">
-                            {%- if child.url != blank -%}<a class="cv-hm__head" href="{{ child.url }}"{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{%- else -%}<span class="cv-hm__head">{{ child.title }}</span>{%- endif -%}
+                            {%- if child.url != blank -%}<a class="cv-hm__head" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{%- else -%}<span class="cv-hm__head">{{ child.title }}</span>{%- endif -%}
                             {%- if child.children.size > 0 -%}
                             <ul class="cv-hm__links" role="list">
                               {%- for grand in child.children -%}
-                                <li>{% if grand.url != blank %}<a href="{{ grand.url }}"{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span>{{ grand.title }}</span>{% endif %}</li>
+                                <li>{% if grand.url != blank %}<a href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span>{{ grand.title }}</span>{% endif %}</li>
                               {%- endfor -%}
                             </ul>
                             {%- endif -%}
@@ -1038,12 +1042,12 @@
                       {%- else -%}
                         <ul class="cv-hm__flat" role="list">
                           {%- for child in item.children -%}
-                            <li>{% if child.url != blank %}<a href="{{ child.url }}"{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span>{{ child.title }}</span>{% endif %}</li>
+                            <li>{% if child.url != blank %}<a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span>{{ child.title }}</span>{% endif %}</li>
                           {%- endfor -%}
                         </ul>
                       {%- endif -%}
                       {%- if item.url != blank -%}
-                        <a class="cv-hm__all cv-btn cv-btn--link" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>
+                        <a class="cv-hm__all cv-btn cv-btn--link" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>
                       {%- endif -%}
                     </div>
                     {%- comment -%} Promotions for this item. In the editor, a promotion whose menu item does not exist shows in the first panel with a note, so it stays selectable. {%- endcomment -%}
@@ -1073,7 +1077,7 @@
                 </div>
               </details>
             {%- else -%}
-              {% if item.url != blank %}<a class="cv-hd__link cv-hm__link" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-hd__link cv-hm__link">{{ item.title }}</span>{% endif %}
+              {% if item.url != blank %}<a class="cv-hd__link cv-hm__link" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-hd__link cv-hm__link">{{ item.title }}</span>{% endif %}
             {%- endif -%}
           </li>
         {%- endfor -%}
@@ -1115,20 +1119,20 @@
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}
           {% if item.children.size > 0 %}
-            <details class="cv-mnav__group">
+            <details class="cv-mnav__group"{% if item.active %} open{% endif %}>
               <summary class="cv-mnav__row">{{ item.title }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
               <div class="cv-mnav__children">
-                {% if item.url != blank %}<a class="cv-mnav__child" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>{% endif %}
+                {% if item.url != blank %}<a class="cv-mnav__child" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ 'header.view_all' | t: title: item.title }}</a>{% endif %}
                 {% for child in item.children %}
-                  {% if child.url != blank %}<a class="cv-mnav__child" href="{{ child.url }}"{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span class="cv-mnav__child">{{ child.title }}</span>{% endif %}
+                  {% if child.url != blank %}<a class="cv-mnav__child" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}{% if child.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ child.title }}</a>{% else %}<span class="cv-mnav__child">{{ child.title }}</span>{% endif %}
                   {% for grand in child.children %}
-                    {% if grand.url != blank %}<a class="cv-mnav__child cv-mnav__child--deep" href="{{ grand.url }}"{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span class="cv-mnav__child cv-mnav__child--deep">{{ grand.title }}</span>{% endif %}
+                    {% if grand.url != blank %}<a class="cv-mnav__child cv-mnav__child--deep" href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}{% if grand.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ grand.title }}</a>{% else %}<span class="cv-mnav__child cv-mnav__child--deep">{{ grand.title }}</span>{% endif %}
                   {% endfor %}
                 {% endfor %}
               </div>
             </details>
           {% else %}
-            {% if item.url != blank %}<a class="cv-mnav__row" href="{{ item.url }}"{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-mnav__row">{{ item.title }}</span>{% endif %}
+            {% if item.url != blank %}<a class="cv-mnav__row" href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}{% if item.open_in_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ item.title }}</a>{% else %}<span class="cv-mnav__row">{{ item.title }}</span>{% endif %}
           {% endif %}
         {% endfor %}
       </nav>
@@ -1417,11 +1421,13 @@
   // opts.dismiss: a click outside the box and its field closes the list (the header's panel closes itself instead).
   if (window.cvSuggest) return;
   window.cvSuggest = function (input, box, opts) {
-    if (!input || !box || input.__cvSuggest) return;
+    // Suggestions only while the store has predictive search on: the box then carries data-suggest-url. Without it the field
+    // just submits to the search page.
+    if (!input || !box || input.__cvSuggest || !box.getAttribute("data-suggest-url")) return;
     input.__cvSuggest = true; opts = opts || {};
     var seq = 0, timer = null, active = -1, idp = (box.id || "cv-suggest") + "-o";
     var labels = {}; try { labels = JSON.parse(box.getAttribute("data-group-labels") || "{}"); } catch (_) {}
-    var suggestURL = box.getAttribute("data-suggest-url") || "/search/suggest";
+    var suggestURL = box.getAttribute("data-suggest-url");
     input.setAttribute("aria-expanded", "false");
     function mark(el, text, q) {
       var i = text.toLowerCase().indexOf(q.toLowerCase());

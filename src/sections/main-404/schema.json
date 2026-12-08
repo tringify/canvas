@@ -2,6 +2,7 @@
   "name": "main-404",
   "icon": "circle-alert",
   "ctx_needs": [
+    "shop",
     "routes"
   ],
   "settings": [

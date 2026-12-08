@@ -89,6 +89,10 @@
               {%- if filters.price.min_money -%}{%- assign cv_ph_lo = filters.price.min_money | money: trim_zeros: cv_tz -%}{%- endif -%}
               {%- if filters.price.max_money -%}{%- assign cv_ph_hi = filters.price.max_money | money: trim_zeros: cv_tz -%}{%- endif -%}
             {%- endif -%}
+{%- comment -%} The range's unit (range.unit) words its bounds: percent as "10%", rating as "4★"; money stays money. {%- endcomment -%}
+            {%- if cv_rg.unit == 'percent' or cv_rg.unit == 'rating' -%}{%- assign cv_ukey = 'filters.unit_' | append: cv_rg.unit -%}
+              {%- if cv_ph_lo != blank -%}{%- assign cv_ph_lo = cv_ukey | t: value: cv_ph_lo -%}{%- endif -%}{%- if cv_ph_hi != blank -%}{%- assign cv_ph_hi = cv_ukey | t: value: cv_ph_hi -%}{%- endif -%}
+            {%- endif -%}
             <div class="cv-fx__minmax">
               <label class="cv-fx__field"><span>{{ 'filters.min' | t }}</span><input class="cv-input" type="text" inputmode="{{ cv_im }}" name="{{ cv_rg.min_input }}" value="{{ cv_rg.applied_min }}" placeholder="{{ cv_ph_lo }}" data-cv-fx-min></label>
               <span class="cv-fx__dash" aria-hidden="true"></span>

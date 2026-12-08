@@ -740,5 +740,8 @@
   "account.confirm_text": "{{ contact }} isn't confirmed yet. We'll send it a code.",
   "products.price_on_request": "Price on request",
   "products.enquiry_title": "Ask about this product",
-  "products.enquiry_send": "Send enquiry"
+  "products.enquiry_send": "Send enquiry",
+  "footer.contact_us": "Contact us",
+  "filters.unit_percent": "{{ value }}%",
+  "filters.unit_rating": "{{ value }}★"
 }

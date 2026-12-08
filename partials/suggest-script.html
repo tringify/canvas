@@ -7,11 +7,13 @@
   // opts.dismiss: a click outside the box and its field closes the list (the header's panel closes itself instead).
   if (window.cvSuggest) return;
   window.cvSuggest = function (input, box, opts) {
-    if (!input || !box || input.__cvSuggest) return;
+    // Suggestions only while the store has predictive search on: the box then carries data-suggest-url. Without it the field
+    // just submits to the search page.
+    if (!input || !box || input.__cvSuggest || !box.getAttribute("data-suggest-url")) return;
     input.__cvSuggest = true; opts = opts || {};
     var seq = 0, timer = null, active = -1, idp = (box.id || "cv-suggest") + "-o";
     var labels = {}; try { labels = JSON.parse(box.getAttribute("data-group-labels") || "{}"); } catch (_) {}
-    var suggestURL = box.getAttribute("data-suggest-url") || "/search/suggest";
+    var suggestURL = box.getAttribute("data-suggest-url");
     input.setAttribute("aria-expanded", "false");
     function mark(el, text, q) {
       var i = text.toLowerCase().indexOf(q.toLowerCase());

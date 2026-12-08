@@ -740,5 +740,8 @@
   "account.confirm_text": "{{ contact }} ยังไม่ได้ยืนยัน เราจะส่งรหัสไปให้",
   "products.price_on_request": "สอบถามราคา",
   "products.enquiry_title": "สอบถามเกี่ยวกับสินค้านี้",
-  "products.enquiry_send": "ส่งคำถาม"
+  "products.enquiry_send": "ส่งคำถาม",
+  "footer.contact_us": "ติดต่อเรา",
+  "filters.unit_percent": "{{ value }}%",
+  "filters.unit_rating": "{{ value }}★"
 }

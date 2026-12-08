@@ -53,7 +53,7 @@
               {%- elsif cv_p -%}
                 {%- assign cv_cur = cv_p.price.current -%}
                 {%- assign cv_td = cv_p.price.tax_display.current -%}
-                {%- if cv_td and cv_td.status != 'unavailable' and cv_td.status != 'not_applicable' -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
+                {%- if cv_td -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
                 <p class="cv-ctbl__sub cv-price">{%- if cv_p.price_range.has_range -%}<span class="cv-muted">{{ 'products.from' | t }}</span>&nbsp;{%- endif -%}{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</p>
               {%- endif -%}
               {%- if b.settings.button_label != blank and cv_href != blank -%}

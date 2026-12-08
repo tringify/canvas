@@ -278,6 +278,15 @@
               "label": "show_privacy_request",
               "group": "content"
             }
+          },
+          {
+            "id": "show_contact",
+            "type": "checkbox",
+            "default": true,
+            "editor": {
+              "label": "show_contact",
+              "group": "content"
+            }
           }
         ]
       },

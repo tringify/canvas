@@ -740,5 +740,8 @@
   "account.confirm_text": "{{ contact }} 尚未確認。我們會傳送驗證碼給它。",
   "products.price_on_request": "價格請洽詢",
   "products.enquiry_title": "詢問此商品",
-  "products.enquiry_send": "送出詢問"
+  "products.enquiry_send": "送出詢問",
+  "footer.contact_us": "聯絡我們",
+  "filters.unit_percent": "{{ value }}%",
+  "filters.unit_rating": "{{ value }}★"
 }

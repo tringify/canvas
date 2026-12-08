@@ -84,7 +84,7 @@
               {%- if cv_img.media_type and cv_img.media_type != 'image' -%}{%- assign cv_img = cv_img.preview_image -%}{%- endif -%}
               {%- assign cv_cur = cv_p.price.current -%}
               {%- assign cv_td = cv_p.price.tax_display.current -%}
-              {%- if cv_td and cv_td.status != 'unavailable' and cv_td.status != 'not_applicable' -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
+              {%- if cv_td -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
               <a class="cv-clg__tile cv-clg__t{{ cv_i }} cv-clg__tile--product cv-media cv-reveal" href="{{ cv_p.url }}">
                 {%- if cv_img.url -%}<img src="{{ cv_img.url | image_url: width: 1200 }}" srcset="{{ cv_img.url | image_srcset: max: 2000 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="" loading="lazy">
                 {%- else -%}<span class="cv-noimg cv-noimg--lg" aria-hidden="true">{{ cv_p.title }}</span>{%- endif -%}

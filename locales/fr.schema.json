@@ -718,5 +718,10 @@
   "fieldLabel.wishlist_toast": "Afficher un message après l’ajout à la liste de souhaits",
   "fieldLabel.show_privacy_request": "Afficher le lien « Vos données »",
   "sectionName.main-metaobject": "Entrée de contenu personnalisé",
-  "sectionName.main-metaobject-list": "Liste de contenu personnalisé"
+  "sectionName.main-metaobject-list": "Liste de contenu personnalisé",
+  "fieldLabel.show_contact": "Afficher le lien « Nous contacter » (e-mail de contact de la boutique)",
+  "fieldLabel.posts_per_page": "Articles par page",
+  "fieldLabel.comments_per_page": "Commentaires par page",
+  "fieldLabel.cards_follow_filters": "Les cartes affichent la variante filtrée",
+  "fieldInfo.cards_follow_filters": "Quand un client filtre par une option, chaque carte montre la variante correspondante : sa photo et son prix. Désactivé : les cartes montrent toujours le produit dans son ensemble."
 }

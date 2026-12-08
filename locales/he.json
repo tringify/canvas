@@ -753,5 +753,8 @@
   "account.confirm_text": "{{ contact }} עדיין לא אומת. נשלח אליו קוד.",
   "products.price_on_request": "מחיר לפי בקשה",
   "products.enquiry_title": "שאלו על המוצר הזה",
-  "products.enquiry_send": "שליחת פנייה"
+  "products.enquiry_send": "שליחת פנייה",
+  "footer.contact_us": "צור קשר",
+  "filters.unit_percent": "{{ value }}%",
+  "filters.unit_rating": "{{ value }}★"
 }

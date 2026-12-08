@@ -17,7 +17,7 @@
       <h2 class="cv-h2">{% if cv_p %}<a href="{{ cv_p.url }}">{{ cv_p.title }}</a>{% else %}{{ 'sections.product_placeholder' | t }}{% endif %}</h2>
       {%- if cv_p -%}
 {%- assign cv_td = cv_p.price.tax_display.current -%}{%- assign cv_cur = cv_p.price.current -%}{%- assign cv_reg = cv_p.price.regular -%}
-{%- if cv_td and cv_td.status != 'unavailable' and cv_td.status != 'not_applicable' -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
+{%- if cv_td -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
         <p class="cv-price cv-spot__price">
           {%- if cv_p.price_range.has_range -%}<span><span class="cv-muted">{{ 'products.from' | t }}</span> {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
           {%- elsif cv_p.price.on_sale -%}<span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span> <s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>

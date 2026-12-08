@@ -740,5 +740,8 @@
   "account.confirm_text": "{{ contact }} non è ancora confermato. Ti invieremo un codice.",
   "products.price_on_request": "Prezzo su richiesta",
   "products.enquiry_title": "Chiedi informazioni su questo prodotto",
-  "products.enquiry_send": "Invia richiesta"
+  "products.enquiry_send": "Invia richiesta",
+  "footer.contact_us": "Contattaci",
+  "filters.unit_percent": "{{ value }}%",
+  "filters.unit_rating": "{{ value }}★"
 }
