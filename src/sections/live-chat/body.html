@@ -1,6 +1,7 @@
 {%- comment -%} Live Chat. The platform runs the chat (shop.live_chat.script_url defines window.TringifyChat); this block is its design.
 Shown only while the store has Live Chat on. Whether staff are online is read live in the browser, never printed into the page (pages are cached). {%- endcomment -%}
-{%- if shop.live_chat.enabled -%}
+{%- comment -%} In the editor it renders even while Live Chat is off, so the merchant can design it; shoppers get it only while it is on. {%- endcomment -%}
+{%- if shop.live_chat.enabled or design_mode -%}
 {%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
 {%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
 <div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" style="--cv-chat-edge: {{ settings.edge_distance | default: 16 }}px" data-cv-chat data-store="{{ shop.name | escape }}">
@@ -65,7 +66,7 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
 </div>
 {%- comment -%} What the assistant should know about this page: the bag here, and the product from the product section (data-cv-pdp-slug). {%- endcomment -%}
 <span hidden data-cv-chat-page data-count="{{ cart.item_count }}" data-total="{% if cart.total %}{{ cart.total | money: trim_zeros: true | escape }}{% endif %}"></span>
-<script src="{{ shop.live_chat.script_url }}" defer></script>
+{%- if shop.live_chat.enabled and shop.live_chat.script_url != blank -%}<script src="{{ shop.live_chat.script_url }}" defer></script>{%- endif -%}
 <script>
 (function () {
   var root = document.querySelector("[data-cv-chat]"); if (!root || root.__cv) return; root.__cv = 1;
