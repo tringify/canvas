@@ -5,7 +5,7 @@
   .cv-banner__frame { min-height: max(320px, calc(var(--cv-banner-h, 80) * 1svh - 72px)); }
   .cv-banner__media, .cv-banner__content { grid-area: 1 / 1; }
   .cv-banner__media { position: relative; background: var(--surface); }
-  .cv-banner__media > img, .cv-banner__media picture, .cv-banner__media picture img, .cv-banner__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cv-banner__media > img, .cv-banner__media > svg, .cv-banner__media picture, .cv-banner__media picture img, .cv-banner__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cv-banner__media picture img, .cv-banner__video { object-position: var(--cv-focus-x, 50%) var(--cv-focus-y, 50%); }
   @media (max-width: 749px) { .cv-banner__media picture img, .cv-banner__video { object-position: var(--cv-mfocus-x, var(--cv-focus-x, 50%)) var(--cv-mfocus-y, var(--cv-focus-y, 50%)); } }
   .cv-banner__media > img, .cv-banner__media picture img { animation: cv-hero-in 1.8s var(--cv-ease) both; }
