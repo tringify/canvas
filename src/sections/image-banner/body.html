@@ -3,7 +3,7 @@
   Hero. Six compositions (Style): room — a full-bleed photo with the headline split across it and the products in the picture pinned as cards;
   overlay — text over the photo; text — the headline on the colour scheme, no photo; split — photo beside the text; stacked — a huge headline above a wide photo; video — a full-screen muted film behind the text.
   Products pinned with Product hotspot blocks show as cards on the photo (room, overlay, stacked) or as a list beside the text (split); a phone shows them in a row under the photo.
-  Without the merchant's photo the section uses the default photo chosen in Photo until you add your own (or none: the headline on the colour scheme); a video plays muted only while visible, never with reduced motion or Save-Data, and shows its poster instead.
+  Without the merchant's photo the section uses the default photo chosen in placeholder (or none: the headline on the colour scheme); a video plays muted only while visible, never with reduced motion or Save-Data, and shows its poster instead.
 {%- endcomment -%}
 {%- assign cv_style = settings.hero_style | default: 'overlay' -%}
 {%- assign cv_img = settings.image -%}
@@ -12,22 +12,22 @@
 {%- assign cv_spots = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled != true and b.type == 'hotspot' -%}{%- if b.settings.product or design_mode -%}{%- assign cv_spots = cv_spots | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- assign cv_ratio = settings.media_ratio | default: 'auto' -%}
-{%- case settings.fallback_photo -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
+{%- case 'auto' -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
   {%- when 'none' -%}{%- assign cv_fb = '' -%}
-  {%- else -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- else -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
 {%- endcase -%}
-{%- if cv_style == 'split' and settings.fallback_photo == 'table' -%}
-  {%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-{%- elsif cv_style == 'stacked' and settings.fallback_photo == 'shelf' -%}
-  {%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+{%- if cv_style == 'split' and 'auto' == 'table' -%}
+  {%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+{%- elsif cv_style == 'stacked' and 'auto' == 'shelf' -%}
+  {%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endif -%}
 {%- comment -%} "No photo" and no photo of the merchant's: the headline sits on the colour scheme (a video still plays behind it). {%- endcomment -%}
 {%- if cv_img == blank and cv_fb == blank and cv_video == blank -%}{%- unless design_mode and cv_style == 'video' -%}{%- assign cv_style = 'text' -%}{%- endunless -%}{%- endif -%}
-<section class="cv cv-banner cv-banner--{{ cv_style }} cv-banner--{{ settings.height }} cv-banner--{{ settings.layout }} cv-banner--x-{{ settings.align_x }} cv-banner--y-{{ settings.align_y }} cv-banner--w-{{ settings.content_width | default: 'medium' }} cv-banner--t-{{ settings.heading_size | default: 'large' }}{% if settings.media_position == 'right' %} cv-banner--media-right{% endif %}{% if cv_spots > 0 %} cv-banner--spots{% endif %} tf-scheme-{{ settings.color_scheme }}"
-  data-cv-banner{% if cv_ratio != 'auto' %} style="--cv-banner-ratio: {{ cv_ratio }}"{% endif %}>
+<section class="cv cv-banner cv-banner--{{ cv_style }} cv-banner--{{ settings.layout }} cv-banner--x-{{ settings.align_x }} cv-banner--y-{{ settings.align_y }}{% if settings.media_position == 'right' %} cv-banner--media-right{% endif %}{% if cv_spots > 0 %} cv-banner--spots{% endif %} tf-scheme-{{ settings.color_scheme }}"
+  data-cv-banner style="--cv-banner-h: {{ settings.height | default: 80 }}; --cv-banner-w: {{ settings.content_width | default: 760 }}px; --cv-banner-hs: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};{% if cv_ratio != 'auto' %} --cv-banner-ratio: {{ cv_ratio }};{% endif %}">
   <div class="cv-banner__frame">
     {%- unless cv_style == 'text' -%}
     {%- comment -%} Focal points (the platform's point picker on each image) keep the subject in frame wherever the image is cropped; the phone image has its own. {%- endcomment -%}
@@ -42,11 +42,11 @@
           <img data-tf-field="image_alt" src="{{ cv_img | image_url: width: 1600 }}" srcset="{{ cv_img | image_srcset: max: 2400 }}" sizes="{% if cv_style == 'split' %}(min-width: 990px) 55vw, {% endif %}100vw" alt="{{ settings.image_alt }}" fetchpriority="high">
         </picture>
       {%- elsif cv_fb != blank -%}
-        <img src="{{ cv_fb | asset_url }}" alt="" fetchpriority="high" width="{{ cv_fbw }}" height="{{ cv_fbh }}">
+        {{ cv_fb | placeholder_svg }}
       {%- endif -%}
       {%- if cv_video != blank -%}
         <video class="cv-banner__video" data-cv-bgvideo data-src="{{ cv_video }}" muted loop playsinline preload="none" aria-hidden="true"
-          {% if cv_img %}poster="{{ cv_img | image_url: width: 1600 }}"{% elsif cv_fb != blank %}poster="{{ cv_fb | asset_url }}"{% endif %}></video>
+          {% if cv_img %}poster="{{ cv_img | image_url: width: 1600 }}"{% endif %}></video>
         <button class="cv-banner__vtoggle" type="button" data-cv-bgvideo-toggle aria-pressed="false" hidden>
           <svg class="cv-icon cv-banner__vpause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
           <svg class="cv-icon cv-banner__vplay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>

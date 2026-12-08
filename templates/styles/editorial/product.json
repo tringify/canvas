@@ -72,8 +72,8 @@
           }
         ],
         "gallery_layout": "stack",
-        "media_size": "large",
-        "media_position": "left"
+        "media_position": "left",
+        "media_width": 58
       },
       "position": 1
     },

@@ -148,26 +148,31 @@
       }
     },
     {
-      "id": "spacing",
-      "type": "select",
-      "default": "normal",
-      "options": [
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "normal",
-          "label": "opt_normal"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
-        "group": "layout"
+        "label": "space_above",
+        "group": "layout",
+        "info": "space_theme_info"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "group": "layout",
+        "info": "space_theme_info"
       }
     },
     {

@@ -741,5 +741,12 @@
   "fieldLabel.opt_chat_icon_help": "Help",
   "fieldLabel.opt_chat_icon_message": "Message",
   "fieldLabel.opt_chat_start": "Bottom left",
-  "sectionName.live-chat": "Live Chat"
+  "sectionName.live-chat": "Live Chat",
+  "fieldInfo.banner_height_info": "Share of the screen height the banner fills.",
+  "fieldInfo.space_theme_info": "100% is the theme’s spacing; 0% removes the space.",
+  "fieldLabel.card_width": "Card width",
+  "fieldLabel.media_width": "Media width",
+  "fieldLabel.space_above": "Space above",
+  "fieldLabel.space_below": "Space below",
+  "fieldLabel.width": "Width"
 }

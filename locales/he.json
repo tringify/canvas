@@ -631,8 +631,6 @@
   "pickup.not_at_store": "לא זמין בחנות הזו",
   "pickup.picking_up_at": "איסוף מ־{{ store }}",
   "pickup.switch_store": "החלפת חנות",
-  "pickup.editor_off": "האיסוף כבוי בחנות הזו. אפשר להפעיל אותו ב־Store Admin › מיקומים › הצעת איסוף.",
-  "pickup.editor_off_short": "האיסוף כבוי · מיקומים › הצעת איסוף",
   "express.editor_off": "כפתורי התשלום המהיר לא מוצגים כאן: {{ reason }}",
   "gate.status_coming_soon": "בקרוב",
   "gate.status_password": "מוגן בסיסמה",

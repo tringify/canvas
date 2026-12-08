@@ -620,8 +620,6 @@
   "pickup.not_at_store": "Nicht in diesem Geschäft",
   "pickup.picking_up_at": "Abholung in {{ store }}",
   "pickup.switch_store": "Geschäft wechseln",
-  "pickup.editor_off": "Abholung ist für diesen Shop deaktiviert. Aktiviere sie unter Store Admin › Standorte › Abholung anbieten.",
-  "pickup.editor_off_short": "Abholung aus · Standorte › Abholung anbieten",
   "express.editor_off": "Express-Checkout-Buttons werden hier nicht angezeigt: {{ reason }}",
   "gate.status_coming_soon": "Demnächst",
   "gate.status_password": "Passwortgeschützt",

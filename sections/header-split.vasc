@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -256,9 +252,10 @@
   .cv-hd__count { position: absolute; top: 5px; inset-inline-end: 3px; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center;
     font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--btn-text); background: var(--btn); border-radius: 999px; box-shadow: 0 0 0 2px var(--bg); }
   .cv-hd__burger { display: none; }
+  /* Skip to content: invisible and takes no space until a keyboard user tabs to it (never parked above the page, where an elastic scroll would show it). */
   .cv-skip { position: fixed; top: 8px; inset-inline-start: 8px; z-index: 1000; padding: 12px 18px; font-size: 14px; font-weight: 500; color: var(--text); background: var(--bg);
-    border-radius: 999px; text-decoration: none; transform: translateY(calc(-100% - 24px)); }
-  .cv-skip:focus { transform: none; box-shadow: 0 0 0 1px var(--cv-line), 0 12px 32px -12px rgb(0 0 0 / 0.3); }
+    border-radius: 999px; text-decoration: none; box-shadow: 0 0 0 1px var(--cv-line), 0 12px 32px -12px rgb(0 0 0 / 0.3); }
+  .cv-skip:not(:focus-visible) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; box-shadow: none; opacity: 0; }
   /* The wishlist toast (partials/header-script): the theme's toast with its link in the toast's own colours. */
   .cv-wish-toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; --cv-tbtn: color-mix(in srgb, var(--btn-text) 72%, transparent); --cv-tbtn-hover: var(--btn-text); }
   .cv-wish-toast[hidden] { display: none; }
@@ -788,8 +785,6 @@
           <svg class="cv-icon cv-pk-chip__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint" title="{{ 'pickup.editor_off' | t }}">{{ 'pickup.editor_off_short' | t }}</p>
       {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
@@ -1116,8 +1111,6 @@
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
       {%- endif %}
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}
@@ -2300,10 +2293,6 @@
 {%- elsif design_mode -%}
 <style>
   /* Editor only: where the pickup choice would be while the store offers no pickup. */
-  .cv-pk-hint { margin: 14px 0 0; max-width: none; text-align: start; }
-  .cv-hd__actions .cv-pk-hint { max-width: 300px; margin: 0 6px; padding: 6px 10px; overflow: hidden; font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-  .cv-mnav .cv-pk-hint { margin: 6px 14px 0; }
-  .cv-cart .cv-pk-hint, .cv-drawer .cv-pk-hint { margin: 0 0 16px; }
 </style>
 {%- endif -%}
 {%- comment -%}/partial:pickup-sheet{%- endcomment -%}

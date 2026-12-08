@@ -620,8 +620,6 @@
   "pickup.not_at_store": "Non disponibile in questo negozio",
   "pickup.picking_up_at": "Ritiro presso {{ store }}",
   "pickup.switch_store": "Cambia negozio",
-  "pickup.editor_off": "Il ritiro è disattivato per questo negozio. Attivalo in Store Admin › Sedi › Offri il ritiro.",
-  "pickup.editor_off_short": "Ritiro disattivato · Sedi › Offri il ritiro",
   "express.editor_off": "I pulsanti di pagamento rapido non vengono mostrati qui: {{ reason }}",
   "gate.status_coming_soon": "In arrivo",
   "gate.status_password": "Protetto da password",

@@ -73,8 +73,8 @@
           }
         ],
         "gallery_layout": "thumbs",
-        "media_size": "medium",
-        "media_position": "left"
+        "media_position": "left",
+        "media_width": 50
       }
     },
     {
@@ -92,8 +92,8 @@
       "settings": {
         "heading": "@t:sections.reels.heading",
         "layout": "row",
-        "card_size": "small",
-        "blocks": []
+        "blocks": [],
+        "card_width": 180
       },
       "position": 4
     },

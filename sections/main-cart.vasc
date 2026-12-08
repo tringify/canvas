@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -554,8 +550,6 @@
     <button class="cv-tbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.change' | t }}<span class="cv-sr">: {{ 'pickup.title' | t }}</span></button>
   </div>
   {%- endif -%}
-{%- elsif design_mode -%}
-  <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
 {%- endif -%}
 {%- comment -%}/partial:pickup-cart{%- endcomment -%}
 {%- assign cv_ls = b.settings -%}

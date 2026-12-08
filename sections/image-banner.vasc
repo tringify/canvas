@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -223,10 +219,7 @@
   .cv-banner--inset { padding: 0 clamp(8px, 1.2vw, 16px); background: transparent; }
   .cv-banner__frame { position: relative; display: grid; overflow: hidden; isolation: isolate; }
   .cv-banner--inset .cv-banner__frame { border-radius: calc(var(--cv-radius, 16px) * 1.5); }
-  .cv-banner--small .cv-banner__frame { min-height: clamp(320px, 42vw, 480px); }
-  .cv-banner--medium .cv-banner__frame { min-height: clamp(420px, 56vw, 680px); }
-  .cv-banner--large .cv-banner__frame { min-height: clamp(520px, 82vh, 900px); }
-  .cv-banner--full .cv-banner__frame { min-height: calc(100svh - 72px); }
+  .cv-banner__frame { min-height: max(320px, calc(var(--cv-banner-h, 80) * 1svh - 72px)); }
   .cv-banner__media, .cv-banner__content { grid-area: 1 / 1; }
   .cv-banner__media { position: relative; background: var(--surface); }
   .cv-banner__media > img, .cv-banner__media picture, .cv-banner__media picture img, .cv-banner__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -254,13 +247,9 @@
   .cv-banner--y-center .cv-banner__content { align-items: center; }
   .cv-banner--y-bottom .cv-banner__content { align-items: flex-end; }
   .cv-banner__box { display: grid; gap: 18px; max-width: var(--cv-banner-w, 760px); color: var(--text); animation: cv-hero-text 1s 0.15s var(--cv-ease) both; }
-  .cv-banner--w-narrow { --cv-banner-w: 520px; }
-  .cv-banner--w-wide { --cv-banner-w: 1080px; }
   @keyframes cv-hero-text { from { opacity: 0; transform: translateY(18px); } }
   .cv-banner__eyebrow { color: inherit; opacity: 0.8; }
-  .cv-banner__heading { font-size: calc(clamp(44px, 7.4vw, 112px) * var(--cv-heading-scale, 1)); letter-spacing: -0.045em; line-height: 0.98; }
-  .cv-banner--t-huge .cv-banner__heading { font-size: calc(clamp(56px, 10vw, 168px) * var(--cv-heading-scale, 1)); line-height: 0.9; }
-  .cv-banner--t-medium .cv-banner__heading { font-size: calc(clamp(36px, 5vw, 72px) * var(--cv-heading-scale, 1)); line-height: 1.02; }
+  .cv-banner__heading { font-size: calc(clamp(44px, 7.4vw, 112px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); letter-spacing: -0.045em; line-height: 0.98; }
   .cv-banner__text { font-size: clamp(16px, 1.3vw, 19px); opacity: 0.88; max-width: 52ch; }
   .cv-banner--x-center .cv-banner__text { margin-inline: auto; }
   .cv-banner__buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
@@ -275,8 +264,6 @@
 
   /* Room: the headline breaks across the photo, the products in it pinned as cards. */
   .cv-banner--room .cv-banner__frame { min-height: max(560px, min(88svh, 960px)); }
-  .cv-banner--room.cv-banner--medium .cv-banner__frame { min-height: clamp(480px, 62vw, 720px); }
-  .cv-banner--room.cv-banner--full .cv-banner__frame { min-height: calc(100svh - 72px); }
   .cv-banner--room .cv-banner__scrim { background:
     linear-gradient(170deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 38%),
     linear-gradient(to top, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0) 55%); }
@@ -284,13 +271,14 @@
   .cv-banner--room .cv-banner__box { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 16px; max-width: none;
     padding: clamp(24px, 4vw, 60px); text-align: start; animation: none; }
   .cv-banner--room .cv-banner__box > :not(.cv-room-title):not(:has(.cv-room-title)) { max-width: min(400px, 40%); animation: cv-hero-text 1s 0.6s var(--cv-ease) both; }
-  .cv-banner--room .cv-banner__heading.cv-room-title, .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { display: contents; }
+  /* The headline's two halves sit across the photo; the heading (and its block) cover the photo without taking clicks,
+     the words themselves take them, so the editor can select and edit the heading. */
+  .cv-banner--room .cv-banner__heading.cv-room-title, .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { position: absolute; inset: 0; margin: 0; pointer-events: none; }
   .cv-room-title__a, .cv-room-title__b { position: absolute; font-family: var(--tf-font-heading_font, inherit); font-weight: 400; color: var(--text);
-    font-size: calc(clamp(64px, 12.5vw, 216px) * var(--cv-heading-scale, 1)); line-height: 0.84; letter-spacing: -0.055em; text-wrap: balance;
-    text-shadow: 0 2px 40px rgb(0 0 0 / 0.18); pointer-events: none; }
+    font-size: calc(clamp(64px, 12.5vw, 216px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); line-height: 0.84; letter-spacing: -0.055em; text-wrap: balance;
+    text-shadow: 0 2px 40px rgb(0 0 0 / 0.18); pointer-events: auto; }
   .cv-room-title__a { top: clamp(22px, 3.4vw, 52px); inset-inline-start: clamp(20px, 3.4vw, 52px); max-width: 78%; animation: cv-room-in 1.3s 0.15s var(--cv-ease) both; }
   .cv-room-title__b { bottom: clamp(18px, 3vw, 46px); inset-inline-end: clamp(20px, 3.4vw, 52px); max-width: 64%; text-align: end; animation: cv-room-in 1.3s 0.4s var(--cv-ease) both; }
-  .cv-banner--t-medium .cv-room-title__a, .cv-banner--t-medium .cv-room-title__b { font-size: calc(clamp(52px, 9vw, 150px) * var(--cv-heading-scale, 1)); }
   @keyframes cv-room-in { from { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -10% -20% -10%); } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -362,11 +350,11 @@
     .cv-banner__rnum { display: grid; place-items: center; width: 22px; height: 22px; font-size: 11px; font-weight: 600; color: var(--bg); background: var(--text); border-radius: 50%; }
     .cv-banner__rtext { display: grid; gap: 2px; min-width: 0; }
     .cv-banner__rail .cv-banner__iname { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
-    .cv-banner--room .cv-banner__frame { min-height: 78svh; }
     .cv-banner--room .cv-banner__box > :not(.cv-room-title):not(:has(.cv-room-title)) { max-width: 100%; }
-    .cv-room-title__a, .cv-room-title__b { font-size: calc(clamp(56px, 17vw, 120px) * var(--cv-heading-scale, 1)); }
+    .cv-room-title__a, .cv-room-title__b { font-size: calc(clamp(56px, 17vw, 120px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); }
     .cv-room-title__a { max-width: 92%; }
     .cv-room-title__b { position: static; align-self: flex-end; max-width: 92%; margin-bottom: 6px; }
+    .cv-banner--room .cv-banner__heading.cv-room-title, .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { position: static; display: flex; flex-direction: column; align-self: stretch; }
   }
   .cv-banner__ithumb { width: 52px; height: 52px; border-radius: calc(var(--cv-radius, 16px) * 0.55); }
   .cv-banner__iprice { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -378,9 +366,7 @@
   .cv-banner--split .cv-banner__content { grid-area: auto; align-items: center; padding: clamp(32px, 5.5vw, 96px); }
   .cv-banner--split.cv-banner--media-right .cv-banner__media { order: 2; }
   .cv-banner--split .cv-banner__scrim { display: none; }
-  .cv-banner--split .cv-banner__heading { font-size: calc(clamp(44px, 5.6vw, 96px) * var(--cv-heading-scale, 1)); line-height: 0.96; }
-  .cv-banner--split.cv-banner--t-huge .cv-banner__heading { font-size: calc(clamp(52px, 6.6vw, 116px) * var(--cv-heading-scale, 1)); line-height: 0.92; }
-  .cv-banner--split.cv-banner--t-medium .cv-banner__heading { font-size: calc(clamp(36px, 4.2vw, 68px) * var(--cv-heading-scale, 1)); }
+  .cv-banner--split .cv-banner__heading { font-size: calc(clamp(44px, 5.6vw, 96px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); line-height: 0.96; }
   .cv-banner--split.cv-banner--inset .cv-banner__media { border-radius: calc(var(--cv-radius, 16px) * 1.5); overflow: hidden; }
   .cv-banner--split.cv-banner--inset .cv-banner__frame { border-radius: 0; gap: clamp(8px, 1.2vw, 16px); }
   .cv-banner--split .cv-banner__btn2, .cv-banner--text .cv-banner__btn2, .cv-banner--stacked .cv-banner__btn2 { background: transparent; box-shadow: inset 0 0 0 1px currentColor; backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -412,7 +398,7 @@
     .cv-banner--stacked .cv-banner__box > :is(.cv-banner__heading, :has(> .cv-banner__heading)) { grid-column: 1 / -1; }
     .cv-banner--stacked .cv-banner__box > :has(.cv-banner__buttons), .cv-banner--stacked .cv-banner__box > .cv-banner__buttons { grid-row: auto; }
   }
-  .cv-banner--stacked .cv-banner__heading { font-size: calc(clamp(52px, 10.5vw, 184px) * var(--cv-heading-scale, 1)); line-height: 0.88; letter-spacing: -0.025em; }
+  .cv-banner--stacked .cv-banner__heading { font-size: calc(clamp(52px, 10.5vw, 184px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); line-height: 0.88; letter-spacing: -0.025em; }
   @media (max-width: 749px) {
     .cv-banner--stacked .cv-banner__box { grid-template-columns: 1fr; }
     .cv-banner--stacked .cv-banner__box > * { grid-column: 1 !important; grid-row: auto !important; }
@@ -421,8 +407,6 @@
 
   /* Video: a full-height film behind centred text. */
   .cv-banner--video .cv-banner__frame { min-height: calc(100svh - 72px); }
-  .cv-banner--video.cv-banner--small .cv-banner__frame { min-height: clamp(360px, 50vw, 560px); }
-  .cv-banner--video.cv-banner--medium .cv-banner__frame { min-height: clamp(460px, 62vw, 760px); }
   .cv-banner--video .cv-banner__scrim { background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.2) 60%, rgb(0 0 0 / 0.35)); }
 
   /* Text only: the headline on the scheme, sized to its content. */
@@ -437,7 +421,7 @@
   Hero. Six compositions (Style): room — a full-bleed photo with the headline split across it and the products in the picture pinned as cards;
   overlay — text over the photo; text — the headline on the colour scheme, no photo; split — photo beside the text; stacked — a huge headline above a wide photo; video — a full-screen muted film behind the text.
   Products pinned with Product hotspot blocks show as cards on the photo (room, overlay, stacked) or as a list beside the text (split); a phone shows them in a row under the photo.
-  Without the merchant's photo the section uses the default photo chosen in Photo until you add your own (or none: the headline on the colour scheme); a video plays muted only while visible, never with reduced motion or Save-Data, and shows its poster instead.
+  Without the merchant's photo the section uses the default photo chosen in placeholder (or none: the headline on the colour scheme); a video plays muted only while visible, never with reduced motion or Save-Data, and shows its poster instead.
 {%- endcomment -%}
 {%- assign cv_style = settings.hero_style | default: 'overlay' -%}
 {%- assign cv_img = settings.image -%}
@@ -446,22 +430,22 @@
 {%- assign cv_spots = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled != true and b.type == 'hotspot' -%}{%- if b.settings.product or design_mode -%}{%- assign cv_spots = cv_spots | plus: 1 -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- assign cv_ratio = settings.media_ratio | default: 'auto' -%}
-{%- case settings.fallback_photo -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
+{%- case 'auto' -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 720 -%}{%- assign cv_fbh = 900 -%}
   {%- when 'none' -%}{%- assign cv_fb = '' -%}
-  {%- else -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- else -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
 {%- endcase -%}
-{%- if cv_style == 'split' and settings.fallback_photo == 'table' -%}
-  {%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-{%- elsif cv_style == 'stacked' and settings.fallback_photo == 'shelf' -%}
-  {%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+{%- if cv_style == 'split' and 'auto' == 'table' -%}
+  {%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+{%- elsif cv_style == 'stacked' and 'auto' == 'shelf' -%}
+  {%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endif -%}
 {%- comment -%} "No photo" and no photo of the merchant's: the headline sits on the colour scheme (a video still plays behind it). {%- endcomment -%}
 {%- if cv_img == blank and cv_fb == blank and cv_video == blank -%}{%- unless design_mode and cv_style == 'video' -%}{%- assign cv_style = 'text' -%}{%- endunless -%}{%- endif -%}
-<section class="cv cv-banner cv-banner--{{ cv_style }} cv-banner--{{ settings.height }} cv-banner--{{ settings.layout }} cv-banner--x-{{ settings.align_x }} cv-banner--y-{{ settings.align_y }} cv-banner--w-{{ settings.content_width | default: 'medium' }} cv-banner--t-{{ settings.heading_size | default: 'large' }}{% if settings.media_position == 'right' %} cv-banner--media-right{% endif %}{% if cv_spots > 0 %} cv-banner--spots{% endif %} tf-scheme-{{ settings.color_scheme }}"
-  data-cv-banner{% if cv_ratio != 'auto' %} style="--cv-banner-ratio: {{ cv_ratio }}"{% endif %}>
+<section class="cv cv-banner cv-banner--{{ cv_style }} cv-banner--{{ settings.layout }} cv-banner--x-{{ settings.align_x }} cv-banner--y-{{ settings.align_y }}{% if settings.media_position == 'right' %} cv-banner--media-right{% endif %}{% if cv_spots > 0 %} cv-banner--spots{% endif %} tf-scheme-{{ settings.color_scheme }}"
+  data-cv-banner style="--cv-banner-h: {{ settings.height | default: 80 }}; --cv-banner-w: {{ settings.content_width | default: 760 }}px; --cv-banner-hs: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};{% if cv_ratio != 'auto' %} --cv-banner-ratio: {{ cv_ratio }};{% endif %}">
   <div class="cv-banner__frame">
     {%- unless cv_style == 'text' -%}
     {%- comment -%} Focal points (the platform's point picker on each image) keep the subject in frame wherever the image is cropped; the phone image has its own. {%- endcomment -%}
@@ -476,11 +460,11 @@
           <img data-tf-field="image_alt" src="{{ cv_img | image_url: width: 1600 }}" srcset="{{ cv_img | image_srcset: max: 2400 }}" sizes="{% if cv_style == 'split' %}(min-width: 990px) 55vw, {% endif %}100vw" alt="{{ settings.image_alt }}" fetchpriority="high">
         </picture>
       {%- elsif cv_fb != blank -%}
-        <img src="{{ cv_fb | asset_url }}" alt="" fetchpriority="high" width="{{ cv_fbw }}" height="{{ cv_fbh }}">
+        {{ cv_fb | placeholder_svg }}
       {%- endif -%}
       {%- if cv_video != blank -%}
         <video class="cv-banner__video" data-cv-bgvideo data-src="{{ cv_video }}" muted loop playsinline preload="none" aria-hidden="true"
-          {% if cv_img %}poster="{{ cv_img | image_url: width: 1600 }}"{% elsif cv_fb != blank %}poster="{{ cv_fb | asset_url }}"{% endif %}></video>
+          {% if cv_img %}poster="{{ cv_img | image_url: width: 1600 }}"{% endif %}></video>
         <button class="cv-banner__vtoggle" type="button" data-cv-bgvideo-toggle aria-pressed="false" hidden>
           <svg class="cv-icon cv-banner__vpause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
           <svg class="cv-icon cv-banner__vplay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -767,37 +751,6 @@
       }
     },
     {
-      "id": "fallback_photo",
-      "type": "select",
-      "default": "room",
-      "options": [
-        {
-          "value": "room",
-          "label": "opt_photo_room"
-        },
-        {
-          "value": "table",
-          "label": "opt_photo_table"
-        },
-        {
-          "value": "shelf",
-          "label": "opt_photo_shelf"
-        },
-        {
-          "value": "corner",
-          "label": "opt_photo_corner"
-        },
-        {
-          "value": "none",
-          "label": "opt_photo_none"
-        }
-      ],
-      "editor": {
-        "label": "fallback_photo",
-        "group": "image"
-      }
-    },
-    {
       "id": "overlay",
       "type": "range",
       "min": 0,
@@ -855,29 +808,16 @@
     },
     {
       "id": "height",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        },
-        {
-          "value": "full",
-          "label": "opt_full_screen"
-        }
-      ],
+      "type": "range",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 80,
       "editor": {
         "label": "height",
-        "group": "layout"
+        "group": "layout",
+        "info": "banner_height_info"
       }
     },
     {
@@ -997,45 +937,25 @@
     },
     {
       "id": "content_width",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "narrow",
-          "label": "opt_narrow"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "wide",
-          "label": "opt_wide"
-        }
-      ],
+      "type": "range",
+      "min": 360,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 760,
       "editor": {
         "label": "content_width",
         "group": "layout"
       }
     },
     {
-      "id": "heading_size",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        },
-        {
-          "value": "huge",
-          "label": "opt_huge"
-        }
-      ],
+      "id": "heading_scale",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
       "editor": {
         "label": "heading_size_hero",
         "group": "design"

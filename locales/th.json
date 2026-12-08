@@ -620,8 +620,6 @@
   "pickup.not_at_store": "ไม่มีที่สาขานี้",
   "pickup.picking_up_at": "จะรับสินค้าที่ {{ store }}",
   "pickup.switch_store": "เปลี่ยนสาขา",
-  "pickup.editor_off": "ร้านค้านี้ปิดการรับสินค้าที่ร้านอยู่ เปิดใช้งานได้ใน หน้าผู้ดูแลร้านค้า › สถานที่ › เปิดให้รับสินค้าที่ร้าน",
-  "pickup.editor_off_short": "ปิดการรับที่ร้าน · สถานที่ › เปิดให้รับสินค้าที่ร้าน",
   "express.editor_off": "ปุ่มชำระเงินด่วนไม่แสดงที่นี่: {{ reason }}",
   "gate.status_coming_soon": "เร็วๆ นี้",
   "gate.status_password": "ป้องกันด้วยรหัสผ่าน",

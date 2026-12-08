@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -241,7 +237,7 @@
   .cv-promo--banner .cv-promo__text .cv-blk-heading--auto { font-size: calc(clamp(28px, 4vw, 56px) * var(--cv-heading-scale, 1)); letter-spacing: -0.04em; line-height: 1; max-width: 14ch; }
   .cv-promo--banner .cv-promo__text { padding: clamp(24px, 4vw, 64px); }
   .cv-promo__tile > img, .cv-promo__tile > svg, .cv-promo__fb { position: absolute; inset: 0; transition: transform 0.9s var(--cv-ease); }
-  .cv-promo__fb { background: var(--cv-fb) center / cover no-repeat; }
+  .cv-promo__fb { overflow: hidden; }
   .cv-promo__tile:has(> .cv-tile-link):hover > :is(img, .cv-promo__fb) { transform: scale(1.04); }
   .cv-promo__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0)); opacity: calc(var(--cv-promo-overlay, 45) / 45); }
   .cv-promo__text { position: relative; z-index: 1; display: grid; gap: 10px; justify-items: start; padding: clamp(20px, 2.6vw, 32px); }
@@ -260,20 +256,21 @@
   .cv-promo .cv-promo__grid:not(:has(img, .cv-promo__fb)) { grid-auto-rows: auto; }
   .cv-promo__tile--plain .cv-blk-heading { color: var(--text); text-shadow: none; }
   .cv-promo__tile--plain .cv-blk-btn:not(.cv-btn--link) { background: var(--text); color: var(--bg); }
+  .cv-promo__fb > svg { display: block; width: 100%; height: 100%; }
 </style>
-{%- comment -%} One promo tile per block. A tile shows the merchant's image, else the theme photo picked in its Photo until you add your own (passed to it as --cv-fb);
+{%- comment -%} One promo tile per block. A tile shows the merchant's image, else the theme photo picked in its placeholder (passed to it as --cv-fb);
   with No photo it is a text tile. A tile without a link is not a link. {%- endcomment -%}
 {%- assign cv_tiles = 0 -%}
 {%- for b in settings.blocks -%}{%- unless b.disabled -%}{%- assign cv_tiles = cv_tiles | plus: 1 -%}{%- endunless -%}{%- endfor -%}
 {%- if cv_tiles > 0 or design_mode -%}
-<section class="cv cv-section cv-promo tf-scheme-{{ settings.color_scheme }} cv-promo--{{ settings.layout }} cv-pad--{{ settings.padding | default: 'default' }}" style="--cv-promo-h: {{ settings.tile_height }}px; --cv-promo-overlay: {{ settings.overlay }}">
+<section class="cv cv-section cv-promo tf-scheme-{{ settings.color_scheme }} cv-promo--{{ settings.layout }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-promo-h: {{ settings.tile_height }}px; --cv-promo-overlay: {{ settings.overlay }}">
   {%- if design_mode and cv_tiles == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
     <div class="cv-promo__grid">
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
-        {%- assign cv_photo = b.settings.fallback_photo -%}{%- assign cv_photo_i = forloop.index -%}{%- assign cv_photo_wide = false -%}
+        {%- assign cv_photo = 'auto' -%}{%- assign cv_photo_i = forloop.index -%}{%- assign cv_photo_wide = false -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -291,18 +288,18 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
-        <div class="cv-promo__cell"{% if cv_fb != blank %} style="--cv-fb: url('{{ cv_fb | asset_url }}')"{% endif %}>{% blocks b %}</div>
+        <div class="cv-promo__cell">{% blocks b %}</div>
       {%- endfor -%}
     </div>
   </div>
@@ -379,29 +376,30 @@
       "unit": "%"
     },
     {
-      "id": "padding",
-      "type": "select",
-      "default": "default",
-      "options": [
-        {
-          "value": "default",
-          "label": "opt_spacing_theme"
-        },
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        },
-        {
-          "value": "none",
-          "label": "opt_spacing_none"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
+        "label": "space_above",
+        "info": "space_theme_info",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "info": "space_theme_info",
         "group": "layout"
       }
     },
@@ -430,7 +428,6 @@
         {
           "type": "theme:promo-tile",
           "settings": {
-            "fallback_photo": "shelf",
             "blocks": [
               {
                 "type": "theme:eyebrow",
@@ -456,7 +453,6 @@
         {
           "type": "theme:promo-tile",
           "settings": {
-            "fallback_photo": "corner",
             "blocks": [
               {
                 "type": "theme:eyebrow",
@@ -482,7 +478,6 @@
         {
           "type": "theme:promo-tile",
           "settings": {
-            "fallback_photo": "parcel",
             "blocks": [
               {
                 "type": "theme:eyebrow",

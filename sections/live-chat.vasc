@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -220,13 +216,11 @@
   :where(.cv-pl__block) { margin-block: 12px; }
 
 /* The chat floats over the page: no section background behind its button (every .cv section gets var(--bg)). */
-.cv-chat { background: none; --cv-chat-lift: 0px; --cv-chat-edge: 16px; position: fixed; z-index: 70; bottom: calc(var(--cv-chat-edge) + env(safe-area-inset-bottom, 0px) + var(--cv-chat-lift)); inset-inline-end: max(var(--cv-chat-edge), env(safe-area-inset-right, 0px)); transition: bottom 0.3s var(--cv-ease); }
-.cv-chat--start { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge), env(safe-area-inset-left, 0px)); }
-.cv-chat--edge-small { --cv-chat-edge: 10px; }
-.cv-chat--edge-large { --cv-chat-edge: 28px; }
+.cv-chat { background: none; --cv-chat-lift: 0px; position: fixed; z-index: 70; bottom: calc(var(--cv-chat-edge, 16px) + env(safe-area-inset-bottom, 0px) + var(--cv-chat-lift)); inset-inline-end: max(var(--cv-chat-edge, 16px), env(safe-area-inset-right, 0px)); transition: bottom 0.3s var(--cv-ease); }
+.cv-chat--start { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge, 16px), env(safe-area-inset-left, 0px)); }
 .cv-chat[hidden] { display: none; }
 .cv-chat.is-tucked:not(.is-open) .cv-chat__fab { opacity: 0; pointer-events: none; }
-.cv-chat__fab { max-width: calc(100vw - 2 * var(--cv-chat-edge)); padding-block: 8px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); transition: background-color 0.2s, color 0.2s, transform 0.2s var(--cv-ease), opacity 0.2s; }
+.cv-chat__fab { max-width: calc(100vw - 2 * var(--cv-chat-edge, 16px)); padding-block: 8px; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); transition: background-color 0.2s, color 0.2s, transform 0.2s var(--cv-ease), opacity 0.2s; }
 .cv-chat__fab-label { white-space: normal; text-align: start; line-height: 1.2; overflow-wrap: anywhere; }
 .cv-chat--btn-icon .cv-chat__fab { width: 50px; min-width: 50px; padding: 0; }
 .cv-chat--btn-icon .cv-chat__fab-label { display: none; }
@@ -236,10 +230,10 @@
 .cv-chat__badge { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--lift);
   font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
 .cv-chat__badge[hidden] { display: none; }
-.cv-chat__panel { position: fixed; z-index: 1; bottom: calc(var(--cv-chat-edge) + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(var(--cv-chat-edge), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column;
+.cv-chat__panel { position: fixed; z-index: 1; bottom: calc(var(--cv-chat-edge, 16px) + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(var(--cv-chat-edge, 16px), env(safe-area-inset-right, 0px)); display: flex; flex-direction: column;
   width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 32px)); background: var(--bg); color: var(--text); border-radius: 22px; overflow: hidden;
   box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); animation: cv-chat-in 0.35s var(--cv-ease); }
-.cv-chat--start .cv-chat__panel { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge), env(safe-area-inset-left, 0px)); }
+.cv-chat--start .cv-chat__panel { inset-inline-end: auto; inset-inline-start: max(var(--cv-chat-edge, 16px), env(safe-area-inset-left, 0px)); }
 .cv-chat__panel[hidden] { display: none; }
 @keyframes cv-chat-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 .cv-chat__head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 14px 20px; background: var(--text); color: var(--bg); }
@@ -354,7 +348,7 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
 {%- if shop.live_chat.enabled -%}
 {%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
 {%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
-<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--edge-{{ settings.edge | default: 'medium' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" data-cv-chat data-store="{{ shop.name | escape }}">
+<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" style="--cv-chat-edge: {{ settings.edge | default: 16 }}px" data-cv-chat data-store="{{ shop.name | escape }}">
   <button class="cv-btn cv-chat__fab" type="button" data-cv-chat-open aria-expanded="false" aria-controls="cv-chat-panel" aria-label="{{ cv_ch_label | escape }}">
     {%- case settings.icon -%}
     {%- when 'message' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z M4 7l8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -863,22 +857,12 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
     },
     {
       "id": "edge",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "type": "range",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16,
       "editor": {
         "label": "chat_edge",
         "group": "design"

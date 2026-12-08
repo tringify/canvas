@@ -1,10 +1,8 @@
-  .cv-ft { padding-block: var(--cv-ft-pad) 28px; }
+  .cv-ft { padding-block: var(--cv-ft-pad) calc(28px * var(--cv-sp-b, 1)); }
 /* partial:footer-base */
   /* Footer building blocks shared by the three footer layouts: the columns grid, the blocks a column holds, and the bottom bar. */
   .cv-ft { margin-top: auto; font-size: 14.5px; }
-  .cv-ft--pad-compact { --cv-ft-pad: clamp(36px, 4.5vw, 56px); }
-  .cv-ft--pad-normal { --cv-ft-pad: clamp(56px, 7vw, 96px); }
-  .cv-ft--pad-relaxed { --cv-ft-pad: clamp(72px, 9vw, 136px); }
+  .cv-ft { --cv-ft-pad: calc(clamp(56px, 7vw, 96px) * var(--cv-sp-t, 1)); }
   .cv-ft__cols { display: grid; gap: 40px 24px; grid-template-columns: repeat(var(--cv-ft-cols-m, 2), minmax(0, 1fr)); }
   @media (min-width: 750px) { .cv-ft__cols { grid-template-columns: repeat(var(--cv-ft-cols-t, 2), minmax(0, 1fr)); } }
   @media (min-width: 990px) { .cv-ft__cols { grid-template-columns: repeat(var(--cv-ft-cols, 4), minmax(0, 1fr)); } }

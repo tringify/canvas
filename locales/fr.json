@@ -621,8 +621,6 @@
   "pickup.not_at_store": "Indisponible dans ce magasin",
   "pickup.picking_up_at": "Retrait à {{ store }}",
   "pickup.switch_store": "Changer de magasin",
-  "pickup.editor_off": "Le retrait en magasin est désactivé pour cette boutique. Activez-le dans Store Admin › Emplacements › Proposer le retrait.",
-  "pickup.editor_off_short": "Retrait désactivé · Emplacements › Proposer le retrait",
   "express.editor_off": "Les boutons de paiement express ne s’affichent pas ici : {{ reason }}",
   "gate.status_coming_soon": "Bientôt",
   "gate.status_password": "Protégé par mot de passe",

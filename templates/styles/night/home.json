@@ -5,12 +5,9 @@
       "type": "image-banner",
       "settings": {
         "hero_style": "stacked",
-        "height": "large",
         "layout": "inset",
         "media_ratio": "21 / 9",
         "color_scheme": "default",
-        "heading_size": "huge",
-        "fallback_photo": "shelf",
         "blocks": [
           {
             "id": "canvas-night-hero__0",
@@ -56,14 +53,15 @@
               }
             }
           }
-        ]
+        ],
+        "height": 80,
+        "heading_scale": 150
       },
       "position": 1
     },
     {
       "type": "marquee",
       "settings": {
-        "size": "small",
         "separator": "dot",
         "blocks": [
           {
@@ -87,7 +85,8 @@
               "text": "@t:content.gift_ideas"
             }
           }
-        ]
+        ],
+        "text_size": 16
       },
       "position": 2
     },
@@ -112,7 +111,8 @@
         ],
         "limit": 10,
         "link_label": "@t:sections.featured_products.link_label",
-        "padding": "compact"
+        "space_top": 70,
+        "space_bottom": 70
       },
       "position": 3
     },
@@ -121,8 +121,6 @@
       "settings": {
         "heading": "@t:sections.reels.heading",
         "layout": "grid",
-        "card_size": "small",
-        "padding": "compact",
         "blocks": [
           {
             "id": "canvas-night-reels__0",
@@ -170,7 +168,10 @@
               ]
             }
           }
-        ]
+        ],
+        "card_width": 180,
+        "space_top": 70,
+        "space_bottom": 70
       },
       "position": 4
     },
@@ -197,8 +198,7 @@
                     "heading": "@t:styles.night.banner_1"
                   }
                 }
-              ],
-              "fallback_photo": "shelf"
+              ]
             }
           },
           {
@@ -220,14 +220,14 @@
                     "heading": "@t:content.gift_ideas"
                   }
                 }
-              ],
-              "fallback_photo": "corner"
+              ]
             }
           }
         ],
         "layout": "banner",
-        "padding": "compact",
-        "tile_height": 360
+        "tile_height": 360,
+        "space_top": 70,
+        "space_bottom": 70
       },
       "position": 5
     },
@@ -242,7 +242,8 @@
           "apparel"
         ],
         "image_ratio": "square",
-        "padding": "compact"
+        "space_top": 70,
+        "space_bottom": 70
       },
       "position": 6
     }

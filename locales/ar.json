@@ -663,8 +663,6 @@
   "pickup.not_at_store": "غير متوفر في هذا المتجر",
   "pickup.picking_up_at": "الاستلام من {{ store }}",
   "pickup.switch_store": "تغيير المتجر",
-  "pickup.editor_off": "الاستلام غير مفعّل لهذا المتجر. فعّله من Store Admin › المواقع › إتاحة الاستلام.",
-  "pickup.editor_off_short": "الاستلام غير مفعّل · المواقع › إتاحة الاستلام",
   "express.editor_off": "أزرار الدفع السريع لا تظهر هنا: {{ reason }}",
   "gate.status_coming_soon": "قريبًا",
   "gate.status_password": "محمي بكلمة مرور",

@@ -22,8 +22,6 @@
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
       {%- endif %}
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}

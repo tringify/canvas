@@ -741,5 +741,12 @@
   "fieldLabel.opt_chat_icon_help": "Aide",
   "fieldLabel.opt_chat_icon_message": "Message",
   "fieldLabel.opt_chat_start": "En bas à gauche",
-  "sectionName.live-chat": "Chat en direct"
+  "sectionName.live-chat": "Chat en direct",
+  "fieldInfo.banner_height_info": "Part de la hauteur de l’écran occupée par la bannière.",
+  "fieldInfo.space_theme_info": "100 % correspond à l’espacement du thème ; 0 % le supprime.",
+  "fieldLabel.card_width": "Largeur de la carte",
+  "fieldLabel.media_width": "Largeur des médias",
+  "fieldLabel.space_above": "Espace au-dessus",
+  "fieldLabel.space_below": "Espace en dessous",
+  "fieldLabel.width": "Largeur"
 }

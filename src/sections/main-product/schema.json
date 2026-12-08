@@ -72,34 +72,16 @@
       }
     },
     {
-      "id": "media_size",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "id": "media_width",
+      "type": "range",
+      "min": 35,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 58,
       "editor": {
-        "label": "media_size",
+        "label": "media_width",
         "group": "layout"
-      },
-      "visible_if": {
-        "setting": "layout",
-        "values": [
-          "classic",
-          "stacked",
-          "thumbs"
-        ]
       }
     },
     {

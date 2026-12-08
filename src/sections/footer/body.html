@@ -1,8 +1,8 @@
 {%- comment -%} Footer: the merchant's columns (Column blocks holding headings, menus, text, newsletter, social links, contact details,
   payment methods, a logo; or a Newsletter block on its own) in a grid, then the bottom bar's parts in their order. It shares its blocks,
   bottom bar, pickers and form notice with the other footer layouts. {%- endcomment -%}
-<footer data-cv-notice-host class="cv cv-ft tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }} cv-ft--pad-{{ settings.spacing | default: 'normal' }}{% if settings.fold_mobile %} cv-ft--fold{% endif %}{% if settings.columns_desktop == 1 %} cv-ft--one{% endif %}"
-  style="--cv-ft-cols: {{ settings.columns_desktop | default: 4 }}; --cv-ft-cols-t: {{ settings.columns_tablet | default: 2 }}; --cv-ft-cols-m: {{ settings.columns_mobile | default: 2 }}">
+<footer data-cv-notice-host class="cv cv-ft tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }}{% if settings.fold_mobile %} cv-ft--fold{% endif %}{% if settings.columns_desktop == 1 %} cv-ft--one{% endif %}"
+  style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-ft-cols: {{ settings.columns_desktop | default: 4 }}; --cv-ft-cols-t: {{ settings.columns_tablet | default: 2 }}; --cv-ft-cols-m: {{ settings.columns_mobile | default: 2 }}">
   <div class="cv-wrap">
 {%- comment -%}partial:footer-cols{%- endcomment -%}
 {%- comment -%} The footer's columns: its theme blocks (Column, Newsletter, Menu and the other footer blocks), one grid cell each, as many

@@ -14,9 +14,9 @@
   {%- if settings.on_content -%}{%- assign cv_pp_pages = cv_pp_pages | append: 'content,' -%}{%- endif -%}
   {%- if settings.on_other -%}{%- assign cv_pp_pages = cv_pp_pages | append: 'other,' -%}{%- endif -%}
 {%- endif -%}
-<dialog class="cv cv-popup cv-popup--{{ cv_pp }} cv-popup--{{ settings.position | default: 'end' }} cv-popup--{{ settings.size | default: 'medium' }}{% if settings.image %} cv-popup--img-{{ settings.image_position | default: 'side' }}{% endif %} tf-scheme-{{ settings.color_scheme }}"
+<dialog class="cv cv-popup cv-popup--{{ cv_pp }} cv-popup--{{ settings.position | default: 'end' }}{% if settings.image %} cv-popup--img-{{ settings.image_position | default: 'side' }}{% endif %} tf-scheme-{{ settings.color_scheme }}"
   data-cv-popup data-cv-notice-host data-trigger="{{ settings.trigger | default: 'delay' }}" data-delay="{{ settings.delay | default: 5 }}" data-scroll="{{ settings.scroll_percent | default: 40 }}"
-  data-freq="{{ settings.frequency | default: 'days' }}" data-days="{{ settings.frequency_days | default: 7 }}" data-pages="{{ cv_pp_pages }}"{% if design_mode %} data-editor{% endif %} aria-label="{{ shop.name }}">
+  data-freq="{{ settings.frequency | default: 'days' }}" data-days="{{ settings.frequency_days | default: 7 }}" data-pages="{{ cv_pp_pages }}"{% if design_mode %} data-editor{% endif %} aria-label="{{ shop.name }}" style="--cv-pp-w: {{ settings.width | default: 480 }}px;">
   <div class="cv-popup__panel">
     <span class="cv-popup__handle" aria-hidden="true"></span>
     <button class="cv-popup__close" type="button" data-cv-popup-close><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.close' | t }}</span></button>

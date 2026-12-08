@@ -3,7 +3,7 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
 {%- if shop.live_chat.enabled -%}
 {%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
 {%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
-<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--edge-{{ settings.edge | default: 'medium' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" data-cv-chat data-store="{{ shop.name | escape }}">
+<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" style="--cv-chat-edge: {{ settings.edge | default: 16 }}px" data-cv-chat data-store="{{ shop.name | escape }}">
   <button class="cv-btn cv-chat__fab" type="button" data-cv-chat-open aria-expanded="false" aria-controls="cv-chat-panel" aria-label="{{ cv_ch_label | escape }}">
     {%- case settings.icon -%}
     {%- when 'message' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z M4 7l8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>

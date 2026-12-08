@@ -2,7 +2,7 @@
 {%- comment -%} One tab per collection, each with the products picked for it and a link to the whole collection. A tab shows once it has products; without any, the section shows only in the editor. {%- endcomment -%}
 {%- assign cv_tabs = 0 -%}{%- for b in settings.blocks -%}{%- if b.disabled != true and b.settings.products.size > 0 -%}{%- assign cv_tabs = cv_tabs | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_tabs > 0 or design_mode -%}
-<section class="cv cv-section cv-ctabs tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}" data-cv-ctabs>
+<section class="cv cv-section cv-ctabs tf-scheme-{{ settings.color_scheme }}" data-cv-ctabs style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
     <div class="cv-ctabs__bar">

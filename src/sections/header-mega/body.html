@@ -101,8 +101,6 @@
           <svg class="cv-icon cv-pk-chip__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint" title="{{ 'pickup.editor_off' | t }}">{{ 'pickup.editor_off_short' | t }}</p>
       {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
@@ -485,8 +483,6 @@
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
       {%- endif %}
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}
@@ -1669,10 +1665,6 @@
 {%- elsif design_mode -%}
 <style>
   /* Editor only: where the pickup choice would be while the store offers no pickup. */
-  .cv-pk-hint { margin: 14px 0 0; max-width: none; text-align: start; }
-  .cv-hd__actions .cv-pk-hint { max-width: 300px; margin: 0 6px; padding: 6px 10px; overflow: hidden; font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-  .cv-mnav .cv-pk-hint { margin: 6px 14px 0; }
-  .cv-cart .cv-pk-hint, .cv-drawer .cv-pk-hint { margin: 0 0 16px; }
 </style>
 {%- endif -%}
 {%- comment -%}/partial:pickup-sheet{%- endcomment -%}

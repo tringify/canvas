@@ -20,7 +20,7 @@
   .cv-promo--banner .cv-promo__text .cv-blk-heading--auto { font-size: calc(clamp(28px, 4vw, 56px) * var(--cv-heading-scale, 1)); letter-spacing: -0.04em; line-height: 1; max-width: 14ch; }
   .cv-promo--banner .cv-promo__text { padding: clamp(24px, 4vw, 64px); }
   .cv-promo__tile > img, .cv-promo__tile > svg, .cv-promo__fb { position: absolute; inset: 0; transition: transform 0.9s var(--cv-ease); }
-  .cv-promo__fb { background: var(--cv-fb) center / cover no-repeat; }
+  .cv-promo__fb { overflow: hidden; }
   .cv-promo__tile:has(> .cv-tile-link):hover > :is(img, .cv-promo__fb) { transform: scale(1.04); }
   .cv-promo__tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0)); opacity: calc(var(--cv-promo-overlay, 45) / 45); }
   .cv-promo__text { position: relative; z-index: 1; display: grid; gap: 10px; justify-items: start; padding: clamp(20px, 2.6vw, 32px); }
@@ -39,3 +39,4 @@
   .cv-promo .cv-promo__grid:not(:has(img, .cv-promo__fb)) { grid-auto-rows: auto; }
   .cv-promo__tile--plain .cv-blk-heading { color: var(--text); text-shadow: none; }
   .cv-promo__tile--plain .cv-blk-btn:not(.cv-btn--link) { background: var(--text); color: var(--bg); }
+  .cv-promo__fb > svg { display: block; width: 100%; height: 100%; }

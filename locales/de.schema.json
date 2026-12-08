@@ -741,5 +741,12 @@
   "fieldLabel.opt_chat_icon_help": "Hilfe",
   "fieldLabel.opt_chat_icon_message": "Nachricht",
   "fieldLabel.opt_chat_start": "Unten links",
-  "sectionName.live-chat": "Live-Chat"
+  "sectionName.live-chat": "Live-Chat",
+  "fieldInfo.banner_height_info": "Anteil der Bildschirmhöhe, den das Banner ausfüllt.",
+  "fieldInfo.space_theme_info": "100 % ist der Abstand des Themes; 0 % entfernt ihn.",
+  "fieldLabel.card_width": "Kartenbreite",
+  "fieldLabel.media_width": "Medienbreite",
+  "fieldLabel.space_above": "Abstand oben",
+  "fieldLabel.space_below": "Abstand unten",
+  "fieldLabel.width": "Breite"
 }

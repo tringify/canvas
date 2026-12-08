@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -222,9 +218,7 @@
 /* partial:footer-base */
   /* Footer building blocks shared by the three footer layouts: the columns grid, the blocks a column holds, and the bottom bar. */
   .cv-ft { margin-top: auto; font-size: 14.5px; }
-  .cv-ft--pad-compact { --cv-ft-pad: clamp(36px, 4.5vw, 56px); }
-  .cv-ft--pad-normal { --cv-ft-pad: clamp(56px, 7vw, 96px); }
-  .cv-ft--pad-relaxed { --cv-ft-pad: clamp(72px, 9vw, 136px); }
+  .cv-ft { --cv-ft-pad: calc(clamp(56px, 7vw, 96px) * var(--cv-sp-t, 1)); }
   .cv-ft__cols { display: grid; gap: 40px 24px; grid-template-columns: repeat(var(--cv-ft-cols-m, 2), minmax(0, 1fr)); }
   @media (min-width: 750px) { .cv-ft__cols { grid-template-columns: repeat(var(--cv-ft-cols-t, 2), minmax(0, 1fr)); } }
   @media (min-width: 990px) { .cv-ft__cols { grid-template-columns: repeat(var(--cv-ft-cols, 4), minmax(0, 1fr)); } }
@@ -482,7 +476,7 @@
 {%- comment -%} Compact footer: one row with the store name, the merchant's blocks (menus in a row, text, social links, a logo) and the
   bottom bar's parts at the end. It wraps only when the line is full. It shares its blocks, bottom bar, pickers and form notice with the
   other footer layouts. {%- endcomment -%}
-<footer data-cv-notice-host class="cv cv-ft cv-fc tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }} cv-ft--pad-{{ settings.spacing | default: 'normal' }}{% if settings.show_top_border %} cv-fc--border{% endif %}">
+<footer data-cv-notice-host class="cv cv-ft cv-fc tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }}{% if settings.show_top_border %} cv-fc--border{% endif %}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
 {%- comment -%}partial:footer-notice{%- endcomment -%}
     <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-ft__notice" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'NEWSLETTER' %} hidden{% endif %}>{% unless form_notice.code contains 'NEWSLETTER' %}{{ form_notice.message }}{% endunless %}</p>
@@ -985,26 +979,31 @@
       }
     },
     {
-      "id": "spacing",
-      "type": "select",
-      "default": "normal",
-      "options": [
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "normal",
-          "label": "opt_normal"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
-        "group": "layout"
+        "label": "space_above",
+        "group": "layout",
+        "info": "space_theme_info"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "group": "layout",
+        "info": "space_theme_info"
       }
     },
     {

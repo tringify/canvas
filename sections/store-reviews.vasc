@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -227,7 +223,7 @@
   .cv-sr-s__product { font-weight: 400; font-size: 13px; color: var(--text-muted); }
 </style>
 {%- if store_reviews.enabled and store_reviews.items.size > 0 or design_mode -%}
-<section class="cv cv-section cv-sr-s tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}">
+<section class="cv cv-section cv-sr-s tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   {%- if design_mode and store_reviews.enabled != true -%}<p class="cv-editor-hint">{{ 'sections.editor_store_reviews_off' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     <div class="cv-head">
@@ -302,29 +298,30 @@
       }
     },
     {
-      "id": "padding",
-      "type": "select",
-      "default": "default",
-      "options": [
-        {
-          "value": "default",
-          "label": "opt_spacing_theme"
-        },
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        },
-        {
-          "value": "none",
-          "label": "opt_spacing_none"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
+        "label": "space_above",
+        "info": "space_theme_info",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "info": "space_theme_info",
         "group": "layout"
       }
     },

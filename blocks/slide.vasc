@@ -1,4 +1,4 @@
-{%- comment -%} Slide (Slideshow): the merchant's image, or the theme photo the slideshow picks for its place (its --cv-fb), under the slide's content blocks.
+{%- comment -%} Slide (Slideshow): the merchant's image, or a placeholder drawing the slideshow picks for its place (its --cv-fb), under the slide's content blocks.
   "No photo" leaves the content on the colour scheme. A phone image, with its own focal point, can replace the image on small screens. {%- endcomment -%}
 {%- assign cv_fx = settings.image_focus.x -%}{%- if cv_fx == nil -%}{%- assign cv_fx = 50 -%}{%- endif -%}
 {%- assign cv_fy = settings.image_focus.y -%}{%- if cv_fy == nil -%}{%- assign cv_fy = 50 -%}{%- endif -%}
@@ -9,8 +9,8 @@
     {%- if settings.image -%}<picture>
       {%- if settings.image_mobile -%}<source data-tf-field="image_mobile" media="(max-width: 749px)" srcset="{{ settings.image_mobile | image_srcset: max: 1080 }}">{%- endif -%}
       <img data-tf-field="image" src="{{ settings.image | image_url: width: 1440 }}" srcset="{{ settings.image | image_srcset: max: 2048 }}" sizes="100vw" alt="{{ settings.image_alt }}" {{ settings.image | image_loading }}></picture>
-    {%- elsif settings.fallback_photo != 'off' -%}<span class="cv-ss__fb" aria-hidden="true"></span>{%- endif -%}
-    {%- if settings.image or settings.fallback_photo != 'off' -%}<span class="cv-ss__overlay" style="opacity: {{ settings.overlay | divided_by: 100.0 }}"></span>{%- endif -%}
+    {%- else -%}<span class="cv-ss__fb" aria-hidden="true">{{ 'lifestyle-1' | placeholder_svg }}</span>{%- endif -%}
+    {%- if true -%}<span class="cv-ss__overlay" style="opacity: {{ settings.overlay | divided_by: 100.0 }}"></span>{%- endif -%}
   </div>
   <div class="cv-wrap cv-ss__content">
     <div class="cv-ss__box">{% blocks %}</div>
@@ -70,61 +70,6 @@
       "default": "",
       "editor": {
         "label": "image_alt",
-        "group": "image"
-      }
-    },
-    {
-      "id": "fallback_photo",
-      "type": "select",
-      "default": "auto",
-      "options": [
-        {
-          "value": "auto",
-          "label": "opt_photo_auto"
-        },
-        {
-          "value": "room",
-          "label": "opt_photo_room"
-        },
-        {
-          "value": "table",
-          "label": "opt_photo_table"
-        },
-        {
-          "value": "shelf",
-          "label": "opt_photo_shelf"
-        },
-        {
-          "value": "corner",
-          "label": "opt_photo_corner"
-        },
-        {
-          "value": "parcel",
-          "label": "opt_photo_parcel"
-        },
-        {
-          "value": "linen",
-          "label": "opt_photo_linen"
-        },
-        {
-          "value": "bedroom",
-          "label": "opt_photo_bedroom"
-        },
-        {
-          "value": "bench",
-          "label": "opt_photo_bench"
-        },
-        {
-          "value": "evening",
-          "label": "opt_photo_evening"
-        },
-        {
-          "value": "off",
-          "label": "opt_photo_none"
-        }
-      ],
-      "editor": {
-        "label": "fallback_photo",
         "group": "image"
       }
     },

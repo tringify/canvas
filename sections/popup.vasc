@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -255,9 +251,6 @@
   .cv-blk-news__notice { margin: 12px 0 0; }
 /* /partial:footer-forms */
   /* Sizes */
-  .cv-popup--small { --cv-pp-w: 380px; }
-  .cv-popup--medium { --cv-pp-w: 480px; }
-  .cv-popup--large { --cv-pp-w: 620px; }
   .cv-popup--img-side { --cv-pp-w-img: calc(var(--cv-pp-w) + 340px); }
   /* Centred dialog */
   .cv-popup--modal { width: min(var(--cv-pp-w-img, var(--cv-pp-w)), calc(100vw - 32px)); max-height: min(88vh, 760px); margin: auto; }
@@ -342,9 +335,9 @@
   {%- if settings.on_content -%}{%- assign cv_pp_pages = cv_pp_pages | append: 'content,' -%}{%- endif -%}
   {%- if settings.on_other -%}{%- assign cv_pp_pages = cv_pp_pages | append: 'other,' -%}{%- endif -%}
 {%- endif -%}
-<dialog class="cv cv-popup cv-popup--{{ cv_pp }} cv-popup--{{ settings.position | default: 'end' }} cv-popup--{{ settings.size | default: 'medium' }}{% if settings.image %} cv-popup--img-{{ settings.image_position | default: 'side' }}{% endif %} tf-scheme-{{ settings.color_scheme }}"
+<dialog class="cv cv-popup cv-popup--{{ cv_pp }} cv-popup--{{ settings.position | default: 'end' }}{% if settings.image %} cv-popup--img-{{ settings.image_position | default: 'side' }}{% endif %} tf-scheme-{{ settings.color_scheme }}"
   data-cv-popup data-cv-notice-host data-trigger="{{ settings.trigger | default: 'delay' }}" data-delay="{{ settings.delay | default: 5 }}" data-scroll="{{ settings.scroll_percent | default: 40 }}"
-  data-freq="{{ settings.frequency | default: 'days' }}" data-days="{{ settings.frequency_days | default: 7 }}" data-pages="{{ cv_pp_pages }}"{% if design_mode %} data-editor{% endif %} aria-label="{{ shop.name }}">
+  data-freq="{{ settings.frequency | default: 'days' }}" data-days="{{ settings.frequency_days | default: 7 }}" data-pages="{{ cv_pp_pages }}"{% if design_mode %} data-editor{% endif %} aria-label="{{ shop.name }}" style="--cv-pp-w: {{ settings.width | default: 480 }}px;">
   <div class="cv-popup__panel">
     <span class="cv-popup__handle" aria-hidden="true"></span>
     <button class="cv-popup__close" type="button" data-cv-popup-close><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.close' | t }}</span></button>
@@ -599,25 +592,15 @@
       }
     },
     {
-      "id": "size",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "id": "width",
+      "type": "range",
+      "min": 300,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "default": 480,
       "editor": {
-        "label": "size",
+        "label": "width",
         "group": "design"
       }
     },

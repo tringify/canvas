@@ -59,37 +59,6 @@
       }
     },
     {
-      "id": "fallback_photo",
-      "type": "select",
-      "default": "room",
-      "options": [
-        {
-          "value": "room",
-          "label": "opt_photo_room"
-        },
-        {
-          "value": "table",
-          "label": "opt_photo_table"
-        },
-        {
-          "value": "shelf",
-          "label": "opt_photo_shelf"
-        },
-        {
-          "value": "corner",
-          "label": "opt_photo_corner"
-        },
-        {
-          "value": "none",
-          "label": "opt_photo_none"
-        }
-      ],
-      "editor": {
-        "label": "fallback_photo",
-        "group": "image"
-      }
-    },
-    {
       "id": "overlay",
       "type": "range",
       "min": 0,
@@ -147,29 +116,16 @@
     },
     {
       "id": "height",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        },
-        {
-          "value": "full",
-          "label": "opt_full_screen"
-        }
-      ],
+      "type": "range",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "default": 80,
       "editor": {
         "label": "height",
-        "group": "layout"
+        "group": "layout",
+        "info": "banner_height_info"
       }
     },
     {
@@ -289,45 +245,25 @@
     },
     {
       "id": "content_width",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "narrow",
-          "label": "opt_narrow"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "wide",
-          "label": "opt_wide"
-        }
-      ],
+      "type": "range",
+      "min": 360,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "default": 760,
       "editor": {
         "label": "content_width",
         "group": "layout"
       }
     },
     {
-      "id": "heading_size",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        },
-        {
-          "value": "huge",
-          "label": "opt_huge"
-        }
-      ],
+      "id": "heading_scale",
+      "type": "range",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
       "editor": {
         "label": "heading_size_hero",
         "group": "design"

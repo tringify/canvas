@@ -9,5 +9,6 @@
   .cv-mc--r-square .cv-mc__media { aspect-ratio: 1 / 1; }
   .cv-mc--r-portrait .cv-mc__media { aspect-ratio: 4 / 5; }
   .cv-mc--r-circle .cv-mc__media { aspect-ratio: 1 / 1; width: min(140px, 60%); border-radius: 50%; }
-  .cv-mc__fb { display: block; width: 100%; height: 100%; background: var(--cv-fb) center / cover no-repeat; }
+  .cv-mc__fb { display: block; width: 100%; height: 100%; overflow: hidden; }
   .cv-mc--no-fb .cv-mc__media--fb { display: none; }
+  .cv-mc__fb > svg { display: block; width: 100%; height: 100%; }

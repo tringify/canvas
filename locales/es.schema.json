@@ -741,5 +741,12 @@
   "fieldLabel.opt_chat_icon_help": "Ayuda",
   "fieldLabel.opt_chat_icon_message": "Mensaje",
   "fieldLabel.opt_chat_start": "Abajo a la izquierda",
-  "sectionName.live-chat": "Chat en vivo"
+  "sectionName.live-chat": "Chat en vivo",
+  "fieldInfo.banner_height_info": "Parte de la altura de la pantalla que ocupa el banner.",
+  "fieldInfo.space_theme_info": "100 % es el espaciado del tema; 0 % lo quita.",
+  "fieldLabel.card_width": "Ancho de la tarjeta",
+  "fieldLabel.media_width": "Ancho de los medios",
+  "fieldLabel.space_above": "Espacio superior",
+  "fieldLabel.space_below": "Espacio inferior",
+  "fieldLabel.width": "Ancho"
 }

@@ -2,7 +2,7 @@
 with the store's offset, so every shopper counts to the same instant. Without one the live section stays hidden;
 the editor shows it with a note, so a section just added is never invisible. {%- endcomment -%}
 {%- if settings.end_at != blank or design_mode -%}
-<section class="cv cv-section cv-cd tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}" data-cv-countdown="{{ settings.end_at }}" data-after="{{ settings.after_end }}">
+<section class="cv cv-section cv-cd tf-scheme-{{ settings.color_scheme }}" data-cv-countdown="{{ settings.end_at }}" data-after="{{ settings.after_end }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap cv-cd__inner">
     {%- if settings.eyebrow != blank -%}<p dir="auto" class="cv-eyebrow" data-tf-field="eyebrow">{{ settings.eyebrow }}</p>{%- endif -%}
     {%- if settings.heading != blank -%}<h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2>{%- endif -%}

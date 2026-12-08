@@ -1,7 +1,4 @@
   .cv-reels__head { align-items: end; }
-  .cv-reels { --cv-reel-w: clamp(180px, 22vw, 260px); }
-  .cv-reels--small { --cv-reel-w: clamp(150px, 17vw, 200px); }
-  .cv-reels--large { --cv-reel-w: clamp(220px, 28vw, 340px); }
   .cv-reels__track { display: flex; gap: clamp(10px, 1.2vw, 18px); margin: 0; padding: 4px max(var(--cv-pad-x), calc((100vw - var(--cv-width, 1440px)) / 2 + var(--cv-pad-x))) 8px; overflow-x: auto;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--cv-pad-x); scrollbar-width: none; list-style: none; }
   .cv-reels__track::-webkit-scrollbar { display: none; }
@@ -11,7 +8,6 @@
   /* Phones: every layout becomes one swipeable row of story-sized cards (a card and a half in view), wide enough for the product chip to name its product. */
   @media (max-width: 749px) {
     .cv-reels { --cv-reel-w: 62vw; }
-    .cv-reels--small { --cv-reel-w: 52vw; }
     .cv-reels--grid .cv-reels__track { display: flex; overflow-x: auto; max-width: none; }
     .cv-reels--grid .cv-reel { max-width: none; }
   }

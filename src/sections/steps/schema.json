@@ -72,29 +72,30 @@
       ]
     },
     {
-      "id": "padding",
-      "type": "select",
-      "default": "default",
-      "options": [
-        {
-          "value": "default",
-          "label": "opt_spacing_theme"
-        },
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        },
-        {
-          "value": "none",
-          "label": "opt_spacing_none"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
+        "label": "space_above",
+        "info": "space_theme_info",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "info": "space_theme_info",
         "group": "layout"
       }
     },
@@ -198,61 +199,6 @@
             "type": "image",
             "editor": {
               "label": "image_instead_of_icon",
-              "group": "content"
-            }
-          },
-          {
-            "id": "fallback_photo",
-            "type": "select",
-            "default": "auto",
-            "options": [
-              {
-                "value": "auto",
-                "label": "opt_photo_auto"
-              },
-              {
-                "value": "room",
-                "label": "opt_photo_room"
-              },
-              {
-                "value": "table",
-                "label": "opt_photo_table"
-              },
-              {
-                "value": "shelf",
-                "label": "opt_photo_shelf"
-              },
-              {
-                "value": "corner",
-                "label": "opt_photo_corner"
-              },
-              {
-                "value": "parcel",
-                "label": "opt_photo_parcel"
-              },
-              {
-                "value": "linen",
-                "label": "opt_photo_linen"
-              },
-              {
-                "value": "bedroom",
-                "label": "opt_photo_bedroom"
-              },
-              {
-                "value": "bench",
-                "label": "opt_photo_bench"
-              },
-              {
-                "value": "evening",
-                "label": "opt_photo_evening"
-              },
-              {
-                "value": "off",
-                "label": "opt_photo_none"
-              }
-            ],
-            "editor": {
-              "label": "fallback_photo",
               "group": "content"
             }
           },

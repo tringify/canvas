@@ -11,8 +11,6 @@
           <svg class="cv-icon cv-pk-chip__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         {%- endif -%}
-      {%- elsif design_mode and theme.settings.pickup_chip != false -%}
-        <p class="cv-editor-hint cv-pk-hint" title="{{ 'pickup.editor_off' | t }}">{{ 'pickup.editor_off_short' | t }}</p>
       {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}

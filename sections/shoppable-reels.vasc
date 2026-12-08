@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -220,9 +216,6 @@
   :where(.cv-pl__block) { margin-block: 12px; }
 
 .cv-reels__head { align-items: end; }
-  .cv-reels { --cv-reel-w: clamp(180px, 22vw, 260px); }
-  .cv-reels--small { --cv-reel-w: clamp(150px, 17vw, 200px); }
-  .cv-reels--large { --cv-reel-w: clamp(220px, 28vw, 340px); }
   .cv-reels__track { display: flex; gap: clamp(10px, 1.2vw, 18px); margin: 0; padding: 4px max(var(--cv-pad-x), calc((100vw - var(--cv-width, 1440px)) / 2 + var(--cv-pad-x))) 8px; overflow-x: auto;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--cv-pad-x); scrollbar-width: none; list-style: none; }
   .cv-reels__track::-webkit-scrollbar { display: none; }
@@ -232,7 +225,6 @@
   /* Phones: every layout becomes one swipeable row of story-sized cards (a card and a half in view), wide enough for the product chip to name its product. */
   @media (max-width: 749px) {
     .cv-reels { --cv-reel-w: 62vw; }
-    .cv-reels--small { --cv-reel-w: 52vw; }
     .cv-reels--grid .cv-reels__track { display: flex; overflow-x: auto; max-width: none; }
     .cv-reels--grid .cv-reel { max-width: none; }
   }
@@ -358,7 +350,7 @@
 {%- assign cv_demo = false -%}{%- if design_mode -%}{%- assign cv_demo = true -%}{%- endif -%}
 {%- assign cv_blocks = 0 -%}{%- for b in settings.blocks -%}{%- unless b.disabled -%}{%- assign cv_blocks = cv_blocks | plus: 1 -%}{%- endunless -%}{%- endfor -%}
 {%- if cv_live > 0 or cv_demo and cv_blocks > 0 or design_mode -%}
-<section class="cv cv-section cv-reels cv-reels--{{ settings.layout | default: 'row' }} cv-reels--{{ settings.card_size | default: 'medium' }} tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}" data-cv-reels>
+<section class="cv cv-section cv-reels cv-reels--{{ settings.layout | default: 'row' }} tf-scheme-{{ settings.color_scheme }}" data-cv-reels style="--cv-reel-w: {{ settings.card_width | default: 240 }}px; --cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
     {%- if settings.eyebrow != blank or settings.heading != blank or settings.text != blank or settings.profile_label != blank -%}
     <div class="cv-head cv-reels__head">
@@ -404,18 +396,18 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
-              <span class="cv-reel__ph"><img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}"></span>{%- endunless -%}
+              <span class="cv-reel__ph">{{ cv_fb | placeholder_svg }}</span>{%- endunless -%}
               <video class="cv-reel__video" data-cv-reel-video data-src="{{ cv_phn | placeholder_video }}" muted loop playsinline preload="none" aria-hidden="true"></video>
             {%- endif -%}
           </span>
@@ -804,52 +796,43 @@
       }
     },
     {
-      "id": "card_size",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "id": "card_width",
+      "type": "range",
+      "min": 140,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 240,
       "editor": {
-        "label": "card_size",
+        "label": "card_width",
         "group": "layout"
       }
     },
     {
-      "id": "padding",
-      "type": "select",
-      "default": "default",
-      "options": [
-        {
-          "value": "default",
-          "label": "opt_spacing_theme"
-        },
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        },
-        {
-          "value": "none",
-          "label": "opt_spacing_none"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
+        "label": "space_above",
+        "info": "space_theme_info",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "info": "space_theme_info",
         "group": "layout"
       }
     },

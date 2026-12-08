@@ -2,7 +2,7 @@
 {%- assign cv_logos = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled -%}{%- continue -%}{%- endif -%}{%- if b.settings.image or b.settings.name != blank -%}{%- assign cv_logos = cv_logos | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_logos > 0 or design_mode -%}
-<section class="cv cv-section cv-logos tf-scheme-{{ settings.color_scheme }}{% if settings.grayscale != false %} cv-logos--mono{% endif %} cv-pad--{{ settings.padding | default: 'default' }}" style="--cv-logo-h: {{ settings.logo_height }}px">
+<section class="cv cv-section cv-logos tf-scheme-{{ settings.color_scheme }}{% if settings.grayscale != false %} cv-logos--mono{% endif %}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-logo-h: {{ settings.logo_height }}px">
   {%- if design_mode and cv_logos == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<p dir="auto" class="cv-eyebrow cv-logos__head" data-tf-field="heading">{{ settings.heading }}</p>{%- endif -%}

@@ -5,12 +5,9 @@
       "type": "image-banner",
       "settings": {
         "hero_style": "room",
-        "height": "large",
         "layout": "inset",
         "overlay": 45,
         "color_scheme": "inverse",
-        "heading_size": "large",
-        "fallback_photo": "room",
         "blocks": [
           {
             "id": "canvas-home-hero__0",
@@ -60,7 +57,9 @@
               }
             }
           }
-        ]
+        ],
+        "height": 80,
+        "heading_scale": 100
       },
       "position": 1
     },
@@ -90,7 +89,6 @@
       "settings": {
         "heading": "@t:sections.reels.heading",
         "layout": "row",
-        "card_size": "medium",
         "blocks": [
           {
             "id": "canvas-home-reels__0",
@@ -140,7 +138,8 @@
               ]
             }
           }
-        ]
+        ],
+        "card_width": 240
       },
       "position": 3
     },
@@ -167,8 +166,7 @@
                     "heading": "@t:sections.promo_grid.tile.heading"
                   }
                 }
-              ],
-              "fallback_photo": "shelf"
+              ]
             }
           },
           {
@@ -190,8 +188,7 @@
                     "heading": "@t:content.new_arrivals"
                   }
                 }
-              ],
-              "fallback_photo": "corner"
+              ]
             }
           },
           {
@@ -213,8 +210,7 @@
                     "heading": "@t:content.gift_ideas"
                   }
                 }
-              ],
-              "fallback_photo": "parcel"
+              ]
             }
           }
         ],

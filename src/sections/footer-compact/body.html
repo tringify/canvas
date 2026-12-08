@@ -1,7 +1,7 @@
 {%- comment -%} Compact footer: one row with the store name, the merchant's blocks (menus in a row, text, social links, a logo) and the
   bottom bar's parts at the end. It wraps only when the line is full. It shares its blocks, bottom bar, pickers and form notice with the
   other footer layouts. {%- endcomment -%}
-<footer data-cv-notice-host class="cv cv-ft cv-fc tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }} cv-ft--pad-{{ settings.spacing | default: 'normal' }}{% if settings.show_top_border %} cv-fc--border{% endif %}">
+<footer data-cv-notice-host class="cv cv-ft cv-fc tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }}{% if settings.show_top_border %} cv-fc--border{% endif %}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
 {%- comment -%}partial:footer-notice{%- endcomment -%}
     <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-ft__notice" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'NEWSLETTER' %} hidden{% endif %}>{% unless form_notice.code contains 'NEWSLETTER' %}{{ form_notice.message }}{% endunless %}</p>

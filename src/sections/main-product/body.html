@@ -58,7 +58,7 @@
 {%- assign cv_cols = 1 -%}{%- if cv_layout == 'wide' -%}{%- assign cv_cols = 2 -%}{%- endif -%}
 {%- assign cv_detail_types = ',description,text,collapsible,theme:metafield,' -%}
 <section data-cv-notice-host class="cv cv-section cv-pdp tf-scheme-{{ settings.color_scheme }}" data-tf-soft-nav="main-product" data-tf-refresh="main-product" data-cv-pdp-slug="{{ product.slug | escape }}">
-  <div class="cv-wrap cv-pdp__grid cv-pdp--layout-{{ cv_layout }} cv-pdp--media-{{ settings.media_size }} cv-pdp--gallery-{{ cv_gl }} cv-pdp--media-{{ settings.media_position }}{% if settings.sticky_info == false and cv_layout != 'stacked' %} cv-pdp--static{% endif %}"{% if settings.image_ratio != blank and settings.image_ratio != 'natural' %} style="--cv-pdp-ratio: {{ settings.image_ratio }}"{% endif %}>
+  <div class="cv-wrap cv-pdp__grid cv-pdp--layout-{{ cv_layout }} cv-pdp--gallery-{{ cv_gl }} cv-pdp--media-{{ settings.media_position }}{% if settings.sticky_info == false and cv_layout != 'stacked' %} cv-pdp--static{% endif %}" style="--cv-pdp-mw: {{ settings.media_width | default: 58 }};{% if settings.image_ratio != blank and settings.image_ratio != 'natural' %} --cv-pdp-ratio: {{ settings.image_ratio }};{% endif %}">
     <div class="cv-pdp__gallery" data-cv-gallery>
       {%- comment -%} The variant's media leads, then the rest of the gallery in order. Images carry their stored size so the page does not move as they load; a video plays in place with its poster; a 3D model shows its preview and opens the model file. {%- endcomment -%}
       <div class="cv-pdp__stage">
@@ -844,8 +844,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                     <button class="cv-pk-link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.change' | t }}</button>
                   </p>
                 {%- endif -%}
-              {%- elsif design_mode and theme.settings.pickup_also != false -%}
-                <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
               {%- endif -%}
               {%- if customer_settings.wishlist_enabled -%}
                 {% form 'wishlist_toggle', class: 'cv-pdp__wish' %}

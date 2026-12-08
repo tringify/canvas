@@ -620,8 +620,6 @@
   "pickup.not_at_store": "Not at this store",
   "pickup.picking_up_at": "Picking up at {{ store }}",
   "pickup.switch_store": "Switch store",
-  "pickup.editor_off": "Pickup is off for this store. Turn it on in Store Admin › Locations › Offer pickup.",
-  "pickup.editor_off_short": "Pickup off · Locations › Offer pickup",
   "express.editor_off": "Express checkout buttons don't show here: {{ reason }}",
   "gate.status_coming_soon": "Coming soon",
   "gate.status_password": "Password protected",

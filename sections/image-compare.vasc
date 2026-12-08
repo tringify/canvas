@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -231,8 +227,8 @@
     fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .cv-cmp__range { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 </style>
-{%- comment -%} Before and after: a picture the merchant has not added is the theme photo picked in Photo until you add your own (before in black and white, after in colour). With No photo the section waits for both images. {%- endcomment -%}
-{%- assign cv_photo = settings.fallback_photo -%}{%- assign cv_photo_i = 1 -%}{%- assign cv_photo_wide = true -%}
+{%- comment -%} Before and after: a picture the merchant has not added is the theme photo picked in placeholder (before in black and white, after in colour). With No photo the section waits for both images. {%- endcomment -%}
+{%- assign cv_photo = 'auto' -%}{%- assign cv_photo_i = 1 -%}{%- assign cv_photo_wide = true -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -250,28 +246,28 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
 {%- assign cv_both = true -%}
 {%- if settings.before == blank and cv_fb == blank -%}{%- assign cv_both = false -%}{%- endif -%}
 {%- if settings.after == blank and cv_fb == blank -%}{%- assign cv_both = false -%}{%- endif -%}
 {%- if cv_both or design_mode -%}
-<section class="cv cv-section cv-cmp tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}">
+<section class="cv cv-section cv-cmp tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   {%- if design_mode and cv_both != true -%}<p class="cv-editor-hint">{{ 'sections.editor_compare_needs' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
     <div class="cv-cmp__stage cv-media" style="aspect-ratio: {{ settings.ratio }}; --cv-cmp: 50%" data-cv-compare>
-      <div dir="auto" class="cv-cmp__after" data-tf-field="after">{%- if settings.after -%}<img data-tf-field="after_label" src="{{ settings.after | image_url: width: 1600 }}" alt="{{ settings.after_label }}" loading="lazy">{%- else -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}">{%- endif -%}</div>
-      <div dir="auto" class="cv-cmp__before" data-tf-field="before">{%- if settings.before -%}<img data-tf-field="before_label" src="{{ settings.before | image_url: width: 1600 }}" alt="{{ settings.before_label }}" loading="lazy">{%- else -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}" style="filter: grayscale(1) contrast(0.9)">{%- endif -%}</div>
+      <div dir="auto" class="cv-cmp__after" data-tf-field="after">{%- if settings.after -%}<img data-tf-field="after_label" src="{{ settings.after | image_url: width: 1600 }}" alt="{{ settings.after_label }}" loading="lazy">{%- else -%}{{ cv_fb | placeholder_svg }}{%- endif -%}</div>
+      <div dir="auto" class="cv-cmp__before" data-tf-field="before">{%- if settings.before -%}<img data-tf-field="before_label" src="{{ settings.before | image_url: width: 1600 }}" alt="{{ settings.before_label }}" loading="lazy">{%- else -%}{{ cv_fb | placeholder_svg }}{%- endif -%}</div>
       {%- if settings.before_label != blank -%}<span class="cv-cmp__label cv-cmp__label--before">{{ settings.before_label }}</span>{%- endif -%}
       {%- if settings.after_label != blank -%}<span class="cv-cmp__label cv-cmp__label--after">{{ settings.after_label }}</span>{%- endif -%}
       <span class="cv-cmp__handle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
@@ -342,61 +338,6 @@
       "default": "@t:sections.image_compare.after_label"
     },
     {
-      "id": "fallback_photo",
-      "type": "select",
-      "default": "auto",
-      "options": [
-        {
-          "value": "auto",
-          "label": "opt_photo_auto"
-        },
-        {
-          "value": "room",
-          "label": "opt_photo_room"
-        },
-        {
-          "value": "table",
-          "label": "opt_photo_table"
-        },
-        {
-          "value": "shelf",
-          "label": "opt_photo_shelf"
-        },
-        {
-          "value": "corner",
-          "label": "opt_photo_corner"
-        },
-        {
-          "value": "parcel",
-          "label": "opt_photo_parcel"
-        },
-        {
-          "value": "linen",
-          "label": "opt_photo_linen"
-        },
-        {
-          "value": "bedroom",
-          "label": "opt_photo_bedroom"
-        },
-        {
-          "value": "bench",
-          "label": "opt_photo_bench"
-        },
-        {
-          "value": "evening",
-          "label": "opt_photo_evening"
-        },
-        {
-          "value": "off",
-          "label": "opt_photo_none"
-        }
-      ],
-      "editor": {
-        "label": "fallback_photo",
-        "group": "content"
-      }
-    },
-    {
       "id": "ratio",
       "type": "select",
       "editor": {
@@ -420,29 +361,30 @@
       ]
     },
     {
-      "id": "padding",
-      "type": "select",
-      "default": "default",
-      "options": [
-        {
-          "value": "default",
-          "label": "opt_spacing_theme"
-        },
-        {
-          "value": "compact",
-          "label": "opt_compact"
-        },
-        {
-          "value": "relaxed",
-          "label": "opt_relaxed"
-        },
-        {
-          "value": "none",
-          "label": "opt_spacing_none"
-        }
-      ],
+      "id": "space_top",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
       "editor": {
-        "label": "section_padding",
+        "label": "space_above",
+        "info": "space_theme_info",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "space_bottom",
+      "type": "range",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "%",
+      "default": 100,
+      "editor": {
+        "label": "space_below",
+        "info": "space_theme_info",
         "group": "layout"
       }
     },

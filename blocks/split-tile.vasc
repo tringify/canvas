@@ -1,7 +1,7 @@
-{%- comment -%} Split promo tile: the merchant's image (a phone image, with its own focal point, can replace it on small screens), or the theme photo the section
+{%- comment -%} Split promo tile: the merchant's image (a phone image, with its own focal point, can replace it on small screens), or a placeholder drawing the section
   picks for its place (its --cv-fb), with the tile's content blocks over or below it. "No photo" makes it a text tile on the scheme's soft panel.
   With a link the whole tile is a pointer target; its heading and button blocks carry the link for keyboards and screen readers. {%- endcomment -%}
-{%- assign cv_plain = false -%}{%- if settings.image == blank and settings.fallback_photo == 'off' -%}{%- assign cv_plain = true -%}{%- endif -%}
+{%- assign cv_plain = false -%}
 <article class="cv-split__tile cv-reveal{% if cv_plain %} cv-split__tile--plain{% endif %}">
   {%- unless cv_plain -%}
   {%- assign cv_fx = settings.image_focus.x -%}{%- if cv_fx == nil -%}{%- assign cv_fx = 50 -%}{%- endif -%}
@@ -12,7 +12,7 @@
     {%- if settings.image -%}<picture>
       {%- if settings.image_mobile -%}<source data-tf-field="image_mobile" media="(max-width: 749px)" srcset="{{ settings.image_mobile | image_srcset: max: 1200 }}">{%- endif -%}
       <img src="{{ settings.image | image_url: width: 1200 }}" srcset="{{ settings.image | image_srcset: max: 2000 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ settings.image.alt_text }}" loading="lazy" data-tf-field="image"></picture>
-    {%- else -%}<span class="cv-split__fb" aria-hidden="true"></span>{%- endif -%}
+    {%- else -%}<span class="cv-split__fb" aria-hidden="true">{{ 'lifestyle-2' | placeholder_svg }}</span>{%- endif -%}
   </div>
   {%- endunless -%}
   {%- if settings.link != blank -%}<a class="cv-tile-link" href="{{ settings.link }}" tabindex="-1" aria-hidden="true" data-tf-field="link"></a>{%- endif -%}
@@ -63,61 +63,6 @@
       },
       "editor": {
         "label": "focal_point_mobile",
-        "group": "content"
-      }
-    },
-    {
-      "id": "fallback_photo",
-      "type": "select",
-      "default": "none",
-      "options": [
-        {
-          "value": "none",
-          "label": "opt_photo_auto"
-        },
-        {
-          "value": "room",
-          "label": "opt_photo_room"
-        },
-        {
-          "value": "table",
-          "label": "opt_photo_table"
-        },
-        {
-          "value": "shelf",
-          "label": "opt_photo_shelf"
-        },
-        {
-          "value": "corner",
-          "label": "opt_photo_corner"
-        },
-        {
-          "value": "parcel",
-          "label": "opt_photo_parcel"
-        },
-        {
-          "value": "linen",
-          "label": "opt_photo_linen"
-        },
-        {
-          "value": "bedroom",
-          "label": "opt_photo_bedroom"
-        },
-        {
-          "value": "bench",
-          "label": "opt_photo_bench"
-        },
-        {
-          "value": "evening",
-          "label": "opt_photo_evening"
-        },
-        {
-          "value": "off",
-          "label": "opt_photo_none"
-        }
-      ],
-      "editor": {
-        "label": "fallback_photo",
         "group": "content"
       }
     },

@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -225,19 +221,17 @@
   .cv-mq__group { display: flex; align-items: center; flex: none; }
   .cv-mq__item { flex: none; padding-inline: clamp(16px, 2vw, 32px); white-space: nowrap; font-family: var(--tf-font-heading_font, inherit); font-weight: 500; letter-spacing: -0.03em; }
   .cv-mq__item a { color: inherit; text-decoration: none; }
-  .cv-mq--large .cv-mq__item { font-size: calc(clamp(28px, 4.4vw, 64px) * var(--cv-heading-scale, 1)); }
-  .cv-mq--small .cv-mq__item { font-size: 15px; letter-spacing: -0.01em; }
+  .cv-mq__item { font-size: clamp(min(var(--cv-mq-size, 56px), 15px), 6vw, var(--cv-mq-size, 56px)); }
   .cv-mq__sep { flex: none; display: inline-block; width: 0.5em; height: 0.5em; background: currentColor; }
-  .cv-mq--large .cv-mq__sep { width: 22px; height: 22px; }
-  .cv-mq--small .cv-mq__sep { width: 8px; height: 8px; }
+  .cv-mq__sep { width: 22px; height: 22px; }
   .cv-mq__sep--dot { border-radius: 50%; }
-  .cv-mq--large .cv-mq__sep--dot { width: 12px; height: 12px; }
+  .cv-mq__sep--dot { width: 12px; height: 12px; }
   .cv-mq__sep--star { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
   @keyframes cv-mq { to { transform: translateX(-50%); } }
   [dir="rtl"] .cv-mq__track { animation-direction: reverse; }
   @media (prefers-reduced-motion: reduce) { .cv-mq__track { animation: none; flex-wrap: wrap; width: auto; } .cv-mq__group + .cv-mq__group { display: none; } }
 </style>
-<section class="cv cv-mq cv-mq--{{ settings.size }}{% if settings.pause_on_hover != false %} cv-mq--pause{% endif %} tf-scheme-{{ settings.color_scheme }}" style="--cv-mq-speed: {{ settings.speed }}s">
+<section class="cv cv-mq{% if settings.pause_on_hover != false %} cv-mq--pause{% endif %} tf-scheme-{{ settings.color_scheme }}" style="--cv-mq-size: {{ settings.text_size | default: 56 }}px; --cv-mq-speed: {{ settings.speed }}s">
   <div class="cv-mq__track" aria-hidden="false">
     {%- for cv_rep in (1..2) -%}
     <div class="cv-mq__group"{% if cv_rep == 2 %} aria-hidden="true"{% endif %}>
@@ -259,23 +253,17 @@
   "ctx_needs": [],
   "settings": [
     {
-      "id": "size",
-      "type": "select",
+      "id": "text_size",
+      "type": "range",
+      "min": 12,
+      "max": 96,
+      "step": 2,
+      "unit": "px",
+      "default": 56,
       "editor": {
         "label": "text_size",
         "group": "layout"
-      },
-      "default": "large",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ]
+      }
     },
     {
       "id": "speed",

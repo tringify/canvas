@@ -1,4 +1,4 @@
-  .cv-icons.cv-section { padding-block: clamp(32px, 4vw, 56px); }
+  .cv-icons.cv-section { padding-top: calc(clamp(32px, 4vw, 56px) * var(--cv-sp-t, 1)); padding-bottom: calc(clamp(32px, 4vw, 56px) * var(--cv-sp-b, 1)); }
   .cv-icons__list { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); list-style: none; margin: 0; padding: 0; }
   .cv-icons__item { display: flex; align-items: flex-start; gap: 14px; }
   .cv-icons--center .cv-icons__item { flex-direction: column; align-items: center; text-align: center; gap: 12px; }

@@ -10,7 +10,7 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
-  :where(.cv-section) { padding-block: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
+  :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
   :where(.cv-wrap) { width: 100%; max-width: var(--cv-width, 1440px); margin-inline: auto; padding-inline: var(--cv-pad-x); }
@@ -153,10 +153,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) { :where(.cv, .cv *), :where(.cv, .cv *)::before, :where(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-  /* Section spacing (each section's "Space above and below"). */
-  .cv-section.cv-pad--compact { padding-block: calc(var(--cv-gap-y, 96px) * 0.4); }
-  .cv-section.cv-pad--relaxed { padding-block: calc(var(--cv-gap-y, 96px) * 0.9); }
-  .cv-section.cv-pad--none { padding-block: 0; }
   .cv-section.cv-pad--top-none { padding-top: 0; }
 
   /* Phones: link, small and text buttons get a 44px tap target; type and icon sizes stay the same. */
@@ -222,13 +218,11 @@
 .cv-pdp { padding-block: clamp(16px, 2.4vw, 32px) calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58); }
   .cv-pdp__grid { display: grid; gap: clamp(24px, 4vw, 72px); align-items: start; }
   @media (min-width: 990px) {
-    .cv-pdp__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .cv-pdp--media-medium { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .cv-pdp--media-small { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .cv-pdp__grid { grid-template-columns: minmax(0, calc(var(--cv-pdp-mw, 58) * 1%)) minmax(0, 1fr); }
     .cv-pdp__info { position: sticky; top: 96px; }
     .cv-pdp--static .cv-pdp__info { position: static; }
     .cv-pdp--media-right > .cv-pdp__gallery { order: 2; }
-    .cv-pdp__grid.cv-pdp--media-right { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .cv-pdp__grid.cv-pdp--media-right { grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--cv-pdp-mw, 58) * 1%)); }
   }
   .cv-pdp__gallery { position: relative; display: grid; gap: 12px; min-width: 0; }
   .cv-pdp__main { display: flex; align-items: flex-start; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
@@ -780,7 +774,7 @@
 {%- assign cv_cols = 1 -%}{%- if cv_layout == 'wide' -%}{%- assign cv_cols = 2 -%}{%- endif -%}
 {%- assign cv_detail_types = ',description,text,collapsible,theme:metafield,' -%}
 <section data-cv-notice-host class="cv cv-section cv-pdp tf-scheme-{{ settings.color_scheme }}" data-tf-soft-nav="main-product" data-tf-refresh="main-product" data-cv-pdp-slug="{{ product.slug | escape }}">
-  <div class="cv-wrap cv-pdp__grid cv-pdp--layout-{{ cv_layout }} cv-pdp--media-{{ settings.media_size }} cv-pdp--gallery-{{ cv_gl }} cv-pdp--media-{{ settings.media_position }}{% if settings.sticky_info == false and cv_layout != 'stacked' %} cv-pdp--static{% endif %}"{% if settings.image_ratio != blank and settings.image_ratio != 'natural' %} style="--cv-pdp-ratio: {{ settings.image_ratio }}"{% endif %}>
+  <div class="cv-wrap cv-pdp__grid cv-pdp--layout-{{ cv_layout }} cv-pdp--gallery-{{ cv_gl }} cv-pdp--media-{{ settings.media_position }}{% if settings.sticky_info == false and cv_layout != 'stacked' %} cv-pdp--static{% endif %}" style="--cv-pdp-mw: {{ settings.media_width | default: 58 }};{% if settings.image_ratio != blank and settings.image_ratio != 'natural' %} --cv-pdp-ratio: {{ settings.image_ratio }};{% endif %}">
     <div class="cv-pdp__gallery" data-cv-gallery>
       {%- comment -%} The variant's media leads, then the rest of the gallery in order. Images carry their stored size so the page does not move as they load; a video plays in place with its poster; a 3D model shows its preview and opens the model file. {%- endcomment -%}
       <div class="cv-pdp__stage">
@@ -1566,8 +1560,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                     <button class="cv-pk-link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.change' | t }}</button>
                   </p>
                 {%- endif -%}
-              {%- elsif design_mode and theme.settings.pickup_also != false -%}
-                <p class="cv-editor-hint cv-pk-hint">{{ 'pickup.editor_off' | t }}</p>
               {%- endif -%}
               {%- if customer_settings.wishlist_enabled -%}
                 {% form 'wishlist_toggle', class: 'cv-pdp__wish' %}
@@ -2738,34 +2730,16 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       }
     },
     {
-      "id": "media_size",
-      "type": "select",
-      "default": "large",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "id": "media_width",
+      "type": "range",
+      "min": 35,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 58,
       "editor": {
-        "label": "media_size",
+        "label": "media_width",
         "group": "layout"
-      },
-      "visible_if": {
-        "setting": "layout",
-        "values": [
-          "classic",
-          "stacked",
-          "thumbs"
-        ]
       }
     },
     {

@@ -7,22 +7,12 @@
   "settings": [
     {
       "id": "height",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "type": "range",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 560,
       "editor": {
         "label": "height",
         "group": "layout"

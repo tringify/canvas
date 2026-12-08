@@ -35,9 +35,10 @@
   .cv-hd__count { position: absolute; top: 5px; inset-inline-end: 3px; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center;
     font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--btn-text); background: var(--btn); border-radius: 999px; box-shadow: 0 0 0 2px var(--bg); }
   .cv-hd__burger { display: none; }
+  /* Skip to content: invisible and takes no space until a keyboard user tabs to it (never parked above the page, where an elastic scroll would show it). */
   .cv-skip { position: fixed; top: 8px; inset-inline-start: 8px; z-index: 1000; padding: 12px 18px; font-size: 14px; font-weight: 500; color: var(--text); background: var(--bg);
-    border-radius: 999px; text-decoration: none; transform: translateY(calc(-100% - 24px)); }
-  .cv-skip:focus { transform: none; box-shadow: 0 0 0 1px var(--cv-line), 0 12px 32px -12px rgb(0 0 0 / 0.3); }
+    border-radius: 999px; text-decoration: none; box-shadow: 0 0 0 1px var(--cv-line), 0 12px 32px -12px rgb(0 0 0 / 0.3); }
+  .cv-skip:not(:focus-visible) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; box-shadow: none; opacity: 0; }
   /* The wishlist toast (partials/header-script): the theme's toast with its link in the toast's own colours. */
   .cv-wish-toast { display: flex; align-items: center; justify-content: space-between; gap: 12px; --cv-tbtn: color-mix(in srgb, var(--btn-text) 72%, transparent); --cv-tbtn-hover: var(--btn-text); }
   .cv-wish-toast[hidden] { display: none; }

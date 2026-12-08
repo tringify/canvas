@@ -620,8 +620,6 @@
   "pickup.not_at_store": "此門市無庫存",
   "pickup.picking_up_at": "將於{{ store }}取貨",
   "pickup.switch_store": "切換門市",
-  "pickup.editor_off": "本商店已關閉取貨功能。請在「商店後台 › 地點 › 提供取貨」中開啟。",
-  "pickup.editor_off_short": "取貨已關閉 · 地點 › 提供取貨",
   "express.editor_off": "快速結帳按鈕不會在此顯示：{{ reason }}",
   "gate.status_coming_soon": "即將推出",
   "gate.status_password": "密碼保護",

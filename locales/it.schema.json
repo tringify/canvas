@@ -741,5 +741,12 @@
   "fieldLabel.opt_chat_icon_help": "Aiuto",
   "fieldLabel.opt_chat_icon_message": "Messaggio",
   "fieldLabel.opt_chat_start": "In basso a sinistra",
-  "sectionName.live-chat": "Chat dal vivo"
+  "sectionName.live-chat": "Chat dal vivo",
+  "fieldInfo.banner_height_info": "Parte dell’altezza dello schermo occupata dal banner.",
+  "fieldInfo.space_theme_info": "100% è la spaziatura del tema; 0% la rimuove.",
+  "fieldLabel.card_width": "Larghezza della scheda",
+  "fieldLabel.media_width": "Larghezza dei media",
+  "fieldLabel.space_above": "Spazio sopra",
+  "fieldLabel.space_below": "Spazio sotto",
+  "fieldLabel.width": "Larghezza"
 }

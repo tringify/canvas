@@ -123,25 +123,15 @@
       }
     },
     {
-      "id": "size",
-      "type": "select",
-      "default": "medium",
-      "options": [
-        {
-          "value": "small",
-          "label": "opt_small"
-        },
-        {
-          "value": "medium",
-          "label": "opt_medium"
-        },
-        {
-          "value": "large",
-          "label": "opt_large"
-        }
-      ],
+      "id": "width",
+      "type": "range",
+      "min": 300,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "default": 480,
       "editor": {
-        "label": "size",
+        "label": "width",
         "group": "design"
       }
     },

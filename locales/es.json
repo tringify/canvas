@@ -620,8 +620,6 @@
   "pickup.not_at_store": "No disponible en esta tienda",
   "pickup.picking_up_at": "Recogida en {{ store }}",
   "pickup.switch_store": "Cambiar de tienda",
-  "pickup.editor_off": "La recogida está desactivada en esta tienda. Actívala en Store Admin › Ubicaciones › Ofrecer recogida.",
-  "pickup.editor_off_short": "Recogida desactivada · Ubicaciones › Ofrecer recogida",
   "express.editor_off": "Los botones de pago exprés no se muestran aquí: {{ reason }}",
   "gate.status_coming_soon": "Próximamente",
   "gate.status_password": "Protegido con contraseña",

@@ -13,7 +13,7 @@ photo filling the screen, a split screen (photo beside the panel), or a minimal 
     {%- if settings.image -%}
       <img src="{{ settings.image | image_url: width: 1600 }}" srcset="{{ settings.image | image_srcset: max: 2400 }}" sizes="{% if cv_ag == 'split' %}50vw{% else %}100vw{% endif %}" alt="" style="object-position: {{ settings.image_focus.x | default: 50 }}% {{ settings.image_focus.y | default: 50 }}%">
     {%- else -%}
-      <img src="{{ 'canvas-editorial-hero.webp' | asset_url }}" width="1122" height="1402" alt="">
+      {{ 'lifestyle-2' | placeholder_svg }}
     {%- endif -%}
   </div>
   {%- endif -%}

@@ -13,7 +13,7 @@
 {%- endfor -%}
 {%- if cv_n > 0 or design_mode -%}
 {%- if cv_n > 5 -%}{%- assign cv_n = 5 -%}{%- endif -%}
-<section class="cv cv-section cv-clg tf-scheme-{{ settings.color_scheme }} cv-clg--{{ settings.layout }} cv-clg--n{{ cv_n }} cv-pad--{{ settings.padding | default: 'default' }}" style="--cv-clg-h: {{ settings.height }}px; --cv-clg-overlay: {{ settings.overlay }}">
+<section class="cv cv-section cv-clg tf-scheme-{{ settings.color_scheme }} cv-clg--{{ settings.layout }} cv-clg--n{{ cv_n }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-clg-h: {{ settings.height }}px; --cv-clg-overlay: {{ settings.overlay }}">
   {%- if design_mode and cv_n == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
@@ -23,7 +23,7 @@
         {%- if b.disabled or cv_i >= 5 -%}{%- continue -%}{%- endif -%}
         {%- case b.type -%}
           {%- when 'image' -%}
-            {%- assign cv_photo = b.settings.fallback_photo -%}{%- assign cv_photo_i = cv_i | plus: 1 -%}{%- assign cv_photo_wide = false -%}
+            {%- assign cv_photo = 'auto' -%}{%- assign cv_photo_i = cv_i | plus: 1 -%}{%- assign cv_photo_wide = false -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -41,15 +41,15 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
             {%- assign cv_i = cv_i | plus: 1 -%}
@@ -57,7 +57,7 @@
             {%- if b.settings.link != blank -%}
               <a class="cv-clg__tile cv-clg__t{{ cv_i }} cv-media cv-reveal{% unless b.settings.image or cv_fb != blank %} cv-clg__tile--plain{% endunless %}" href="{{ b.settings.link }}" data-tf-field="link">
                 {%- if b.settings.image -%}<img src="{{ b.settings.image | image_url: width: 1200 }}" srcset="{{ b.settings.image | image_srcset: max: 2000 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ b.settings.image.alt_text | default: b.settings.heading }}" loading="lazy" data-tf-field="image">
-                {%- elsif cv_fb != blank -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}">{%- endif -%}
+                {%- elsif cv_fb != blank -%}{{ cv_fb | placeholder_svg }}{%- endif -%}
                 <span class="cv-clg__text">
                   {%- if b.settings.heading != blank -%}<span dir="auto" class="cv-h3 cv-clg__heading" data-tf-field="heading">{{ b.settings.heading }}</span>{%- endif -%}
                   {%- if b.settings.button_label != blank and b.settings.link != blank -%}<span dir="auto" data-tf-field="button_label" class="cv-btn cv-btn--sm cv-clg__btn{% case b.settings.button_style %}{% when 'outline' %} cv-btn--outline{% when 'ghost' %} cv-btn--ghost{% when 'link' %} cv-btn--link{% endcase %}{% if b.settings.button_scheme != blank %} tf-scheme-{{ b.settings.button_scheme }}{% endif %}">{{ b.settings.button_label }}</span>{%- endif -%}
@@ -66,7 +66,7 @@
             {%- else -%}
               <div class="cv-clg__tile cv-clg__t{{ cv_i }} cv-media cv-reveal{% unless b.settings.image or cv_fb != blank %} cv-clg__tile--plain{% endunless %}">
                 {%- if b.settings.image -%}<img src="{{ b.settings.image | image_url: width: 1200 }}" srcset="{{ b.settings.image | image_srcset: max: 2000 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="{{ b.settings.image.alt_text | default: b.settings.heading }}" loading="lazy" data-tf-field="image">
-                {%- elsif cv_fb != blank -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}">{%- endif -%}
+                {%- elsif cv_fb != blank -%}{{ cv_fb | placeholder_svg }}{%- endif -%}
                 <span class="cv-clg__text">
                   {%- if b.settings.heading != blank -%}<span dir="auto" class="cv-h3 cv-clg__heading" data-tf-field="heading">{{ b.settings.heading }}</span>{%- endif -%}
                   {%- if b.settings.button_label != blank and b.settings.link != blank -%}<span dir="auto" data-tf-field="button_label" class="cv-btn cv-btn--sm cv-clg__btn{% case b.settings.button_style %}{% when 'outline' %} cv-btn--outline{% when 'ghost' %} cv-btn--ghost{% when 'link' %} cv-btn--link{% endcase %}{% if b.settings.button_scheme != blank %} tf-scheme-{{ b.settings.button_scheme }}{% endif %}">{{ b.settings.button_label }}</span>{%- endif -%}
@@ -102,7 +102,7 @@
             {{ b._editor_block_open }}
             {%- if cv_c -%}
               {%- assign cv_ci = cv_c.image_url | default: cv_c.image.url -%}
-              {%- assign cv_photo = b.settings.fallback_photo -%}{%- assign cv_photo_i = cv_i -%}{%- assign cv_photo_wide = false -%}
+              {%- assign cv_photo = 'auto' -%}{%- assign cv_photo_i = cv_i -%}{%- assign cv_photo_wide = false -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -120,20 +120,20 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
               <a class="cv-clg__tile cv-clg__t{{ cv_i }} cv-media cv-reveal{% if cv_ci == blank and cv_fb == blank %} cv-clg__tile--plain{% endif %}" href="{{ cv_c.url }}">
                 {%- if cv_ci != blank -%}<img src="{{ cv_ci | image_url: width: 1200 }}" srcset="{{ cv_ci | image_srcset: max: 2000 }}" sizes="(min-width: 750px) 50vw, 100vw" alt="" loading="lazy">
-                {%- elsif cv_fb != blank -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}">{%- endif -%}
+                {%- elsif cv_fb != blank -%}{{ cv_fb | placeholder_svg }}{%- endif -%}
                 <span class="cv-clg__text">
                   <span dir="auto" class="cv-h3 cv-clg__heading"{% if b.settings.heading != blank %} data-tf-field="heading"{% endif %}>{{ b.settings.heading | default: cv_c.name }}</span>
                   {%- assign cv_pc = cv_c.product_count | default: 0 -%}

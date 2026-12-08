@@ -5,16 +5,12 @@
       "type": "image-banner",
       "settings": {
         "hero_style": "split",
-        "height": "large",
         "layout": "full",
         "media_position": "left",
         "media_ratio": "4 / 5",
         "color_scheme": "default",
-        "heading_size": "huge",
-        "content_width": "medium",
         "align_x": "left",
         "align_y": "center",
-        "fallback_photo": "table",
         "blocks": [
           {
             "id": "canvas-editorial-hero__0",
@@ -65,7 +61,10 @@
               "product": "round-sunglasses"
             }
           }
-        ]
+        ],
+        "height": 80,
+        "content_width": 760,
+        "heading_scale": 150
       },
       "position": 1
     },
@@ -89,8 +88,9 @@
             }
           }
         ],
-        "padding": "relaxed",
-        "width": 840
+        "width": 840,
+        "space_top": 150,
+        "space_bottom": 150
       },
       "position": 2
     },

@@ -34,9 +34,6 @@
   .cv-blk-news__notice { margin: 12px 0 0; }
 /* /partial:footer-forms */
   /* Sizes */
-  .cv-popup--small { --cv-pp-w: 380px; }
-  .cv-popup--medium { --cv-pp-w: 480px; }
-  .cv-popup--large { --cv-pp-w: 620px; }
   .cv-popup--img-side { --cv-pp-w-img: calc(var(--cv-pp-w) + 340px); }
   /* Centred dialog */
   .cv-popup--modal { width: min(var(--cv-pp-w-img, var(--cv-pp-w)), calc(100vw - 32px)); max-height: min(88vh, 760px); margin: auto; }

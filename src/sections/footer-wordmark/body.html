@@ -3,8 +3,8 @@
 {%- assign cv_mark = settings.wordmark_text | strip -%}
 {%- if cv_mark == blank -%}{%- assign cv_mark = shop.name -%}{%- endif -%}
 {%- assign cv_mark_len = cv_mark.size | default: 1 -%}
-<footer data-cv-notice-host class="cv cv-ft cv-fw tf-scheme-{{ settings.color_scheme }} cv-fw--mark-{{ settings.wordmark_position }} cv-ft--{{ settings.align | default: 'start' }} cv-ft--pad-{{ settings.spacing | default: 'normal' }}{% if settings.fold_mobile %} cv-ft--fold{% endif %}{% if settings.columns_desktop == 1 %} cv-ft--one{% endif %}"
-  style="--cv-ft-cols: {{ settings.columns_desktop | default: 4 }}; --cv-ft-cols-t: {{ settings.columns_tablet | default: 2 }}; --cv-ft-cols-m: {{ settings.columns_mobile | default: 2 }}">
+<footer data-cv-notice-host class="cv cv-ft cv-fw tf-scheme-{{ settings.color_scheme }} cv-fw--mark-{{ settings.wordmark_position }} cv-ft--{{ settings.align | default: 'start' }}{% if settings.fold_mobile %} cv-ft--fold{% endif %}{% if settings.columns_desktop == 1 %} cv-ft--one{% endif %}"
+  style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-ft-cols: {{ settings.columns_desktop | default: 4 }}; --cv-ft-cols-t: {{ settings.columns_tablet | default: 2 }}; --cv-ft-cols-m: {{ settings.columns_mobile | default: 2 }}">
   {%- if settings.wordmark_position == 'top' -%}
   <div class="cv-fw__band cv-fw__band--{{ settings.wordmark_style }}{% if settings.wordmark_crop %} cv-fw__band--crop{% endif %}" aria-hidden="true" data-tf-field="wordmark_text">
     {%- if settings.wordmark_image -%}

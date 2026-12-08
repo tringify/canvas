@@ -1,10 +1,10 @@
-{%- comment -%} Numbered steps, each with a small image, else its icon, else (icon None) the theme photo picked in Photo until you add your own. A step shows once it has a title or text. {%- endcomment -%}
+{%- comment -%} Numbered steps, each with a small image, else its icon, else (icon None) the theme photo picked in placeholder. A step shows once it has a title or text. {%- endcomment -%}
 {%- assign cv_n = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled -%}{%- continue -%}{%- endif -%}{%- if b.settings.title != blank or b.settings.text != blank -%}{%- assign cv_n = cv_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_n > 0 or design_mode -%}
 {%- assign cv_cols = cv_n -%}{%- if cv_n > 4 -%}{%- assign cv_cols = 3 -%}{%- endif -%}
 {%- assign cv_cols_t = cv_cols -%}{%- if cv_cols > 2 -%}{%- assign cv_cols_t = 2 -%}{%- endif -%}
-<section class="cv cv-section cv-steps tf-scheme-{{ settings.color_scheme }} cv-steps--{{ settings.style }} cv-steps--{{ settings.align }} cv-pad--{{ settings.padding | default: 'default' }}" style="--cv-steps-cols: {{ cv_cols }}; --cv-steps-cols-t: {{ cv_cols_t }}">
+<section class="cv cv-section cv-steps tf-scheme-{{ settings.color_scheme }} cv-steps--{{ settings.style }} cv-steps--{{ settings.align }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }}; --cv-steps-cols: {{ cv_cols }}; --cv-steps-cols-t: {{ cv_cols_t }}">
   {%- if design_mode and cv_n == 0 -%}<p class="cv-editor-hint">{{ 'sections.editor_add_content' | t }}</p>{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank or settings.text != blank -%}
@@ -21,7 +21,7 @@
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
         {%- unless b.settings.title != blank or b.settings.text != blank -%}{%- continue -%}{%- endunless -%}
         {%- assign cv_i = cv_i | plus: 1 -%}
-        {%- assign cv_photo = b.settings.fallback_photo -%}{%- assign cv_photo_i = cv_i -%}{%- assign cv_photo_wide = false -%}
+        {%- assign cv_photo = 'auto' -%}{%- assign cv_photo_i = cv_i -%}{%- assign cv_photo_wide = false -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -39,15 +39,15 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
         <li class="cv-steps__item cv-reveal">
@@ -75,7 +75,7 @@
                 {%- endcase -%}
               </svg></span>
             {%- elsif cv_fb != blank -%}
-              <span class="cv-steps__img cv-media"><img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}"></span>
+              <span class="cv-steps__img cv-media">{{ cv_fb | placeholder_svg }}</span>
             {%- endif -%}
             {%- if settings.show_numbers -%}<span class="cv-steps__num" aria-hidden="true">{% if cv_i < 10 %}0{% endif %}{{ cv_i }}</span>{%- endif -%}
           </div>

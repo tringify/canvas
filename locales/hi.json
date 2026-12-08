@@ -620,8 +620,6 @@
   "pickup.not_at_store": "इस स्टोर पर उपलब्ध नहीं",
   "pickup.picking_up_at": "{{ store }} से पिकअप",
   "pickup.switch_store": "स्टोर बदलें",
-  "pickup.editor_off": "इस स्टोर के लिए पिकअप बंद है। इसे स्टोर एडमिन › लोकेशन › पिकअप ऑफ़र करें में चालू करें।",
-  "pickup.editor_off_short": "पिकअप बंद · लोकेशन › पिकअप ऑफ़र करें",
   "express.editor_off": "एक्सप्रेस चेकआउट बटन यहाँ नहीं दिखते: {{ reason }}",
   "gate.status_coming_soon": "जल्द आ रहा है",
   "gate.status_password": "पासवर्ड से सुरक्षित",

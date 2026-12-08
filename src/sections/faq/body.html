@@ -2,7 +2,7 @@
 {%- assign cv_faqs = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled != true and b.settings.answer != blank -%}{%- assign cv_faqs = cv_faqs | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_faqs > 0 or design_mode -%}
-<section class="cv cv-section cv-faq tf-scheme-{{ settings.color_scheme }} cv-pad--{{ settings.padding | default: 'default' }}">
+<section class="cv cv-section cv-faq tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap cv-faq__inner{% if settings.layout == 'split' %} cv-faq--split{% endif %}">
     <div class="cv-faq__head">
       {%- if settings.heading != blank -%}<h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2>{%- endif -%}

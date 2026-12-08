@@ -1,12 +1,12 @@
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- comment -%} Shop the look: the merchant's photo with its products pinned (the hero's room, once more down the page).
   Pins: numbered dots that open a product card; Beside a list: the photo with the same numbered products listed next to it, each with Add to cart.
-  Without the merchant's photo it uses the theme photo picked in Photo until you add your own; with No photo the products show as a list without a picture. Without product picks it shows only in the editor. {%- endcomment -%}
+  Without the merchant's photo it uses the theme photo picked in placeholder; with No photo the products show as a list without a picture. Without product picks it shows only in the editor. {%- endcomment -%}
 {%- assign cv_hs_picks = 0 -%}
 {%- for b in settings.blocks -%}{%- if b.disabled != true and b.settings.product -%}{%- assign cv_hs_picks = cv_hs_picks | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_hs_picks > 0 or design_mode -%}
 {%- assign cv_lay = settings.layout | default: 'pins' -%}
-{%- assign cv_photo = settings.fallback_photo | default: 'corner' -%}{%- assign cv_photo_i = 1 -%}{%- assign cv_photo_wide = false -%}
+{%- assign cv_photo = 'auto' | default: 'corner' -%}{%- assign cv_photo_i = 1 -%}{%- assign cv_photo_wide = false -%}
 {%- comment -%}partial:photo{%- endcomment -%}
 {%- comment -%} Theme photo for a slot's "Photo until you add your own". Input: cv_photo (the setting's value), cv_photo_i (the slot's position, from 1), cv_photo_wide (true for a wide slot).
   "auto", a blank and "none" (some slots store Theme's pick as "none") pick a photo by position: portrait photos for tiles, wide ones for wide slots; "off" is No photo.
@@ -24,20 +24,20 @@
   {%- endif -%}
 {%- endif -%}
 {%- case cv_pk -%}
-  {%- when 'room' -%}{%- assign cv_fb = 'canvas-default-hero.webp' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
-  {%- when 'table' -%}{%- assign cv_fb = 'canvas-default-image-with-text.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'shelf' -%}{%- assign cv_fb = 'canvas-default-tile-1.webp' -%}
-  {%- when 'corner' -%}{%- assign cv_fb = 'canvas-default-tile-2.webp' -%}
-  {%- when 'parcel' -%}{%- assign cv_fb = 'canvas-default-tile-3.webp' -%}
-  {%- when 'linen' -%}{%- assign cv_fb = 'canvas-editorial-hero.webp' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
-  {%- when 'bedroom' -%}{%- assign cv_fb = 'canvas-slide-2.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'bench' -%}{%- assign cv_fb = 'canvas-hero.webp' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
-  {%- when 'evening' -%}{%- assign cv_fb = 'canvas-night-hero.webp' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
+  {%- when 'room' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1672 -%}{%- assign cv_fbh = 941 -%}
+  {%- when 'table' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'shelf' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'corner' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'parcel' -%}{%- assign cv_fb = 'lifestyle-2' -%}
+  {%- when 'linen' -%}{%- assign cv_fb = 'lifestyle-2' -%}{%- assign cv_fbw = 1122 -%}{%- assign cv_fbh = 1402 -%}
+  {%- when 'bedroom' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'bench' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1600 -%}{%- assign cv_fbh = 900 -%}
+  {%- when 'evening' -%}{%- assign cv_fb = 'lifestyle-1' -%}{%- assign cv_fbw = 1916 -%}{%- assign cv_fbh = 821 -%}
 {%- endcase -%}
 {%- comment -%}/partial:photo{%- endcomment -%}
 {%- assign cv_stage = true -%}
 {%- if settings.image == blank and cv_fb == blank -%}{%- assign cv_stage = false -%}{%- assign cv_lay = 'side' -%}{%- endif -%}
-<section class="cv cv-section cv-hs cv-hs--{{ cv_lay }}{% unless cv_stage %} cv-hs--nostage{% endunless %} cv-pad--{{ settings.padding | default: 'default' }} tf-scheme-{{ settings.color_scheme }}">
+<section class="cv cv-section cv-hs cv-hs--{{ cv_lay }}{% unless cv_stage %} cv-hs--nostage{% endunless %} tf-scheme-{{ settings.color_scheme }}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
     {%- if settings.heading != blank or settings.text != blank -%}<div class="cv-head"><div>
       {%- if settings.heading != blank -%}<h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2>{%- endif -%}
@@ -48,7 +48,7 @@
       {%- if cv_stage -%}
       <div dir="auto" class="cv-hs__stage cv-media" style="aspect-ratio: {{ settings.ratio }}" data-tf-field="image" data-tf-point-area>
         {%- if settings.image -%}<img src="{{ settings.image | image_url: width: 1600 }}" srcset="{{ settings.image | image_srcset: max: 2400 }}" sizes="(min-width: 990px) 66vw, 100vw" alt="" loading="lazy">
-        {%- else -%}<img src="{{ cv_fb | asset_url }}" alt="" loading="lazy" width="{{ cv_fbw }}" height="{{ cv_fbh }}">{%- endif -%}
+        {%- else -%}{{ cv_fb | placeholder_svg }}{%- endif -%}
         {%- for b in settings.blocks -%}
           {%- if b.disabled -%}{%- continue -%}{%- endif -%}
           {%- assign cv_p = b.settings.product -%}
