@@ -855,5 +855,7 @@
   "chat.unread": "नए संदेश",
   "chat.view_product": "उत्पाद देखें",
   "chat.you": "आप",
-  "sections.live_chat.button_label": "हमसे चैट करें"
+  "sections.live_chat.button_label": "हमसे चैट करें",
+  "sections.image_banner.room_heading_a": "हर दिन",
+  "sections.image_banner.room_heading_b": "के लिए बना"
 }

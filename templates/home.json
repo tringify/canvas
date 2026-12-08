@@ -12,7 +12,16 @@
           {
             "id": "canvas-home-hero__0",
             "type": "heading",
-            "settings": {}
+            "settings": {
+              "heading": "@t:sections.image_banner.room_heading_a"
+            }
+          },
+          {
+            "id": "canvas-home-hero__0b",
+            "type": "heading",
+            "settings": {
+              "heading": "@t:sections.image_banner.room_heading_b"
+            }
           },
           {
             "id": "canvas-home-hero__1",

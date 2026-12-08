@@ -54,18 +54,17 @@
   .cv-banner--room .cv-banner__box { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 16px; max-width: none;
     padding: clamp(24px, 4vw, 60px); text-align: start; animation: none; }
   .cv-banner--room .cv-banner__box > :not(.cv-room-title):not(:has(.cv-room-title)) { max-width: min(400px, 40%); animation: cv-hero-text 1s 0.6s var(--cv-ease) both; }
-  /* The headline's two halves sit across the photo; the heading (and its block) cover the photo without taking clicks,
-     the words themselves take them, so the editor can select and edit the heading. */
-  .cv-banner--room .cv-banner__heading.cv-room-title, .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { position: absolute; inset: 0; margin: 0; pointer-events: none; }
-  .cv-room-title__a, .cv-room-title__b { position: absolute; font-family: var(--tf-font-heading_font, inherit); font-weight: 400; color: var(--text);
+  /* Room: the first Heading block sits high on the left, the second low on the right, across the photo. */
+  .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { display: contents; }
+  .cv-room-title--a, .cv-room-title--b { position: absolute; margin: 0; font-family: var(--tf-font-heading_font, inherit); font-weight: 400; color: var(--text);
     font-size: calc(clamp(64px, 12.5vw, 216px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); line-height: 0.84; letter-spacing: -0.055em; text-wrap: balance;
     text-shadow: 0 2px 40px rgb(0 0 0 / 0.18); pointer-events: auto; }
-  .cv-room-title__a { top: clamp(22px, 3.4vw, 52px); inset-inline-start: clamp(20px, 3.4vw, 52px); max-width: 78%; animation: cv-room-in 1.3s 0.15s var(--cv-ease) both; }
-  .cv-room-title__b { bottom: clamp(18px, 3vw, 46px); inset-inline-end: clamp(20px, 3.4vw, 52px); max-width: 64%; text-align: end; animation: cv-room-in 1.3s 0.4s var(--cv-ease) both; }
+  .cv-room-title--a { top: clamp(22px, 3.4vw, 52px); inset-inline-start: clamp(20px, 3.4vw, 52px); max-width: 78%; animation: cv-room-in 1.3s 0.15s var(--cv-ease) both; }
+  .cv-room-title--b { bottom: clamp(18px, 3vw, 46px); inset-inline-end: clamp(20px, 3.4vw, 52px); max-width: 64%; text-align: end; animation: cv-room-in 1.3s 0.4s var(--cv-ease) both; }
   @keyframes cv-room-in { from { opacity: 0; transform: translateY(0.35em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -10% -20% -10%); } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .cv-room-title__b { animation: cv-room-in 1.3s 0.4s var(--cv-ease) both, cv-room-slide linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+      .cv-room-title--b { animation: cv-room-in 1.3s 0.4s var(--cv-ease) both, cv-room-slide linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
       @keyframes cv-room-slide { to { transform: translateX(-12%); } }
     }
   }
@@ -134,10 +133,9 @@
     .cv-banner__rtext { display: grid; gap: 2px; min-width: 0; }
     .cv-banner__rail .cv-banner__iname { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
     .cv-banner--room .cv-banner__box > :not(.cv-room-title):not(:has(.cv-room-title)) { max-width: 100%; }
-    .cv-room-title__a, .cv-room-title__b { font-size: calc(clamp(56px, 17vw, 120px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); }
-    .cv-room-title__a { max-width: 92%; }
-    .cv-room-title__b { position: static; align-self: flex-end; max-width: 92%; margin-bottom: 6px; }
-    .cv-banner--room .cv-banner__heading.cv-room-title, .cv-banner--room .cv-banner__box > :has(> .cv-room-title) { position: static; display: flex; flex-direction: column; align-self: stretch; }
+    .cv-room-title--a, .cv-room-title--b { font-size: calc(clamp(56px, 17vw, 120px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); }
+    .cv-room-title--a { max-width: 92%; }
+    .cv-room-title--b { position: static; align-self: flex-end; max-width: 92%; margin-bottom: 6px; }
   }
   .cv-banner__ithumb { width: 52px; height: 52px; border-radius: calc(var(--cv-radius, 16px) * 0.55); }
   .cv-banner__iprice { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }

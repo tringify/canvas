@@ -104,7 +104,7 @@
     {%- endunless -%}
     <div class="cv-banner__content">
       <div class="cv-banner__box">
-        {%- for b in settings.blocks -%}
+        {%- assign cv_rh = 0 -%}{%- for b in settings.blocks -%}
           {%- if b.disabled -%}{%- continue -%}{%- endif -%}
           {%- case b.type -%}
             {%- when 'eyebrow' -%}
@@ -112,14 +112,10 @@
             {%- when 'heading' -%}
               {%- if b.settings.heading != blank -%}
                 {{ b._editor_block_open }}
-                {%- if cv_style == 'room' -%}
-                  {%- comment -%} Room: the headline breaks in two, the first half high on the left, the rest low on the right, across the photo. {%- endcomment -%}
-                  {%- assign cv_w = b.settings.heading | split: ' ' -%}
-                  {%- assign cv_half = cv_w.size | plus: 1 | divided_by: 2 -%}
-                  <h2 dir="auto" class="cv-h1 cv-banner__heading cv-room-title" data-tf-field="heading">
-                    <span class="cv-room-title__a">{%- for w in cv_w limit: cv_half -%}{{ w }}{% unless forloop.last %}{{ ' ' }}{% endunless %}{%- endfor -%}</span>
-                    {%- if cv_w.size > 1 -%}{{ ' ' }}<span class="cv-room-title__b">{%- for w in cv_w offset: cv_half -%}{{ w }}{% unless forloop.last %}{{ ' ' }}{% endunless %}{%- endfor -%}</span>{%- endif -%}
-                  </h2>
+                {%- if cv_style == 'room' and cv_rh < 2 -%}
+                  {%- comment -%} Room: the first Heading block sits high on the left, the second low on the right, across the photo. {%- endcomment -%}
+                  {%- assign cv_rh = cv_rh | plus: 1 -%}
+                  <h2 dir="auto" class="cv-h1 cv-banner__heading cv-room-title cv-room-title--{% if cv_rh == 1 %}a{% else %}b{% endif %}" data-tf-field="heading">{{ b.settings.heading }}</h2>
                 {%- else -%}
                   <h2 dir="auto" class="cv-h1 cv-banner__heading" data-tf-field="heading">{{ b.settings.heading }}</h2>
                 {%- endif -%}

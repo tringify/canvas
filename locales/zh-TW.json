@@ -855,5 +855,7 @@
   "chat.unread": "新訊息",
   "chat.view_product": "查看商品",
   "chat.you": "你",
-  "sections.live_chat.button_label": "與我們聊天"
+  "sections.live_chat.button_label": "與我們聊天",
+  "sections.image_banner.room_heading_a": "為每一天",
+  "sections.image_banner.room_heading_b": "而生"
 }

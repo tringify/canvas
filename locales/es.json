@@ -855,5 +855,7 @@
   "chat.unread": "Mensajes nuevos",
   "chat.view_product": "Ver producto",
   "chat.you": "Tú",
-  "sections.live_chat.button_label": "Chatea con nosotros"
+  "sections.live_chat.button_label": "Chatea con nosotros",
+  "sections.image_banner.room_heading_a": "Hecho para",
+  "sections.image_banner.room_heading_b": "cada día"
 }

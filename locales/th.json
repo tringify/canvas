@@ -855,5 +855,7 @@
   "chat.unread": "ข้อความใหม่",
   "chat.view_product": "ดูสินค้า",
   "chat.you": "คุณ",
-  "sections.live_chat.button_label": "แชทกับเรา"
+  "sections.live_chat.button_label": "แชทกับเรา",
+  "sections.image_banner.room_heading_a": "ทำมาเพื่อ",
+  "sections.image_banner.room_heading_b": "ทุกวัน"
 }
