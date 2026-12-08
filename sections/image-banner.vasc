@@ -471,7 +471,7 @@
         </button>
       {%- elsif design_mode and cv_style == 'video' -%}
         {%- comment -%} Editor sample: the same deferred player as an uploaded video. {%- endcomment -%}
-        <video class="cv-banner__video" data-cv-bgvideo data-src="{{ 'reel-1' | placeholder_video }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video class="cv-banner__video" data-cv-bgvideo data-src="{{ 'hero-1' | placeholder_video }}" muted loop playsinline preload="none" aria-hidden="true"></video>
         <button class="cv-banner__vtoggle" type="button" data-cv-bgvideo-toggle aria-pressed="false" hidden>
           <svg class="cv-icon cv-banner__vpause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
           <svg class="cv-icon cv-banner__vplay" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>

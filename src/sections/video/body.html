@@ -12,7 +12,7 @@
 {%- comment -%} The play button is named after the first heading block. {%- endcomment -%}
 {%- assign cv_vh = '' -%}{%- assign cv_nb = 0 -%}
 {%- for b in settings.blocks -%}{%- unless b.disabled -%}{%- assign cv_nb = cv_nb | plus: 1 -%}{%- if cv_vh == blank and b.type == 'theme:heading' -%}{%- assign cv_vh = b.settings.heading -%}{%- endif -%}{%- endunless -%}{%- endfor -%}
-{%- if cv_src == blank -%}{%- capture cv_src -%}{{ 'reel-2' | placeholder_video }}{%- endcapture -%}{%- endif -%}
+{%- if cv_src == blank -%}{%- if cv_layout == 'wide' -%}{%- assign cv_phv = 'hero-2' -%}{%- else -%}{%- assign cv_phv = 'reel-2' -%}{%- endif -%}{%- capture cv_src -%}{{ cv_phv | placeholder_video }}{%- endcapture -%}{%- endif -%}
 <section class="cv cv-section cv-video cv-video--{{ cv_layout }}{% if settings.media_position == 'right' %} cv-video--right{% endif %}{% if theme.settings.card_style == 'editorial' %} cv-video--lines{% endif %} tf-scheme-{{ settings.color_scheme }}" data-cv-video style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap{% if settings.full_width and cv_layout == 'wide' %} cv-video--full{% endif %}">
     <div class="cv-video__grid">
