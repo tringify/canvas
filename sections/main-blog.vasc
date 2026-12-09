@@ -279,7 +279,7 @@
               {%- if post.featured_image.url -%}<img src="{{ post.featured_image.url | image_url: width: 640 }}" srcset="{{ post.featured_image.url | image_srcset: max: 1080 }}" sizes="(min-width: 750px) 33vw, 100vw" alt="" {{ post.featured_image.url | image_loading }}>{%- else -%}{{ cv_fb | placeholder_svg }}{%- endif -%}
             </a>
             {%- endif -%}
-            <p class="cv-post__meta cv-muted cv-meta">{% if post.published_at_iso != blank %}<span>{{ post.published_at_iso | date: 'medium' }}</span>{% endif %}{% if post.author_name != blank %}<span>{{ post.author_name }}</span>{% endif %}{% assign cv_cc = post.comment_count | default: 0 %}{% if cv_cc > 0 %}<span>{{ 'blog.comments_count' | t: count: post.comment_count }}</span>{% endif %}</p>
+            <p class="cv-post__meta cv-muted cv-meta">{% if post.published_at != blank %}<span>{{ post.published_at_display }}</span>{% endif %}{% if post.author_name != blank %}<span>{{ post.author_name }}</span>{% endif %}{% assign cv_cc = post.comment_count | default: 0 %}{% if cv_cc > 0 %}<span>{{ 'blog.comments_count' | t: count: post.comment_count }}</span>{% endif %}</p>
             <h2 class="cv-h3 cv-post__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
             {%- if post.excerpt != blank -%}<p class="cv-post__excerpt cv-muted">{{ post.excerpt | truncate: 180 }}</p>{%- endif -%}
           </article>

@@ -45,7 +45,7 @@
             <div class="cv-rv__head">
               <span class="cv-rv__avatar" aria-hidden="true">{{ r.reviewer_name | default: '?' | slice: 0 | upcase }}</span>
               <div class="cv-rv__who"><p class="cv-rv__by">{{ r.reviewer_name }}{% if r.verification_source == 'order' %} <span class="cv-rv__verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ 'reviews.verified' | t }}</span>{% elsif r.verification_source == 'import' %} <span class="cv-rv__verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{{ 'reviews.verified_imported' | t }}</span>{% endif %}</p>
-                <p class="cv-rv__meta"><span class="cv-stars" style="--cv-rating: {{ r.rating | times: 20 }}%" role="img" aria-label="{{ 'reviews.stars' | t: rating: r.rating }}"></span><time class="cv-muted cv-rv__date" datetime="{{ r.created_at_iso }}">{{ r.created_at }}</time></p></div>
+                <p class="cv-rv__meta"><span class="cv-stars" style="--cv-rating: {{ r.rating | times: 20 }}%" role="img" aria-label="{{ 'reviews.stars' | t: rating: r.rating }}"></span><time class="cv-muted cv-rv__date" datetime="{{ r.created_at }}">{{ r.created_at_display }}</time></p></div>
             </div>
             {%- if r.title != blank -%}<h3 class="cv-h4">{{ r.title }}</h3>{%- endif -%}
             <p class="cv-rv__body">{{ r.content }}</p>
@@ -53,7 +53,7 @@
               <div class="cv-rv__photos">{%- for img in r.images -%}<a class="cv-media" href="{{ img.url }}" target="_blank" rel="noopener"><img src="{{ img.url | image_url: width: 176 }}" alt="{{ 'reviews.photo_alt' | t: n: forloop.index, name: r.reviewer_name }}" loading="lazy" width="88" height="88"></a>{%- endfor -%}</div>
             {%- endif -%}
             {%- if r.store_response.content != blank -%}
-              <div class="cv-rv__reply"><p class="cv-rv__reply-by">{{ 'reviews.store_reply' | t: store: shop.name }}{%- if r.store_response.created_at != blank -%}<span class="cv-muted cv-rv__date">{%- if r.store_response.created_at_iso -%}<time datetime="{{ r.store_response.created_at_iso }}">{{ r.store_response.created_at }}</time>{%- else -%}{{ r.store_response.created_at }}{%- endif -%}</span>{%- endif -%}</p><p class="cv-rv__body">{{ r.store_response.content }}</p></div>
+              <div class="cv-rv__reply"><p class="cv-rv__reply-by">{{ 'reviews.store_reply' | t: store: shop.name }}{%- if r.store_response.created_at != blank -%}<span class="cv-muted cv-rv__date">{%- if r.store_response.created_at -%}<time datetime="{{ r.store_response.created_at }}">{{ r.store_response.created_at_display }}</time>{%- else -%}{{ r.store_response.created_at_display }}{%- endif -%}</span>{%- endif -%}</p><p class="cv-rv__body">{{ r.store_response.content }}</p></div>
             {%- endif -%}
             <div class="cv-rv__votes" data-cv-vote="{{ r.id }}" hidden>
               <span class="cv-muted">{{ 'reviews.helpful' | t }}</span>

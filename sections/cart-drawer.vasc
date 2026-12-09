@@ -993,7 +993,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
               <p class="cv-offer__note">
                 {%- if c.formatted_min_subtotal -%}{{ 'cart.offer_min_order' | t: amount: c.formatted_min_subtotal }}{%- endif -%}
                 {%- if c.formatted_min_subtotal and c.ends_at %} · {% endif -%}
-                {%- if c.ends_at -%}{%- assign cv_end = c.ends_at | date: 'medium' -%}{{ 'cart.offer_valid_till' | t: date: cv_end }}{%- endif -%}
+                {%- if c.ends_at -%}{%- assign cv_end = c.ends_at_display -%}{{ 'cart.offer_valid_till' | t: date: cv_end }}{%- endif -%}
               </p>
             {%- endif -%}
           </div>

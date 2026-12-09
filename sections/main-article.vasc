@@ -245,7 +245,7 @@
     <header class="cv-ar__head">
       {%- if post.categories.size > 0 -%}<p class="cv-eyebrow">{%- for c in post.categories -%}<a href="{{ c.url }}">{{ c.name }}</a>{% unless forloop.last %}, {% endunless %}{%- endfor -%}</p>{%- endif -%}
       <h1 class="cv-h1">{{ post.title }}</h1>
-      <p class="cv-muted cv-meta">{% if post.published_at_iso != blank %}<span>{{ post.published_at_iso | date: 'long' }}</span>{% endif %}{% if post.author_name != blank %}<span>{{ post.author_name }}</span>{% endif %}</p>
+      <p class="cv-muted cv-meta">{% if post.published_at != blank %}<span>{{ post.published_at_display }}</span>{% endif %}{% if post.author_name != blank %}<span>{{ post.author_name }}</span>{% endif %}</p>
     </header>
     {%- if post.featured_image.url and settings.show_image -%}
       <div class="cv-ar__image cv-media"><img src="{{ post.featured_image.url | image_url: width: 1440 }}" srcset="{{ post.featured_image.url | image_srcset: max: 2048 }}" sizes="(min-width: 990px) 900px, 100vw" alt="" {{ post.featured_image.url | image_loading }}></div>
@@ -268,7 +268,7 @@
     <section class="cv-ar__comments" id="comments">
       <h2 class="cv-h3">{{ 'blog.comments_count' | t: count: post.comments_total }}</h2>
       {%- for cm in post.comments -%}
-        <div class="cv-ar__comment"><p class="cv-ar__cby">{{ cm.author_name }} <span class="cv-muted">· {% if cm.created_at_iso != blank %}{{ cm.created_at_iso | date: 'medium' }}{% endif %}</span></p><p>{{ cm.content }}</p></div>
+        <div class="cv-ar__comment"><p class="cv-ar__cby">{{ cm.author_name }} <span class="cv-muted">· {% if cm.created_at != blank %}{{ cm.created_at_display }}{% endif %}</span></p><p>{{ cm.content }}</p></div>
       {%- endfor -%}
       {%- if post.comments_pagination.total_pages > 1 -%}
       <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}">
