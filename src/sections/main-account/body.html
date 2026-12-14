@@ -301,7 +301,7 @@
             <thead><tr><th scope="col">{{ 'account.col_order' | t }}</th><th scope="col">{{ 'account.filter_status' | t }}</th><th scope="col">{{ 'account.filter_payment' | t }}</th><th scope="col">{{ 'account.state_shipping' | t }}</th><th scope="col" class="is-num">{{ 'cart.total' | t }}</th></tr></thead>
             <tbody>
             {%- for ord in customer.orders.items -%}
-              <tr>
+              <tr data-cv-orow>
                 <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><strong>{{ ord.order_number }}</strong><span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at_display }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
                 <td data-label="{{ 'account.filter_status' | t }}"><span>{{ ord.status_label.name }}</span>{%- assign cv_ak = '' -%}{%- assign cv_rc = ord.reship_count | default: 0 -%}{%- if ord.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}{%- elsif ord.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}{%- elsif ord.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}{%- elsif ord.return_status != blank and ord.return_status != 'cancelled' -%}{%- if ord.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: ord.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: ord.return_status -%}{%- endif -%}{%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</td>
                 <td data-label="{{ 'account.filter_payment' | t }}"><span>{{ ord.financial_status_display }}</span></td>
@@ -1274,4 +1274,12 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     }
   });
 })();
+</script>
+<script>
+document.addEventListener("click", function (e) {
+  var r = e.target.closest && e.target.closest("[data-cv-orow]"); if (!r || e.target.closest("a, button, input, summary")) return;
+  var a = r.querySelector("a.cv-ac__olink"); if (!a) return;
+  if (e.metaKey || e.ctrlKey) { window.open(a.href, "_blank"); return; }
+  window.location.href = a.href;
+});
 </script>

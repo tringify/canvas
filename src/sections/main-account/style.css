@@ -208,10 +208,9 @@
   .cv-ac__otable :is(th, td):first-child, .cv-ac__ltable :is(th, td):first-child { padding-inline-start: 0; }
   .cv-ac__otable :is(th, td):last-child, .cv-ac__ltable :is(th, td):last-child { padding-inline-end: 0; }
   .cv-ac__otable .is-num, .cv-ac__ltable .is-num { text-align: end; white-space: nowrap; }
-  .cv-ac__otable tbody tr { position: relative; }
+  .cv-ac__otable tbody tr { cursor: pointer; }
   .cv-ac__otable tbody tr:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
   .cv-ac__olink { display: grid; gap: 2px; color: var(--text); text-decoration: none; }
-  .cv-ac__olink::after { content: ""; position: absolute; inset: 0; }
   .cv-ac__olink span { font-size: 13px; }
   .cv-ac__otable td > span:first-child { display: block; }
   .cv-ac__after { display: inline-block; margin-top: 4px; padding: 1px 8px; font-size: 12px; border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }

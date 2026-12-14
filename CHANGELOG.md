@@ -4,6 +4,7 @@ All notable changes to Canvas are listed here. Canvas follows [semantic versioni
 
 ## 1.30.7 (2026-12-14)
 
+- In Safari, clicking an order in the account opens that order, not the last one in the list.
 - Order pages show separate Return items and Exchange items buttons, each only when the store offers it. Cancel order says where the money goes.
 - The cart recommendations block keeps the form token where the platform fills it for each visitor.
 
