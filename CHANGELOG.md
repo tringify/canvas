@@ -2,6 +2,11 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.7 (2026-12-14)
+
+- Order pages show separate Return items and Exchange items buttons, each only when the store offers it. Cancel order says where the money goes.
+- The cart recommendations block keeps the form token where the platform fills it for each visitor.
+
 ## 1.30.6 (2026-12-14)
 
 - Product, cart and recommendation sections keep the form token where the platform fills it for each visitor, so these pages can be served from cache and load faster.

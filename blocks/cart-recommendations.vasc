@@ -10,7 +10,7 @@
   {%- unless cv_in_cart contains cv_key -%}{%- assign cv_shown = cv_shown | plus: 1 -%}{%- endunless -%}
 {%- endfor -%}
 {%- if cv_shown > 0 -%}
-<div class="cv-crec" data-cv-rec="recently_viewed" data-csrf="{{ csrf_token }}">
+<div class="cv-crec" data-cv-rec="recently_viewed" data-tf-csrf="{{ csrf_token }}">
   {%- if settings.heading != blank -%}<p dir="auto" class="cv-crec__title" data-tf-field="heading">{{ settings.heading }}</p>{%- endif -%}
   <ul class="cv-crec__list" role="list">
     {%- assign cv_n = 0 -%}

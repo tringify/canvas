@@ -275,3 +275,5 @@
   .cv-ac__marks dt { color: var(--text-muted); }
   .cv-ac__events { margin-top: 10px; }
   .cv-ac__events li span { display: block; font-size: 12px; }
+
+  .cv-ac__cnote { margin: 8px 0 0; font-size: 13px; }

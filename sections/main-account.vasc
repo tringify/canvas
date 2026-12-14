@@ -493,6 +493,8 @@
   .cv-ac__marks dt { color: var(--text-muted); }
   .cv-ac__events { margin-top: 10px; }
   .cv-ac__events li span { display: block; font-size: 12px; }
+
+  .cv-ac__cnote { margin: 8px 0 0; font-size: 13px; }
 </style>
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 <section data-cv-notice-host data-tf-refresh="main-account" data-tf-soft-nav="main-account" data-tf-soft-nav-scroll="keep" class="cv cv-section cv-ac tf-scheme-{{ settings.color_scheme }}">
@@ -581,7 +583,7 @@
           {%- if o.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}
           {%- elsif o.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}
           {%- elsif o.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}
-          {%- elsif o.return_status != blank and o.return_status != 'cancelled' -%}{%- if o.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: o.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: o.return_status -%}{%- endif -%}
+          {%- elsif o.exchange_status != blank and o.exchange_status != 'cancelled' -%}{%- assign cv_ak = 'account.as_exchange_' | append: o.exchange_status -%}{%- elsif o.return_status != blank and o.return_status != 'cancelled' -%}{%- assign cv_ak = 'account.as_return_' | append: o.return_status -%}
           {%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}
           <dl class="cv-ac__states">
             <div><dt>{{ 'account.filter_status' | t }}</dt><dd>{{ o.status_name }}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</dd></div>
@@ -590,14 +592,16 @@
           </dl>
         </div>
         {%- comment -%} The order's own actions, each only when the platform gives its address. {%- endcomment -%}
-        {%- assign cv_rt = false -%}{%- if o.allow_returns_portal and o.returns_url != blank -%}{%- assign cv_rt = true -%}{%- endif -%}
+        {%- assign cv_rt = false -%}{%- if o.allow_returns_portal and o.returns_url != blank -%}{%- assign cv_rt = true -%}{%- endif -%}{%- assign cv_ex = false -%}{%- if o.allow_exchanges_portal and o.exchanges_url != blank -%}{%- assign cv_ex = true -%}{%- endif -%}
         <div class="cv-ac__acts">
           {%- if o.delivery_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.delivery_url }}">{{ 'account.fix_delivery' | t }}</a>{%- endif -%}
           {%- if o.undelivered_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.undelivered_url }}">{{ 'account.undelivered_parcel' | t }}</a>{%- endif -%}
           {%- if o.returned_shipment_url != blank -%}<a class="cv-btn cv-btn--sm" href="{{ o.returned_shipment_url }}">{{ 'account.returned_parcel' | t }}</a>{%- endif -%}
-          {%- if cv_rt -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.returns_url }}">{%- if o.return_status != blank and o.return_status != 'cancelled' -%}{%- if o.return_kind == 'exchange' -%}{{ 'account.view_exchange' | t }}{%- else -%}{{ 'account.view_return' | t }}{%- endif -%}{%- else -%}{{ 'account.request_return' | t }}{%- endif -%}</a>{%- endif -%}
+          {%- if cv_rt -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.returns_url }}">{%- if o.return_status != blank and o.return_status != 'cancelled' -%}{{ 'account.view_return' | t }}{%- else -%}{{ 'account.request_return' | t }}{%- endif -%}</a>{%- endif -%}
+          {%- if cv_ex -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.exchanges_url }}">{%- if o.exchange_status != blank and o.exchange_status != 'cancelled' -%}{{ 'account.view_exchange' | t }}{%- else -%}{{ 'account.request_exchange' | t }}{%- endif -%}</a>{%- endif -%}
           {%- if o.cancel_url != blank -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ o.cancel_url }}">{{ 'account.cancel_order' | t }}</a>{%- endif -%}
         </div>
+        {%- if o.cancel_url != blank and o.cancel_refund_note != blank -%}<p class="cv-muted cv-ac__cnote">{{ o.cancel_refund_note }}</p>{%- endif -%}
         {%- if cv_rt and o.return_shipping_mode != blank -%}<p class="cv-muted cv-ac__howback">{{ 'account.return_mode_' | append: o.return_shipping_mode | t }}</p>{%- endif -%}
         {%- comment -%} Get help with this order: opens a help request (case) about it, or adds to the open one, through the Shopper API. {%- endcomment -%}
         <details class="cv-case-help">
