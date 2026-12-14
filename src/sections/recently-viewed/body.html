@@ -1,7 +1,7 @@
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- assign cv_list = recently_viewed.items -%}
 {%- if cv_list.size > 0 or design_mode -%}
-<section class="cv cv-section cv-recs tf-scheme-{{ settings.color_scheme }}" data-cv-rec="recently_viewed" data-csrf="{{ csrf_token }}">
+<section class="cv cv-section cv-recs tf-scheme-{{ settings.color_scheme }}" data-cv-rec="recently_viewed" data-tf-csrf="{{ csrf_token }}">
   {%- if design_mode and cv_list.size == 0 -%}{%- endif -%}
   <div class="cv-wrap">
     {%- if settings.heading != blank -%}<div class="cv-head"><h2 dir="auto" class="cv-h2" data-tf-field="heading">{{ settings.heading }}</h2></div>{%- endif -%}
@@ -404,7 +404,7 @@
     var pid = card && card.getAttribute("data-product-id"), vid = card && card.getAttribute("data-variant-id");
     if (!sec || !/^[1-9][0-9]*$/.test(pid || "")) return;
     var fd = new FormData();
-    fd.append("_csrf", sec.getAttribute("data-csrf") || "");
+    fd.append("_csrf", sec.getAttribute("data-tf-csrf") || "");
     fd.append("placement", sec.getAttribute("data-cv-rec"));
     fd.append("product_id", pid);
     if (/^[1-9][0-9]*$/.test(vid || "")) fd.append("variant_id", vid);

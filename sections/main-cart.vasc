@@ -1167,7 +1167,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 {%- assign cv_est_cc = '' -%}
 {%- for c in cv_est.countries -%}{%- if c.selected -%}{%- assign cv_est_cc = c.iso_code -%}{%- endif -%}{%- endfor -%}
 {%- if cv_est_cc == blank -%}{%- assign cv_est_cc = cv_est.countries.first.iso_code -%}{%- endif -%}
-<details class="cv-sum__codeform cv-est" data-cv-est{% if cv_where == 'page' %} data-cv-est-auto{% endif %} data-url="{{ cv_est.url }}" data-csrf="{{ csrf_token }}"
+<details class="cv-sum__codeform cv-est" data-cv-est{% if cv_where == 'page' %} data-cv-est-auto{% endif %} data-url="{{ cv_est.url }}" data-tf-csrf="{{ csrf_token }}"
   data-lookup-url="{{ cv_est.postal_lookup.url }}" data-lookup="{{ cv_est.postal_lookup.countries | join: ',' }}"
   data-t-shipping="{{ 'cart.estimate_shipping' | t | escape }}" data-t-free="{{ 'cart.estimate_free' | t | escape }}"
   data-t-tax="{{ 'cart.estimate_tax' | t | escape }}" data-t-tax-included="{{ 'cart.estimate_tax_included' | t | escape }}"
@@ -1374,7 +1374,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     body.forEach(function (v, k) { addr[k] = v; });
     keep(addr);
     fetch(root.getAttribute("data-url"), { method: "POST", body: body, credentials: "same-origin",
-      headers: { "Accept": "application/json", "X-CSRF-Token": root.getAttribute("data-csrf") || "" } })
+      headers: { "Accept": "application/json", "X-CSRF-Token": root.getAttribute("data-tf-csrf") || "" } })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         if (j && j.success && j.estimate) { root.querySelectorAll("[aria-invalid]").forEach(function (i) { i.removeAttribute("aria-invalid"); }); render(root, j.estimate); }

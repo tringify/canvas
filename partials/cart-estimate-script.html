@@ -60,7 +60,7 @@
     body.forEach(function (v, k) { addr[k] = v; });
     keep(addr);
     fetch(root.getAttribute("data-url"), { method: "POST", body: body, credentials: "same-origin",
-      headers: { "Accept": "application/json", "X-CSRF-Token": root.getAttribute("data-csrf") || "" } })
+      headers: { "Accept": "application/json", "X-CSRF-Token": root.getAttribute("data-tf-csrf") || "" } })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         if (j && j.success && j.estimate) { root.querySelectorAll("[aria-invalid]").forEach(function (i) { i.removeAttribute("aria-invalid"); }); render(root, j.estimate); }

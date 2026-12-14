@@ -2,6 +2,10 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.6 (2026-12-14)
+
+- Product, cart and recommendation sections keep the form token where the platform fills it for each visitor, so these pages can be served from cache and load faster.
+
 ## 1.30.5 (2026-12-14)
 
 - Saved hearts on product cards and product pages are marked for each shopper as the page loads, so the same page serves every shopper and stays fast.
