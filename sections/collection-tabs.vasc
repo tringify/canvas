@@ -506,10 +506,9 @@
         {% endform %}
       {%- endif -%}
     {%- elsif customer_settings.wishlist_enabled and theme.settings.card_wishlist != false -%}
-      {%- assign cv_wsaved = cv_p.session_state.wishlist.direct_saved -%}
       {% form 'wishlist_toggle', class: 'cv-card__wishform' %}
         <input type="hidden" name="product_id" value="{{ cv_p.id }}">
-        <button class="cv-card__wish" type="submit" data-cv-wish aria-pressed="{% if cv_wsaved %}true{% else %}false{% endif %}" aria-label="{{ 'products.wishlist_add' | t }}: {{ cv_p.title }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        <button class="cv-card__wish" type="submit" data-cv-wish data-tf-saved="product:{{ cv_p.id }}" aria-pressed="false" aria-label="{{ 'products.wishlist_add' | t }}: {{ cv_p.title }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
       {% endform %}
     {%- endif -%}
     {%- comment -%} Inline option picker (theme setting, off by default): a product with several variants shows its options under the price, and quick add adds the chosen variant. {%- endcomment -%}

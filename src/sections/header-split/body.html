@@ -1214,10 +1214,7 @@
     document.querySelectorAll("[data-cv-wish]").forEach(function (b) {
       var f = b.closest("form");
       if (f !== form && (!key || wishKey(f) !== key)) return;
-      b.setAttribute("aria-pressed", saved ? "true" : "false");
-      var label = b.querySelector("[data-cv-wish-label]");
-      var text = b.getAttribute(saved ? "data-label-saved" : "data-label-add");
-      if (label && text) label.textContent = text;
+      b.setAttribute("aria-pressed", saved ? "true" : "false"); b.setAttribute("data-tf-is-saved", saved ? "true" : "false");
     });
     if (saved && d.action !== "wishlist_remove") wishToast();
   });

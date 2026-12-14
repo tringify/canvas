@@ -714,6 +714,9 @@
 /* /partial:phone */
 
   .cv-pdp__low { margin: 4px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }
+
+  /* The platform marks the heart saved for each shopper; both labels are printed and the state picks one. */
+  .cv-pdp__wishbtn[aria-pressed="true"] .cv-pdp__wish-add, .cv-pdp__wishbtn:not([aria-pressed="true"]) .cv-pdp__wish-saved { display: none; }
 </style>
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- assign cv_sel = product.selected_variant -%}
@@ -1566,10 +1569,9 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                 {% form 'wishlist_toggle', class: 'cv-pdp__wish' %}
                   <input type="hidden" name="product_id" value="{{ product.id }}">
                   {%- if cv_sel -%}<input type="hidden" name="variant_id" value="{{ cv_sel.id }}">{%- endif -%}
-                  {%- if cv_sel -%}{%- assign cv_saved = cv_sel.session_state.wishlist.direct_saved -%}{%- else -%}{%- assign cv_saved = product.session_state.wishlist.direct_saved -%}{%- endif -%}
-                  <button class="cv-btn cv-btn--link cv-pdp__wishbtn" type="submit" data-cv-wish data-label-add="{{ 'products.wishlist_add' | t }}" data-label-saved="{{ 'products.wishlist_saved' | t }}" aria-pressed="{% if cv_saved %}true{% else %}false{% endif %}">
+                  <button class="cv-btn cv-btn--link cv-pdp__wishbtn" type="submit" data-cv-wish data-tf-saved="product:{{ product.id }}" aria-pressed="false">
                     <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-<span data-cv-wish-label>{%- if cv_saved -%}{{ 'products.wishlist_saved' | t }}{%- else -%}{{ 'products.wishlist_add' | t }}{%- endif -%}</span>
+<span class="cv-pdp__wish-add">{{ 'products.wishlist_add' | t }}</span><span class="cv-pdp__wish-saved">{{ 'products.wishlist_saved' | t }}</span>
                   </button>
                 {% endform %}
               {%- endif -%}
@@ -1752,8 +1754,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {% form 'wishlist_toggle', class: 'cv-satc__wish' %}
               <input type="hidden" name="product_id" value="{{ product.id }}">
               {%- if cv_sel -%}<input type="hidden" name="variant_id" value="{{ cv_sel.id }}">{%- endif -%}
-              {%- if cv_sel -%}{%- assign cv_saved = cv_sel.session_state.wishlist.direct_saved -%}{%- else -%}{%- assign cv_saved = product.session_state.wishlist.direct_saved -%}{%- endif -%}
-              <button class="cv-satc__wishbtn" type="submit" data-cv-wish aria-pressed="{% if cv_saved %}true{% else %}false{% endif %}" aria-label="{{ 'products.wishlist_add' | t }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+              <button class="cv-satc__wishbtn" type="submit" data-cv-wish data-tf-saved="product:{{ product.id }}" aria-pressed="false" aria-label="{{ 'products.wishlist_add' | t }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
             {% endform %}
           {%- endif -%}
           {%- if cv_can_buy -%}

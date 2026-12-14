@@ -2,6 +2,10 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.5 (2026-12-14)
+
+- Saved hearts on product cards and product pages are marked for each shopper as the page loads, so the same page serves every shopper and stays fast.
+
 ## 1.20.4 (2026-11-28)
 
 - Order pages no longer show a Return items button.

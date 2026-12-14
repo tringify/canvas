@@ -496,3 +496,6 @@
 /* /partial:phone */
 
   .cv-pdp__low { margin: 4px 0 0; font-size: 13.5px; overflow-wrap: anywhere; }
+
+  /* The platform marks the heart saved for each shopper; both labels are printed and the state picks one. */
+  .cv-pdp__wishbtn[aria-pressed="true"] .cv-pdp__wish-add, .cv-pdp__wishbtn:not([aria-pressed="true"]) .cv-pdp__wish-saved { display: none; }
