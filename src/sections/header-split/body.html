@@ -222,7 +222,9 @@
             <a class="cv-hd__icon cv-hd__cart" href="{{ routes.cart_url }}" data-cv-cart-link data-cart-type="{{ theme.settings.cart_type }}">
               <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
               <span class="cv-sr">{{ 'header.cart' | t }}</span>
-              <span data-tf-refresh="{{ cv_refresh }}">{% if cart.item_count > 0 %}<span class="cv-hd__count" aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}">{% if cart.item_count > 99 %}99+{% else %}{{ cart.item_count }}{% endif %}</span>{% endif %}</span>
+              {%- comment -%} The bag count is a marker for the whole bag: the platform fills it for each shopper before the page shows, cached
+                   pages included, and after every change to the bag. It hides itself at zero. {%- endcomment -%}
+              <span class="cv-hd__count cv-hd__count--bag" data-tf-bag-text="bag" data-tf-bag-quantity="{{ cart.item_count }}" data-tf-one="{count}" data-tf-other="{count}" aria-hidden="true">{{ cart.item_count }}</span><span class="cv-sr" data-tf-bag-text="bag" data-tf-one="{{ 'header.cart_count.one' | t: count: '{count}' }}" data-tf-other="{{ 'header.cart_count.other' | t: count: '{count}' }}">{{ 'header.cart_count' | t: count: cart.item_count }}</span>
             </a>
             {{ b._editor_block_close }}
           {%- when 'localization' -%}
@@ -912,6 +914,10 @@
 {%- comment -%}/partial:suggest-script{%- endcomment -%}
 <script>
 (function () {
+  // On a cached page the shopper's own header is put in a moment after the page shows: bind it too.
+  if (!window.__cvHdLate) { window.__cvHdLate = true; document.addEventListener("tf:section-rendered", function (e) { if (e.detail && e.detail.cause === "late" && window.__cvHdBind) window.__cvHdBind(); }); }
+  window.__cvHdBind = bind; bind();
+  function bind() {
   // The editor preview swaps the page body and runs this again: bind each new header once, and register
   // page-wide listeners only on the first run (they look up the current header when they fire).
   var root = document.querySelector("[data-cv-header]");
@@ -1324,6 +1330,7 @@
   }
   // Predictive search (partials/suggest-script.html, shared with the search page).
   window.cvSuggest(root.querySelector("[data-cv-suggest-input]"), root.querySelector("[data-cv-suggest]"));
+  }
 })();
 </script>
 {%- comment -%}partial:loc-script{%- endcomment -%}

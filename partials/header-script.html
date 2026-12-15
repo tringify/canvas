@@ -36,6 +36,10 @@
 {%- comment -%}/partial:suggest-script{%- endcomment -%}
 <script>
 (function () {
+  // On a cached page the shopper's own header is put in a moment after the page shows: bind it too.
+  if (!window.__cvHdLate) { window.__cvHdLate = true; document.addEventListener("tf:section-rendered", function (e) { if (e.detail && e.detail.cause === "late" && window.__cvHdBind) window.__cvHdBind(); }); }
+  window.__cvHdBind = bind; bind();
+  function bind() {
   // The editor preview swaps the page body and runs this again: bind each new header once, and register
   // page-wide listeners only on the first run (they look up the current header when they fire).
   var root = document.querySelector("[data-cv-header]");
@@ -448,6 +452,7 @@
   }
   // Predictive search (partials/suggest-script.html, shared with the search page).
   window.cvSuggest(root.querySelector("[data-cv-suggest-input]"), root.querySelector("[data-cv-suggest]"));
+  }
 })();
 </script>
 {%- comment -%}partial:loc-script{%- endcomment -%}

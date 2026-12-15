@@ -32,6 +32,7 @@
   .cv-hd__icon:hover { background: var(--cv-soft); }
   .cv-hd__icon .cv-icon { width: 22px; height: 22px; }
   .cv-hd__count { position: absolute; top: 5px; inset-inline-end: 3px; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center;
+  .cv-hd__count--bag[data-tf-bag-quantity="0"] { display: none; }
     font-size: 10.5px; font-weight: 600; line-height: 1; color: var(--btn-text); background: var(--btn); border-radius: 999px; box-shadow: 0 0 0 2px var(--bg); }
   .cv-hd__burger { display: none; }
   /* Skip to content: invisible and takes no space until a keyboard user tabs to it (never parked above the page, where an elastic scroll would show it). */

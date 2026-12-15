@@ -214,6 +214,12 @@
   .cv-seg input { position: absolute; opacity: 0; pointer-events: none; }
   .cv-seg label:has(input:checked) { color: var(--btn-text); background: var(--btn); }
   .cv-seg label:has(input:focus-visible) { outline: var(--cv-ring); outline-offset: var(--cv-ring-offset); }
+  /* Every version of the card shares one grid cell, the others laid out invisibly, so it keeps one size for every shopper. */
+  .cv-notify__stack { display: grid; }
+  .cv-notify__stack > * { grid-area: 1 / 1; min-width: 0; }
+  .cv-notify__ghost { display: grid; visibility: hidden; pointer-events: none; }
+  .cv-notify__ghost > * { grid-area: 1 / 1; }
+  .cv-notify__now { align-self: start; }
 /* /partial:notify */
   .cv-pdp__wish { position: relative; justify-self: start; }
   .cv-pdp__wishbtn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-decoration: none; }

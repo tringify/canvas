@@ -432,6 +432,12 @@
   .cv-seg input { position: absolute; opacity: 0; pointer-events: none; }
   .cv-seg label:has(input:checked) { color: var(--btn-text); background: var(--btn); }
   .cv-seg label:has(input:focus-visible) { outline: var(--cv-ring); outline-offset: var(--cv-ring-offset); }
+  /* Every version of the card shares one grid cell, the others laid out invisibly, so it keeps one size for every shopper. */
+  .cv-notify__stack { display: grid; }
+  .cv-notify__stack > * { grid-area: 1 / 1; min-width: 0; }
+  .cv-notify__ghost { display: grid; visibility: hidden; pointer-events: none; }
+  .cv-notify__ghost > * { grid-area: 1 / 1; }
+  .cv-notify__now { align-self: start; }
 /* /partial:notify */
   .cv-pdp__wish { position: relative; justify-self: start; }
   .cv-pdp__wishbtn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-decoration: none; }
@@ -1444,6 +1450,18 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 <div class="cv-notify" data-cv-notice-host="{{ cv_nf_id }}">
   {%- if cv_nf_head != false -%}<p class="cv-notify__title">{%- if cv_nf_sms -%}{{ 'products.notify_title_any' | t }}{%- else -%}{{ 'products.notify_title' | t }}{%- endif -%}</p>{%- endif -%}
   <p class="cv-notice cv-notice--ok" role="status" data-cv-notice hidden></p>
+  {%- comment -%} On a cached page this card arrives with the shopper's own parts. Every version of it (signed in, a visitor, sign in first)
+       shares one grid cell, the others laid out invisibly, so it is the same size for every shopper and nothing moves when it is put in. {%- endcomment -%}
+  <div class="cv-notify__stack">
+    <div class="cv-notify__ghost" aria-hidden="true">
+      <div class="cv-notify__form"><span class="cv-btn cv-btn--block">{{ 'products.notify_account_button' | t }}</span><p class="cv-notify__note">{{ 'products.notify_account_note' | t }}</p></div>
+      <div class="cv-notify__form">
+        {%- if cv_nf_sms -%}<div class="cv-notify__by"><div class="cv-seg"><label><input type="radio" disabled tabindex="-1"> {{ 'forms.email' | t }}</label><label><input type="radio" disabled tabindex="-1"> {{ 'products.notify_sms' | t }}</label></div></div>{%- endif -%}
+        <div class="cv-notify__row"><input class="cv-input" disabled tabindex="-1"><span class="cv-btn">{{ 'products.notify_button' | t }}</span></div>
+      </div>
+      <p class="cv-notify__note">{{ 'products.notify_login' | t }} <span class="cv-tbtn">{{ 'header.sign_in' | t }}</span></p>
+    </div>
+    <div class="cv-notify__now">
   {%- if restock_notifications.login_required and customer.logged_in != true -%}
     <p class="cv-notify__note">{{ 'products.notify_login' | t }} <a class="cv-tbtn" href="{{ routes.login_url }}">{{ 'header.sign_in' | t }}</a></p>
   {%- else -%}
@@ -1522,6 +1540,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       {%- endif -%}
     {% endform %}
   {%- endif -%}
+    </div>
+  </div>
 </div>
 {%- endif -%}
 {%- comment -%}/partial:notify-me{%- endcomment -%}

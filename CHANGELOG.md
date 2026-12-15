@@ -2,6 +2,12 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.8 (2026-12-15)
+
+- The cart count in the header is right from the moment the page shows, on every page.
+- The back-in-stock card keeps the same size for every shopper, so the product page does not move while it finishes loading.
+- The header sets itself up again when the shopper's own header arrives.
+
 ## 1.30.7 (2026-12-14)
 
 - In Safari, clicking an order in the account opens that order, not the last one in the list.
