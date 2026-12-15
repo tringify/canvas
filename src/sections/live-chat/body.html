@@ -1,10 +1,12 @@
 {%- comment -%} Live Chat. The platform runs the chat (shop.live_chat.script_url defines window.TringifyChat); this block is its design.
-Shown only while the store has Live Chat on. Whether staff are online is read live in the browser, never printed into the page (pages are cached). {%- endcomment -%}
+Shown only while the store has Live Chat on. Whether staff are online is read live in the browser, never printed into the page (pages are cached).
+Two conversations (chat script 2.0): Shop, where only the store's AI Sales Assistant answers (shown first, while it is on), and Help, the store's
+team and the help assistant, which is the shopper's case with the store. Each tab keeps its own messages. {%- endcomment -%}
 {%- comment -%} In the editor it renders even while Live Chat is off, so the merchant can design it; shoppers get it only while it is on. {%- endcomment -%}
 {%- if shop.live_chat.enabled or design_mode -%}
 {%- assign cv_ch_label = settings.button_label | strip -%}{%- if cv_ch_label == blank -%}{%- assign cv_ch_label = 'chat.open' | t -%}{%- endif -%}
 {%- assign cv_ch_title = settings.panel_title | strip -%}{%- if cv_ch_title == blank -%}{%- assign cv_ch_title = shop.name -%}{%- endif -%}
-<div class="cv cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" style="--cv-chat-edge: {{ settings.edge_distance | default: 16 }}px" data-cv-chat data-store="{{ shop.name | escape }}">
+<div class="hl cv-chat cv-chat--{{ settings.position | default: 'end' }} cv-chat--btn-{{ settings.button_style | default: 'auto' }} tf-scheme-{{ settings.color_scheme }}" style="--cv-chat-edge: {{ settings.edge_distance | default: 16 }}px" data-cv-chat data-store="{{ shop.name | escape }}">
   <button class="cv-btn cv-chat__fab" type="button" data-cv-chat-open aria-expanded="false" aria-controls="cv-chat-panel" aria-label="{{ cv_ch_label | escape }}">
     {%- case settings.icon -%}
     {%- when 'message' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5z M4 7l8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
@@ -19,13 +21,18 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
       <div class="cv-chat__who">
         <p class="cv-chat__title" id="cv-chat-title" dir="auto">{{ cv_ch_title }}</p>
         <p class="cv-chat__status" data-cv-chat-status aria-live="polite"><i aria-hidden="true"></i><span data-cv-chat-status-text>{{ 'chat.connecting' | t }}</span></p>
-        {%- comment -%} With the team and the AI Sales Assistant both on, the chat opens on the assistant and this switcher moves it to the team. {%- endcomment -%}
-        <div class="cv-chat__modes" role="group" aria-label="{{ 'chat.mode_label' | t }}" data-cv-chat-modes{% unless shop.live_chat.team and shop.live_chat.ai_assistant %} hidden{% endunless %}><button type="button" data-cv-chat-mode="ai" aria-pressed="{% if shop.live_chat.ai_assistant %}true{% else %}false{% endif %}">{{ 'chat.mode_ai' | t }}</button><button type="button" data-cv-chat-mode="team" aria-pressed="{% if shop.live_chat.ai_assistant %}false{% else %}true{% endif %}">{{ 'chat.mode_team' | t }}</button></div>
+        {%- comment -%} Shop and Help: two separate conversations. Without the assistant there is only Help, and no tabs. {%- endcomment -%}
+        <div class="cv-chat__modes" role="group" aria-label="{{ 'chat.tabs_label' | t }}" data-cv-chat-tabs{% unless shop.live_chat.ai_assistant %} hidden{% endunless %}><button type="button" data-cv-chat-tab="shop" aria-pressed="true">{{ 'chat.tab_shop' | t }}<span class="cv-chat__tab-dot" data-cv-chat-tab-new hidden></span></button><button type="button" data-cv-chat-tab="help" aria-pressed="false">{{ 'chat.tab_help' | t }}<span class="cv-chat__tab-dot" data-cv-chat-tab-new hidden></span></button></div>
         <p class="cv-chat__case" data-cv-chat-case hidden></p>
       </div>
       <button class="cv-chat__x" type="button" data-cv-chat-close aria-label="{{ 'chat.close' | t }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
-    <div class="cv-chat__log" data-cv-chat-log role="log" aria-live="polite" aria-relevant="additions">
+    {%- if shop.live_chat.ai_assistant -%}
+    <div class="cv-chat__log" data-cv-chat-log="shop" role="log" aria-live="polite" aria-relevant="additions" aria-label="{{ 'chat.tab_shop' | t }}">
+      <div class="cv-chat__msg cv-chat__msg--assistant cv-chat__msg--welcome"><p class="cv-chat__by" dir="auto">{{ 'chat.assistant' | t }}</p><p class="cv-chat__text" dir="auto">{{ 'chat.shop_welcome' | t }}</p></div>
+    </div>
+    {%- endif -%}
+    <div class="cv-chat__log" data-cv-chat-log="help" role="log" aria-live="polite" aria-relevant="additions" aria-label="{{ 'chat.tab_help' | t }}"{% if shop.live_chat.ai_assistant %} hidden{% endif %}>
       <div class="cv-chat__msg cv-chat__msg--staff cv-chat__msg--welcome"><p class="cv-chat__by" dir="auto">{{ shop.name }}</p><p class="cv-chat__text" dir="auto">{{ shop.live_chat.welcome_message }}</p></div>
     </div>
     {%- comment -%} Typing: a chat bubble with three bouncing dots, placed at the end of the conversation while the other side writes.
@@ -62,20 +69,29 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
   </section>
   {%- comment -%} The theme's own add-to-bag, used when the store's assistant offers a product and the shopper agrees. {%- endcomment -%}
   {% form 'cart_add', class: 'cv-chat__cart', data-cv-chat-cart: '' %}<input type="hidden" name="product_id" value=""><input type="hidden" name="variant_id" value=""><input type="hidden" name="quantity" value="1">{% endform %}
-  <span hidden data-cv-chat-copy data-t-online="{{ 'chat.online' | t | escape }}" data-t-offline="{{ 'chat.offline' | t | escape }}" data-t-connecting="{{ 'chat.connecting' | t | escape }}" data-t-typing="{{ 'chat.typing' | t | escape }}" data-t-you="{{ 'chat.you' | t | escape }}" data-t-assistant="{{ 'chat.assistant' | t | escape }}" data-t-reply-to="{{ 'chat.reply_to' | t | escape }}" data-t-too-big="{{ 'chat.too_big' | t | escape }}" data-t-bad-type="{{ 'chat.bad_type' | t | escape }}" data-t-too-many="{{ 'chat.too_many' | t | escape }}" data-t-failed="{{ 'chat.failed' | t | escape }}" data-t-bad-email="{{ 'chat.bad_email' | t | escape }}" data-t-ended="{{ 'chat.ended' | t | escape }}" data-t-offer="{{ 'chat.offer' | t | escape }}" data-t-offer-yes="{{ 'chat.offer_yes' | t | escape }}" data-t-offer-no="{{ 'chat.offer_no' | t | escape }}" data-t-added="{{ 'chat.added' | t | escape }}" data-t-remove="{{ 'chat.remove_file' | t | escape }}" data-t-ai-status="{{ 'chat.ai_status' | t | escape }}" data-t-assistant-typing="{{ 'chat.assistant_typing' | t | escape }}" data-t-handed-over="{{ 'chat.handed_over' | t | escape }}" data-t-person-asked="{{ 'chat.person_asked' | t | escape }}" data-t-now-team="{{ 'chat.now_team' | t | escape }}" data-t-now-ai="{{ 'chat.now_ai' | t | escape }}" data-t-view-product="{{ 'chat.view_product' | t | escape }}" data-t-see-results="{{ 'chat.see_results' | t | escape }}" data-t-open-page="{{ 'chat.open_page' | t | escape }}" data-t-choose="{{ 'chat.choose' | t | escape }}" data-t-sold-out="{{ 'chat.sold_out' | t | escape }}" data-t-added-short="{{ 'chat.added_short' | t | escape }}" data-t-buy-now="{{ 'chat.buy_now' | t | escape }}" data-t-options="{{ 'chat.options' | t | escape }}" data-t-call-connecting="{{ 'chat.call_connecting' | t | escape }}" data-t-call-listening="{{ 'chat.call_listening' | t | escape }}" data-t-call-ended="{{ 'chat.call_ended' | t | escape }}" data-t-call-time-limit="{{ 'chat.call_time_limit' | t | escape }}" data-t-call-unavailable="{{ 'chat.call_unavailable' | t | escape }}" data-t-call-microphone="{{ 'chat.call_microphone' | t | escape }}" data-t-call-handover="{{ 'chat.call_handover' | t | escape }}" data-t-case-ref="{{ 'chat.case_ref' | t | escape }}" data-t-new="{{ 'chat.unread' | t | escape }}"></span>
+  <span hidden data-cv-chat-copy data-t-online="{{ 'chat.online' | t | escape }}" data-t-offline="{{ 'chat.offline' | t | escape }}" data-t-connecting="{{ 'chat.connecting' | t | escape }}" data-t-typing="{{ 'chat.typing' | t | escape }}" data-t-you="{{ 'chat.you' | t | escape }}" data-t-assistant="{{ 'chat.assistant' | t | escape }}" data-t-reply-to="{{ 'chat.reply_to' | t | escape }}" data-t-too-big="{{ 'chat.too_big' | t | escape }}" data-t-bad-type="{{ 'chat.bad_type' | t | escape }}" data-t-too-many="{{ 'chat.too_many' | t | escape }}" data-t-failed="{{ 'chat.failed' | t | escape }}" data-t-bad-email="{{ 'chat.bad_email' | t | escape }}" data-t-ended="{{ 'chat.ended' | t | escape }}" data-t-offer="{{ 'chat.offer' | t | escape }}" data-t-offer-yes="{{ 'chat.offer_yes' | t | escape }}" data-t-offer-no="{{ 'chat.offer_no' | t | escape }}" data-t-added="{{ 'chat.added' | t | escape }}" data-t-remove="{{ 'chat.remove_file' | t | escape }}" data-t-ai-status="{{ 'chat.ai_status' | t | escape }}" data-t-assistant-typing="{{ 'chat.assistant_typing' | t | escape }}" data-t-view-product="{{ 'chat.view_product' | t | escape }}" data-t-see-results="{{ 'chat.see_results' | t | escape }}" data-t-open-page="{{ 'chat.open_page' | t | escape }}" data-t-choose="{{ 'chat.choose' | t | escape }}" data-t-sold-out="{{ 'chat.sold_out' | t | escape }}" data-t-added-short="{{ 'chat.added_short' | t | escape }}" data-t-buy-now="{{ 'chat.buy_now' | t | escape }}" data-t-options="{{ 'chat.options' | t | escape }}" data-t-call-connecting="{{ 'chat.call_connecting' | t | escape }}" data-t-call-listening="{{ 'chat.call_listening' | t | escape }}" data-t-call-ended="{{ 'chat.call_ended' | t | escape }}" data-t-call-time-limit="{{ 'chat.call_time_limit' | t | escape }}" data-t-call-unavailable="{{ 'chat.call_unavailable' | t | escape }}" data-t-call-microphone="{{ 'chat.call_microphone' | t | escape }}" data-t-call-handover="{{ 'chat.call_handover' | t | escape }}" data-t-case-ref="{{ 'chat.case_ref' | t | escape }}" data-t-handover="{{ 'chat.handover_note' | t | escape }}" data-t-paused="{{ 'chat.assistant_paused' | t | escape }}" data-t-go-help="{{ 'chat.go_help' | t | escape }}" data-t-new="{{ 'chat.unread' | t | escape }}"></span>
 </div>
-{%- comment -%} What the assistant should know about this page: the bag here, and the product from the product section (data-cv-pdp-slug). {%- endcomment -%}
-<span hidden data-cv-chat-page data-count="{{ cart.item_count }}" data-total="{% if cart.total %}{{ cart.total | money: trim_zeros: true | escape }}{% endif %}"></span>
 {%- if shop.live_chat.enabled and shop.live_chat.script_url != blank -%}<script src="{{ shop.live_chat.script_url }}" defer></script>{%- endif -%}
 <script>
 (function () {
   var root = document.querySelector("[data-cv-chat]"); if (!root || root.__cv) return; root.__cv = 1;
   var $ = function (s) { return root.querySelector(s); };
   var T = {}, cp = $("[data-cv-chat-copy]").dataset; for (var k in cp) if (k.indexOf("t") === 0) T[k.charAt(1).toLowerCase() + k.slice(2).replace(/[A-Z]/g, function (c) { return "_" + c.toLowerCase(); })] = cp[k];
-  var fab = $("[data-cv-chat-open]"), panel = $("[data-cv-chat-panel]"), log = $("[data-cv-chat-log]"), input = $("[data-cv-chat-input]"),
+  var fab = $("[data-cv-chat-open]"), panel = $("[data-cv-chat-panel]"), input = $("[data-cv-chat-input]"),
       compose = $("[data-cv-chat-compose]"), fileIn = $("[data-cv-chat-file]"), filesUl = $("[data-cv-chat-files]"), err = $("[data-cv-chat-err]"),
-      emailForm = $("[data-cv-chat-email]"), emailSet = $("[data-cv-chat-email-set]"), typingEl = $("[data-cv-chat-typing]"), unread = $("[data-cv-chat-unread]");
-  var store = root.getAttribute("data-store") || "", seen = {}, echoed = {}, files = [], chat = null, started = null, typingTimer, unreadN = 0, limits = { message_max_chars: 2000, attachment_max_bytes: 10485760, attachments_per_message: 5, attachment_types: ["image/jpeg","image/png","image/gif","image/webp","application/pdf","text/plain"] };
+      emailForm = $("[data-cv-chat-email]"), emailSet = $("[data-cv-chat-email-set]"), typingEl = $("[data-cv-chat-typing]"), unread = $("[data-cv-chat-unread]"),
+      tabs = $("[data-cv-chat-tabs]"), caseNote = $("[data-cv-chat-case]"),
+      talkBtn = $("[data-cv-chat-talk]"), callBar = $("[data-cv-chat-call]"), callState = $("[data-cv-chat-call-state]");
+  /* Set before the chat is wired: ready() can answer at once when the chat script is already loaded. */
+  var voiceOn = false, inCall = false;
+  var store = root.getAttribute("data-store") || "", files = [], chat = null, typingTimer, typingOn = null, unreadN = 0, limits = { message_max_chars: 2000, attachment_max_bytes: 10485760, attachments_per_message: 5, attachment_types: ["image/jpeg","image/png","image/gif","image/webp","application/pdf","text/plain"] };
+
+  /* Two conversations, each with its own log, messages seen and start: Shop (the assistant) and Help (the team and the help
+     assistant: the shopper's case). th is the one showing. */
+  var logs = { shop: $('[data-cv-chat-log="shop"]'), help: $('[data-cv-chat-log="help"]') };
+  var S = { shop: { seen: {}, echoed: {}, started: null }, help: { seen: {}, echoed: {}, started: null } };
+  var hasShop = !!logs.shop, th = hasShop ? "shop" : "help";
+  function thread(n) { return chat && chat[n || th]; }
 
   /* Keep the button clear of add-to-bag: the sticky bar and any add-to-bag button showing at the bottom of the screen. */
   var lifting = 0;
@@ -99,38 +115,40 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
   addEventListener("resize", queue); addEventListener("scroll", queue, { passive: true }); setTimeout(lift, 300);
 
   function showErr(t) { err.textContent = t || ""; err.hidden = !t; }
-  /* Who answers: "ai" (the store's AI Sales Assistant) or "team". The assistant answers right away; for the team, online is live. */
-  var mode = null, modes = $("[data-cv-chat-modes]");
-  function setMode(m) {
-    mode = m === "ai" ? "ai" : "team"; root.classList.toggle("is-ai", mode === "ai");
-    modes.querySelectorAll("[data-cv-chat-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cv-chat-mode") === mode)); });
-    status(); talkable();
-  }
   function status() {
-    if (!chat) return;
-    var ai = mode === "ai", on = ai || !!chat.online;
-    root.classList.toggle("is-online", on);
-    $("[data-cv-chat-status-text]").textContent = ai ? T.ai_status : on ? T.online : T.offline;
-    /* An email is needed when the team answers later: the team is offline, or the chat became a help request. */
-    var later = (!ai && !chat.online) || !!chat.case;
-    emailForm.hidden = !later || !!chat.email;
-    emailSet.hidden = !chat.email || !later;
-    if (chat.email) emailSet.textContent = (T.reply_to || "").replace("{email}", chat.email);
+    var shopOn = th === "shop", h = thread("help");
+    var on = shopOn || !!(h && h.online);
+    root.classList.toggle("is-online", on); root.classList.toggle("is-ai", shopOn);
+    $("[data-cv-chat-status-text]").textContent = !chat ? T.connecting : shopOn ? T.ai_status : on ? T.online : T.offline;
+    /* Help with nobody online: a guest leaves an email so the team can reply there. Shop never asks for one. */
+    var later = !shopOn && h && !h.online;
+    emailForm.hidden = !later || !!h.email;
+    emailSet.hidden = !later || !h.email;
+    if (h && h.email) emailSet.textContent = (T.reply_to || "").replace("{email}", h.email);
+    showCase();
+  }
+  function setTab(n) {
+    if (n === "shop" && !hasShop) n = "help";
+    th = n;
+    for (var k in logs) if (logs[k]) logs[k].hidden = k !== n;
+    tabs.querySelectorAll("[data-cv-chat-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-cv-chat-tab") === n; b.setAttribute("aria-pressed", String(on));
+      if (on) b.querySelector("[data-cv-chat-tab-new]").hidden = true;
+    });
+    if (typingOn !== n) typingEl.hidden = true; else logs[n].appendChild(typingEl);
+    showErr(""); status(); talkable(); scroll();
+    if (!panel.hidden && chat) ensure(n).catch(function () {});
   }
   function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function render(m, quiet) {
-    if (!m || (m.id && seen[m.id])) return; if (m.id) seen[m.id] = 1;
-    if (m.client_id) { echoed[m.client_id] = 1; var mine = log.querySelector('[data-client="' + m.client_id + '"]'); if (mine) mine.remove(); }
+  function sys(n, text) { if (!text) return; logs[n].appendChild(el("p", "cv-chat__sys", text)); scroll(); }
+  function render(m, n, quiet) {
+    var s = S[n], log = logs[n]; if (!m || !log || (m.id && s.seen[m.id])) return; if (m.id) s.seen[m.id] = 1;
+    if (m.client_id) { s.echoed[m.client_id] = 1; var mine = log.querySelector('[data-client="' + m.client_id + '"]'); if (mine) mine.remove(); }
     var kind = ["shopper","staff","assistant","system"].indexOf(m.author_kind) >= 0 ? m.author_kind : "staff";
-    if (kind === "system") {
-      /* The platform's system lines are English; show them in the shopper's language. A handover moves the chat to the team. */
-      var sys = m.text === "Handed over to the team" ? T.handed_over : m.text === "Asked to talk to a person" ? T.person_asked : m.text;
-      if (m.text === "Handed over to the team" || m.text === "Asked to talk to a person") { modes.hidden = true; setMode("team"); }
-      log.appendChild(el("p", "cv-chat__sys", sys)); scroll(); return;
-    }
+    if (kind === "system") { log.appendChild(el("p", "cv-chat__sys", m.text === "Handed over to the team" ? T.handover : m.text)); scroll(); return; }
     var b = el("div", "cv-chat__msg cv-chat__msg--" + kind);
-    if (kind !== "shopper" && kind !== "system") b.appendChild(el("p", "cv-chat__by", m.author_name || (kind === "assistant" ? T.assistant : store))).dir = "auto";
+    if (kind !== "shopper") b.appendChild(el("p", "cv-chat__by", m.author_name || (kind === "assistant" ? T.assistant : store))).dir = "auto";
     if (m.text) { var p = el("p", "cv-chat__text", m.text); p.dir = "auto"; b.appendChild(p); }
     (m.attachments || []).forEach(function (a) {
       var link = el("a", "cv-chat__att"); link.href = a.url; link.target = "_blank"; link.rel = "noopener";
@@ -141,11 +159,14 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
     if (kind === "assistant" && m.cards && m.cards.length) b.appendChild(cards(m.cards));
     if (m.created_at) { var d = new Date(m.created_at); if (!isNaN(d)) { var t = el("time", "cv-chat__time", d.toLocaleTimeString(document.documentElement.lang || undefined, { hour: "numeric", minute: "2-digit" })); t.dateTime = m.created_at; b.appendChild(t); } }
     log.appendChild(b);
-    if (!typingEl.hidden) log.appendChild(typingEl);
-    if (!quiet && kind !== "shopper" && panel.hidden) { unreadN++; unread.hidden = false; unread.textContent = unreadN; unread.setAttribute("aria-label", T.new || ""); }
-    scroll();
+    if (typingOn === n && !typingEl.hidden) log.appendChild(typingEl);
+    if (!quiet && kind !== "shopper") {
+      if (n !== th) { var dot = tabs.querySelector('[data-cv-chat-tab="' + n + '"] [data-cv-chat-tab-new]'); if (dot) dot.hidden = false; }
+      if (panel.hidden) { unreadN++; unread.hidden = false; unread.textContent = unreadN; unread.setAttribute("aria-label", T.new || ""); }
+    }
+    if (n === th) scroll();
   }
-  function scroll() { log.scrollTop = log.scrollHeight; }
+  function scroll() { var log = logs[th]; if (log) log.scrollTop = log.scrollHeight; }
 
   /* Prices come as "1199.00 INR": shown in the page's language, whole amounts without decimals. */
   function price(v) {
@@ -212,54 +233,77 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
     });
     return row;
   }
-  function ensure() {
-    if (!chat) return Promise.reject(new Error("not loaded"));
-    if (!started) started = chat.start().then(function (r) { status(); return r; }, function (e) { started = null; throw e; });
-    return started;
+  function ensure(n) {
+    n = n || th; var s = S[n], c = thread(n);
+    if (!c) return Promise.reject(new Error("not loaded"));
+    if (!s.started) s.started = c.start().then(function (r) { status(); return r; }, function (e) { s.started = null; throw e; });
+    return s.started;
+  }
+  /* The Shop assistant can't help (an order, a problem, a person): show Help, which tells the team what the shopper needs. */
+  function toHelp(note) {
+    setTab("help");
+    if (note) sys("help", note);
+    if (chat && chat.openHelp) chat.openHelp({ from_shop: true }).then(status, function (x) { showErr((x && x.message) || T.failed); });
+  }
+  function wireThread(n) {
+    var c = chat[n]; if (!c) return;
+    c.on("message", function (m) { render(m, n); if (m && m.author_kind !== "shopper" && typingOn === n) { typingEl.hidden = true; typingOn = null; clearTimeout(typingTimer); } });
+    c.on("history", function (list) { (list || []).forEach(function (m) { render(m, n, true); }); if (list && list.length) ensure(n).catch(function () {}); });
+    c.on("typing", function (t) {
+      if (!t || t.author_kind === "shopper") return;
+      var ai = t.author_kind === "assistant"; typingOn = n;
+      typingEl.className = "cv-chat__msg cv-chat__msg--" + (ai ? "assistant" : "staff") + " cv-chat__typing";
+      typingEl.querySelector("[data-cv-chat-typing-text]").textContent = ai ? T.assistant_typing : T.typing;
+      if (n === th) { logs[n].appendChild(typingEl); typingEl.hidden = false; scroll(); }
+      clearTimeout(typingTimer); typingTimer = setTimeout(function () { typingEl.hidden = true; typingOn = null; }, 6000);
+    });
+    c.on("error", function (e) { if (n === th) showErr((e && e.message) || T.failed); });
+    c.on("ended", function () { S[n].started = null; sys(n, T.ended); });
   }
   function wire(c) {
     chat = c;
-    c.on("message", function (m) { render(m); });
-    c.on("history", function (list) { (list || []).forEach(function (m) { render(m, true); }); if (list && list.length) ensure().catch(function () {}); });
-    c.on("case", showCase);
-    c.on("online", status);
-    c.on("typing", function (t) {
-      if (!t || t.author_kind === "shopper") return;
-      var ai = t.author_kind === "assistant";
-      typingEl.className = "cv-chat__msg cv-chat__msg--" + (ai ? "assistant" : "staff") + " cv-chat__typing";
-      typingEl.querySelector("[data-cv-chat-typing-text]").textContent = ai ? T.assistant_typing : T.typing;
-      log.appendChild(typingEl); typingEl.hidden = false; scroll();
-      clearTimeout(typingTimer); typingTimer = setTimeout(function () { typingEl.hidden = true; }, 6000);
-    });
-    c.on("message", function (m) { if (m && m.author_kind !== "shopper") { typingEl.hidden = true; clearTimeout(typingTimer); } });
-    c.on("error", function (e) { showErr((e && e.message) || T.failed); });
-    c.on("ended", function () { started = null; log.appendChild(el("p", "cv-chat__sys", T.ended)); scroll(); });
-    c.on("mode", setMode);
-    c.on("voice", voiceState);
-    c.on("action", function (a) {
-      if (a.name === "checkout") {
-        /* Buy now: checkout opens only when the shopper taps. */
-        var buy = el("div", "cv-chat__offer"), bn = el("button", "cv-btn cv-btn--sm", T.buy_now); bn.type = "button";
-        if (a.label) buy.appendChild(el("p", "", a.label));
-        bn.onclick = function () { bn.disabled = true; Promise.resolve(a.confirm()).catch(function () { bn.disabled = false; showErr(T.failed); }); };
-        buy.appendChild(bn); log.appendChild(buy); scroll(); return;
-      }
-      if (a.name !== "add_to_cart") {
-        /* The assistant suggests a page (a product, filtered results or another page): the shopper opens it with a tap,
-           and the chat opens again on the next page. */
-        if (!a.url) return;
-        a.preventDefault();
-        var go = el("div", "cv-chat__offer cv-chat__offer--link"); if (a.label) go.appendChild(el("p", "", a.label));
-        var open1 = el("a", "cv-btn cv-btn--sm", a.name === "open_product" ? T.view_product : a.name === "apply_filter" ? T.see_results : T.open_page);
-        open1.href = a.url; open1.onclick = function () { try { sessionStorage.setItem("cv_chat_reopen", "1"); } catch (x) {} };
-        go.appendChild(open1); log.appendChild(go); scroll(); return;
-      }
-      var card = el("div", "cv-chat__offer"); card.appendChild(el("p", "", a.label || T.offer));
-      var row = el("div", "cv-chat__offer-do"), yes = el("button", "cv-btn cv-btn--sm", T.offer_yes), no = el("button", "cv-btn cv-btn--sm cv-btn--outline", T.offer_no);
-      yes.type = no.type = "button"; row.appendChild(yes); row.appendChild(no); card.appendChild(row); log.appendChild(card); scroll();
-      yes.onclick = function () { yes.disabled = no.disabled = true; Promise.resolve(a.confirm()).then(function () { card.replaceChildren(el("p", "", T.added)); }, function () { yes.disabled = no.disabled = false; showErr(T.failed); }); };
-      no.onclick = function () { card.remove(); };
-    });
+    wireThread("shop"); wireThread("help");
+    /* The platform asks to show a thread (Get help with this order, or openHelp from anywhere). */
+    c.on("open", function (o) { if (!root.isConnected) return; open(); setTab((o && o.thread) || "help"); });
+    c.on("handoff", function () { if (root.isConnected) toHelp(""); });
+    if (c.help) {
+      c.help.on("online", status);
+      c.help.on("case", showCase);
+      c.help.on("handover", function () { sys("help", T.handover); });
+    }
+    if (c.shop) {
+      c.shop.on("voice", voiceState);
+      /* The assistant is paused (out of credits, or a safety check): say so and offer Help. */
+      c.shop.on("assistant_unavailable", function () {
+        var box = el("div", "cv-chat__offer cv-chat__offer--link"); box.appendChild(el("p", "", T.paused));
+        var go = el("button", "cv-btn cv-btn--sm", T.go_help); go.type = "button"; go.onclick = function () { toHelp(""); };
+        box.appendChild(go); logs.shop.appendChild(box); scroll();
+      });
+      c.shop.on("action", function (a) {
+        if (a.name === "checkout") {
+          /* Buy now: checkout opens only when the shopper taps. */
+          var buy = el("div", "cv-chat__offer"), bn = el("button", "cv-btn cv-btn--sm", T.buy_now); bn.type = "button";
+          if (a.label) buy.appendChild(el("p", "", a.label));
+          bn.onclick = function () { bn.disabled = true; Promise.resolve(a.confirm()).catch(function () { bn.disabled = false; showErr(T.failed); }); };
+          buy.appendChild(bn); logs.shop.appendChild(buy); scroll(); return;
+        }
+        if (a.name !== "add_to_cart") {
+          /* The assistant suggests a page (a product, filtered results or another page): the shopper opens it with a tap,
+             and the chat opens again on the next page. */
+          if (!a.url) return;
+          a.preventDefault();
+          var go = el("div", "cv-chat__offer cv-chat__offer--link"); if (a.label) go.appendChild(el("p", "", a.label));
+          var open1 = el("a", "cv-btn cv-btn--sm", a.name === "open_product" ? T.view_product : a.name === "apply_filter" ? T.see_results : T.open_page);
+          open1.href = a.url; open1.onclick = function () { try { sessionStorage.setItem("cv_chat_reopen", "shop"); } catch (x) {} };
+          go.appendChild(open1); logs.shop.appendChild(go); scroll(); return;
+        }
+        var card = el("div", "cv-chat__offer"); card.appendChild(el("p", "", a.label || T.offer));
+        var row = el("div", "cv-chat__offer-do"), yes = el("button", "cv-btn cv-btn--sm", T.offer_yes), no = el("button", "cv-btn cv-btn--sm cv-btn--outline", T.offer_no);
+        yes.type = no.type = "button"; row.appendChild(yes); row.appendChild(no); card.appendChild(row); logs.shop.appendChild(card); scroll();
+        yes.onclick = function () { yes.disabled = no.disabled = true; Promise.resolve(a.confirm()).then(function () { card.replaceChildren(el("p", "", T.added)); }, function () { yes.disabled = no.disabled = false; showErr(T.failed); }); };
+        no.onclick = function () { card.remove(); };
+      });
+    }
     /* Adding to the bag uses the theme's own cart_add form, so the bag drawer and header count update as usual;
        it resolves when the add is done and fails with the platform's message. */
     c.handlers.add_to_cart = function (o) {
@@ -274,17 +318,19 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
         if (f.requestSubmit) f.requestSubmit(); else f.submit();
       });
     };
-    /* The page context: the product shown and the bag, kept current as the bag changes. */
-    var pg = root.parentNode.querySelector("[data-cv-chat-page]") || document.querySelector("[data-cv-chat-page]"), bagN = pg ? Number(pg.dataset.count) || 0 : 0, bagT = pg ? pg.dataset.total || "" : "";
-    function context() { if (!c.setContext) return; var x = { cart: { count: bagN, total: bagT } }, pd = document.querySelector("[data-cv-pdp-slug]"); if (pd && pd.getAttribute("data-cv-pdp-slug")) x.product = pd.getAttribute("data-cv-pdp-slug"); c.setContext(x); }
-    /* The product section can be redrawn in place (soft navigation): read the product again. */
-    document.addEventListener("tf:section-rendered", context);
+    /* The page context for the Shop assistant: the product shown and the bag, kept current as the bag changes. */
+    /* The bag count comes from the header's bag marker, which the platform fills for each shopper, so this section reads no
+       bag of its own and is the same for every shopper (pages stay cached, and it is never redrawn after load). The total is
+       sent once a cart action reports it. */
+    var bagT = "", bagCount = null;
+    function bagN() { var m = document.querySelector("[data-tf-bag-quantity]"); return m ? Number(m.getAttribute("data-tf-bag-quantity")) || 0 : 0; }
+    function context() { if (!c.setContext) return; var x = { cart: { count: typeof bagCount === "number" ? bagCount : bagN(), total: bagT } }, pd = document.querySelector("[data-cv-pdp-slug]"); if (pd && pd.getAttribute("data-cv-pdp-slug")) x.product = pd.getAttribute("data-cv-pdp-slug"); c.setContext(x); }
+    document.addEventListener("tf:section-rendered", function () { if (root.isConnected) context(); });
     document.addEventListener("tf:action-success", function (e) {
+      if (!root.isConnected) return;
       var r = e.detail && e.detail.result, k = r && r.cart; if (!k || !/^cart_/.test(e.detail.action || "")) return;
-      /* cart_add answers with a compact cart (items only): count its quantities; its total is not known until the bag is
-         re-read, so none is sent rather than an old one. */
-      if (typeof k.item_count === "number") bagN = k.item_count;
-      else if (Array.isArray(k.items)) bagN = k.items.reduce(function (sum, it) { return sum + (Number(it.quantity) || 0); }, 0);
+      if (typeof k.item_count === "number") bagCount = k.item_count;
+      else if (Array.isArray(k.items)) bagCount = k.items.reduce(function (sum, it) { return sum + (Number(it.quantity) || 0); }, 0);
       var tt = k.total; if (tt && typeof tt === "object") tt = tt.formatted || (tt.amount != null ? price(tt.amount + " " + (tt.currency_code || "")) : "");
       bagT = typeof tt === "string" ? tt : "";
       context();
@@ -295,63 +341,61 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
       input.maxLength = limits.message_max_chars || 2000;
       if (!cfg || !cfg.enabled) { root.hidden = true; return; }
       voiceOn = !!cfg.voice;
-      modes.hidden = !(cfg.team && cfg.ai_assistant) || !!c.case; setMode(c.mode); showCase(c.case);
-      var again = false; try { again = sessionStorage.getItem("cv_chat_reopen") === "1"; sessionStorage.removeItem("cv_chat_reopen"); } catch (x) {}
-      if (again) open();
+      hasShop = !!cfg.ai_assistant && !!c.shop && !!logs.shop; tabs.hidden = !hasShop;
+      setTab(hasShop ? th : "help");
+      var again = ""; try { again = sessionStorage.getItem("cv_chat_reopen") || ""; sessionStorage.removeItem("cv_chat_reopen"); } catch (x) {}
+      if (again) { open(); setTab(again === "help" ? "help" : "shop"); }
     }, function () { root.hidden = true; });
   }
+  /* Get help with this order (account order page, while the store routes order help to the chat): the order's Help thread. */
+  document.addEventListener("click", function (e) {
+    if (!root.isConnected) return;
+    var b = e.target.closest && e.target.closest("[data-cv-chat-order]"); if (!b || !chat || !chat.openHelp) return;
+    e.preventDefault(); open(); setTab("help");
+    chat.openHelp({ order_id: b.getAttribute("data-cv-chat-order") }).then(status, function (x) { showErr((x && x.message) || T.failed); });
+  });
   if (window.TringifyChat) wire(window.TringifyChat);
   else document.addEventListener("tringify:chat-loaded", function () { wire(window.TringifyChat); }, { once: true });
 
-  /* A help request: the chat's number, once the team has it. */
-  var caseNote = $("[data-cv-chat-case]");
-  function showCase(k) {
-    if (!k) return;
-    if (k.reference) { caseNote.textContent = (T.case_ref || "").replace("{ref}", k.reference); caseNote.hidden = false; }
-    status();
+  /* The Help conversation is the shopper's case: its reference once the store has numbered it. */
+  function showCase() {
+    var h = thread("help"), k = h && h.case;
+    if (th === "help" && k && k.number != null && k.reference) { caseNote.textContent = (T.case_ref || "").replace("{ref}", k.reference); caseNote.hidden = false; }
+    else caseNote.hidden = true;
   }
-  (function () {
-    modes.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-cv-chat-mode]"); if (!b || !chat) return;
-      var want = b.getAttribute("data-cv-chat-mode"); if (want === mode) return;
-      modes.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); showErr("");
-      chat.setMode(want).then(function (r) {
-        var got = (r && r.mode) || want; setMode(got);
-        if (got === want) { log.appendChild(el("p", "cv-chat__sys", got === "team" ? T.now_team : T.now_ai)); scroll(); }
-        else modes.hidden = true;
-      }, function (x) { showErr((x && x.message) || T.failed); })
-        .then(function () { modes.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
-    });
-  })();
+  tabs.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-cv-chat-tab]"); if (!b) return;
+    setTab(b.getAttribute("data-cv-chat-tab"));
+    input.focus({ preventScroll: true });
+  });
 
-  /* Voice: Talk starts a call with the assistant (the browser asks for the microphone); End or closing the chat stops it.
-     The call bar says where it is (connecting, listening); how it ended is a line in the conversation. */
-  var talkBtn = $("[data-cv-chat-talk]"), callBar = $("[data-cv-chat-call]"), callState = $("[data-cv-chat-call-state]"), voiceOn = false, inCall = false;
-  function talkable() { talkBtn.hidden = !voiceOn || mode !== "ai" || inCall; }
-  var ENDED = { stopped: "call_ended", shopper_left: "call_ended", time_limit: "call_time_limit", credits: "call_unavailable", voice_unavailable: "call_unavailable", microphone: "call_microphone", handover: "call_handover" };
+  /* Voice (Shop only): Talk starts a call with the assistant (the browser asks for the microphone); End or closing the chat
+     stops it. The call bar says where it is (connecting, listening); how it ended is a line in the conversation. */
+  function talkable() { talkBtn.hidden = !voiceOn || th !== "shop" || inCall; }
+  var ENDED = { stopped: "call_ended", shopper_left: "call_ended", time_limit: "call_time_limit", credits: "call_unavailable", voice_unavailable: "call_unavailable", voice_busy: "call_unavailable", microphone: "call_microphone", handover: "call_handover" };
   function voiceState(v) {
     var st = v && v.state;
     if (st === "connecting" || st === "listening") {
       inCall = true; root.classList.add("is-call"); callBar.hidden = false; callBar.classList.toggle("is-live", st === "listening");
       callState.textContent = st === "listening" ? T.call_listening : T.call_connecting;
     } else if (st === "ended") {
-      if (inCall) { log.appendChild(el("p", "cv-chat__sys", T[ENDED[v.reason] || "call_ended"] || T.call_ended)); scroll(); }
+      if (inCall) sys("shop", T[ENDED[v.reason] || "call_ended"] || T.call_ended);
       inCall = false; root.classList.remove("is-call"); callBar.hidden = true; callBar.classList.remove("is-live");
     }
     talkable();
   }
   talkBtn.addEventListener("click", function () {
-    if (!chat || inCall) return; showErr("");
-    ensure().then(function () { return chat.talk(); }).catch(function (x) {
+    var s = thread("shop"); if (!s || inCall) return; showErr("");
+    ensure("shop").then(function () { return s.talk(); }).catch(function (x) {
       if (x && x.code === "LIVE_CHAT_VOICE_UNAVAILABLE") { voiceOn = false; talkable(); }
     });
   });
-  $("[data-cv-chat-talk-end]").addEventListener("click", function () { if (chat && chat.stopTalking) chat.stopTalking(); });
+  $("[data-cv-chat-talk-end]").addEventListener("click", function () { var s = thread("shop"); if (s && s.stopTalking) s.stopTalking(); });
 
   function open() {
     panel.hidden = false; fab.setAttribute("aria-expanded", "true"); root.classList.add("is-open"); document.documentElement.classList.add("cv-chat-on");
     unreadN = 0; unread.hidden = true; status(); scroll();
-    if (chat) ensure().catch(function (e) { showErr((e && e.message) || T.failed); });
+    if (chat) ensure(th).catch(function (e) { showErr((e && e.message) || T.failed); });
     fit();
     if (!touch.matches) setTimeout(function () { (emailForm.hidden ? input : emailForm.elements.email).focus({ preventScroll: true }); }, 30);
   }
@@ -363,14 +407,14 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
     panel.style.setProperty("--cv-vv-top", vv.offsetTop + "px"); panel.style.setProperty("--cv-vv-h", vv.height + "px"); scroll();
   }
   if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
-  function close() { if (inCall && chat && chat.stopTalking) chat.stopTalking(); panel.hidden = true; fab.setAttribute("aria-expanded", "false"); root.classList.remove("is-open"); document.documentElement.classList.remove("cv-chat-on"); fab.focus({ preventScroll: true }); }
+  function close() { var s = thread("shop"); if (inCall && s && s.stopTalking) s.stopTalking(); panel.hidden = true; fab.setAttribute("aria-expanded", "false"); root.classList.remove("is-open"); document.documentElement.classList.remove("cv-chat-on"); fab.focus({ preventScroll: true }); }
   fab.addEventListener("click", function () { panel.hidden ? open() : close(); });
   $("[data-cv-chat-close]").addEventListener("click", close);
   root.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { e.stopPropagation(); close(); } });
-  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-cv-chat-launch]")) { e.preventDefault(); open(); } });
+  document.addEventListener("click", function (e) { if (root.isConnected && e.target.closest && e.target.closest("[data-cv-chat-launch]")) { e.preventDefault(); open(); } });
 
   function grow() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; }
-  input.addEventListener("input", function () { grow(); if (chat && started) chat.typing(); });
+  input.addEventListener("input", function () { grow(); var c = thread(); if (c && S[th].started) c.typing(); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); compose.requestSubmit ? compose.requestSubmit() : compose.dispatchEvent(new Event("submit", { cancelable: true })); } });
 
   function drawFiles() {
@@ -393,27 +437,27 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
   });
 
   compose.addEventListener("submit", function (e) {
-    e.preventDefault(); if (!chat) return;
+    e.preventDefault(); var n = th, c = thread(n); if (!c) return;
     var text = input.value.trim(); if (!text && !files.length) return;
     showErr(""); var send = files.slice(), btn = compose.querySelector(".cv-chat__send"); btn.disabled = true;
     var pending = el("div", "cv-chat__msg cv-chat__msg--shopper is-sending"); if (text) { var p = el("p", "cv-chat__text", text); p.dir = "auto"; pending.appendChild(p); }
     send.forEach(function (f) { pending.appendChild(el("span", "cv-chat__att", f.file.name)); });
-    log.appendChild(pending); scroll();
+    logs[n].appendChild(pending); scroll();
     input.value = ""; grow(); files = []; drawFiles();
-    ensure().then(function () { return Promise.all(send.map(function (f) { return chat.attach(f.file); })); })
-      .then(function (atts) { return chat.send(text, { attachments: atts }); })
+    ensure(n).then(function () { return Promise.all(send.map(function (f) { return c.attach(f.file); })); })
+      .then(function (atts) { return c.send(text, { attachments: atts }); })
       /* The server's copy can arrive before the send resolves: then the pending bubble goes at once. */
-      .then(function (r) { if (r && r.client_id && !echoed[r.client_id]) pending.setAttribute("data-client", r.client_id); else if (r) pending.remove(); })
+      .then(function (r) { if (r && r.client_id && !S[n].echoed[r.client_id]) pending.setAttribute("data-client", r.client_id); else if (r) pending.remove(); })
       .catch(function (x) { pending.remove(); input.value = text; grow(); files = send; drawFiles(); showErr((x && x.message) || T.failed); })
       .then(function () { btn.disabled = false; });
   });
 
   emailForm.addEventListener("submit", function (e) {
-    e.preventDefault(); if (!chat) return;
+    e.preventDefault(); var h = thread("help"); if (!h) return;
     var em = emailForm.elements.email.value.trim();
     if (!emailForm.elements.email.checkValidity() || !em) { showErr(T.bad_email); emailForm.elements.email.focus(); return; }
     showErr(""); var b = emailForm.querySelector("button"); b.disabled = true;
-    ensure().then(function () { return chat.setEmail(em, emailForm.elements.name.value.trim()); })
+    ensure("help").then(function () { return h.setEmail(em, emailForm.elements.name.value.trim()); })
       .then(function () { status(); input.focus({ preventScroll: true }); }, function (x) { showErr((x && x.message) || T.failed); })
       .then(function () { b.disabled = false; });
   });
@@ -421,6 +465,7 @@ Shown only while the store has Live Chat on. Whether staff are online is read li
   /* Theme editor: selecting the section opens the panel. */
   document.addEventListener("tf:section-selected", function (e) { if (e.detail && e.detail.type === "live-chat") open(); });
   document.addEventListener("tf:section-deselected", function (e) { if (e.detail && e.detail.type === "live-chat") close(); });
+  setTab(th);
 })();
 </script>
 {%- endif -%}

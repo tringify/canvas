@@ -7,9 +7,7 @@
   "shop",
   "routes",
   "csrf_token",
-  "design_mode",
-  "cart.item_count",
-  "cart.total"
+  "design_mode"
  ],
  "settings": [
   {

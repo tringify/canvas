@@ -2,6 +2,14 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.9 (2026-12-16)
+
+- Live Chat has two tabs while the store's AI Sales Assistant is on: Shop, where the assistant answers questions about products, sizes and the bag, and Help, where the store's team answers. Each tab keeps its own conversation.
+- When the assistant can't help, the chat moves to Help and tells the team what the shopper needs.
+- Help shows the shopper's help request number once the store has it, and asks a guest for an email while nobody is online.
+- Get help with this order opens the chat on that order when the store answers order questions in Live Chat.
+- The chat is the same for every shopper, so pages with it stay fast.
+
 ## 1.30.8 (2026-12-15)
 
 - The cart count in the header is right from the moment the page shows, on every page.

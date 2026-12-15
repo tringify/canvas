@@ -125,3 +125,9 @@
 .cv-chat__call:not(.is-live) .cv-chat__wave i { animation: cv-chat-fade 1.2s ease-in-out infinite; }
 @keyframes cv-chat-wave { 0%, 100% { height: 8px; } 50% { height: 24px; } }
 @media (prefers-reduced-motion: reduce) { .cv-chat__call.is-live .cv-chat__wave i { animation: cv-chat-fade 1.2s ease-in-out infinite; height: 14px; } }
+
+/* Shop and Help: each tab its own log; a dot marks a tab with a reply the shopper hasn't seen. */
+.cv-chat__log[hidden] { display: none; }
+.cv-chat__modes button { position: relative; }
+.cv-chat__tab-dot { position: absolute; top: 5px; inset-inline-end: 6px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.cv-chat__tab-dot[hidden] { display: none; }
