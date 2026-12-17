@@ -14,7 +14,6 @@
     "form_error",
     "csrf_token",
     "customer.account_section",
-    "customer.cases",
     "shop"
   ],
   "settings": [

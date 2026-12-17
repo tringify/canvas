@@ -2,6 +2,10 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.11 (2026-12-17)
+
+- Help requests are removed from the account page: the Help requests tab, the request pages and the "Get help with this order" form are gone, with their strings.
+
 ## 1.30.10 (2026-12-17)
 
 - Live Chat is removed: the chat button, its section and its strings are gone. Get help with this order always opens a help request about the order.
