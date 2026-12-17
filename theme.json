@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "name": "Canvas",
-  "version": "1.30.9",
+  "version": "1.30.10",
   "source": "uploaded",
   "status": "published",
   "default_locale": "en",
@@ -170,13 +170,6 @@
       "kind": "section",
       "file": "sections/image-with-text.vasc",
       "origin": "override"
-    },
-    {
-      "name": "live-chat",
-      "kind": "embed",
-      "file": "sections/live-chat.vasc",
-      "origin": "override",
-      "target": "global_overlay"
     },
     {
       "name": "localization-prompt",
@@ -490,8 +483,7 @@
         "cart-drawer",
         "consent-banner",
         "localization-prompt",
-        "age-gate",
-        "live-chat"
+        "age-gate"
       ],
       "allowed_sections": [
         "popup"

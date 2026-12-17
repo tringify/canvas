@@ -602,11 +602,7 @@
         </div>
         {%- if o.cancel_url != blank and o.cancel_refund_note != blank -%}<p class="cv-muted cv-ac__cnote">{{ o.cancel_refund_note }}</p>{%- endif -%}
         {%- if cv_rt and o.return_shipping_mode != blank -%}<p class="cv-muted cv-ac__howback">{{ 'account.return_mode_' | append: o.return_shipping_mode | t }}</p>{%- endif -%}
-        {%- comment -%} Get help with this order: while the store routes order help to Live Chat, the chat opens on this order's Help
-             thread; otherwise a help request (case) about it, or a message on the open one, through the Shopper API. {%- endcomment -%}
-        {%- if shop.live_chat.enabled and shop.live_chat.order_help -%}
-        <div class="cv-case-help"><button class="cv-btn cv-btn--outline cv-btn--sm" type="button" data-cv-chat-order="{{ o.id }}">{{ 'account.get_help' | t }}</button></div>
-        {%- else -%}
+        {%- comment -%} Get help with this order: a help request (case) about it, or a message on the open one, through the Shopper API. {%- endcomment -%}
         <details class="cv-case-help">
           <summary class="cv-btn cv-btn--outline cv-btn--sm">{{ 'account.get_help' | t }}</summary>
           <form class="cv-case-form" data-cv-case-open data-order="{{ o.id }}" data-cases="{{ routes.account_cases_url }}" data-login="{{ routes.login_url }}" data-failed="{{ 'account.case_failed' | t | escape }}" novalidate>
@@ -617,7 +613,6 @@
             <div><button class="cv-btn" type="submit">{{ 'account.case_send' | t }}</button></div>
           </form>
         </details>
-        {%- endif -%}
         {%- comment -%} Two to one: the order on the wide side, its shipments on the narrow side; stacked below 900px with shipments first. {%- endcomment -%}
         {%- assign cv_side = false -%}{%- if o.fulfillments.size > 0 or o.remaining.size > 0 -%}{%- assign cv_side = true -%}{%- endif -%}
         <div class="cv-ac__ogrid{% if cv_side %} cv-ac__ogrid--two{% endif %}">

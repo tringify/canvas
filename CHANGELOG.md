@@ -2,6 +2,10 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.30.10 (2026-12-17)
+
+- Live Chat is removed: the chat button, its section and its strings are gone. Get help with this order always opens a help request about the order.
+
 ## 1.30.9 (2026-12-16)
 
 - Live Chat has two tabs while the store's AI Sales Assistant is on: Shop, where the assistant answers questions about products, sizes and the bag, and Help, where the store's team answers. Each tab keeps its own conversation.

@@ -63,4 +63,7 @@ jobs:
 
       - name: Publish the docs
         if: hashFiles('docs/*.md') != ''
-        run: tringify theme docs
+        # Unchanged docs are not an error: the service refuses to resubmit an identical copy.
+        run: |
+          set -o pipefail
+          tringify theme docs 2>&1 | tee "$RUNNER_TEMP/docs.log" || grep -q APP_SITE_NOTHING_CHANGED "$RUNNER_TEMP/docs.log"
