@@ -2,6 +2,10 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.31.2 (2026-12-24)
+
+- Order history: the Pickup tag is a small pill beside the order number.
+
 ## 1.31.1 (2026-12-24)
 
 - Order history: the status and payment filters are dropdowns that show the current choice and its count, so they stay on one line on phones.
