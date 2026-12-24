@@ -26,6 +26,21 @@
   .cv-ac__search { flex: 0 1 320px; }
   .cv-ac__search .cv-input { min-height: 40px; padding-block: 8px; font-size: 14px; }
   .cv-ac__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cv-ac__filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .cv-ac__drop { position: relative; min-width: 0; }
+  .cv-ac__drop > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; font-size: 15px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; list-style: none; outline: 0; }
+  .cv-ac__drop > summary::-webkit-details-marker { display: none; }
+  .cv-ac__drop > summary strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .cv-ac__drop > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.2s; }
+  .cv-ac__drop[open] > summary { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
+  .cv-ac__drop[open] > summary .cv-muted { color: inherit; opacity: 0.75; }
+  .cv-ac__drop[open] > summary svg { transform: rotate(180deg); }
+  .cv-ac__drop ul { position: absolute; z-index: 20; top: calc(100% + 8px); inset-inline-start: 0; min-width: 240px; max-width: calc(100vw - 32px); max-height: 60vh; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: var(--bg); border-radius: var(--cv-field-radius, 14px); box-shadow: 0 0 0 1px var(--cv-line, rgb(0 0 0 / 0.1)), 0 18px 44px -16px rgb(0 0 0 / 0.28); }
+  .cv-ac__drop a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 16px; font-size: 15px; color: var(--text); text-decoration: none; outline: 0; }
+  .cv-ac__drop a:hover, .cv-ac__drop a:focus-visible { background: var(--cv-soft); }
+  .cv-ac__drop a[aria-current] { font-weight: 600; }
+  .cv-ac__otag { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; font-size: 12px; font-weight: 600; vertical-align: 2px; background: var(--cv-soft); border-radius: 999px; }
+  @media (prefers-reduced-motion: reduce) { .cv-ac__drop > summary svg { transition: none; } }
   .cv-ac__chip { padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; }
   .cv-ac__chip.is-on { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
   .cv-ac__chip.is-on .cv-muted { color: inherit; opacity: 0.7; }

@@ -2,6 +2,11 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.31.1 (2026-12-24)
+
+- Order history: the status and payment filters are dropdowns that show the current choice and its count, so they stay on one line on phones.
+- Order history: pickup orders carry a small Pickup tag, and on phones their status is labelled Pickup instead of Shipping.
+
 ## 1.31.0 (2026-12-24)
 
 - Shopper text now comes in all 136 storefront languages, each with the plural forms that language uses.

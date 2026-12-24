@@ -274,12 +274,21 @@
             {%- for h in customer.orders.search.hidden_fields -%}<input type="hidden" name="{{ h.name }}" value="{{ h.value }}">{%- endfor -%}
             <input class="cv-input" type="search" name="{{ customer.orders.search.query_param }}" value="{{ customer.orders.query }}" placeholder="{{ 'account.search_orders' | t }}" aria-label="{{ 'account.search_orders' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
           </form>
-          {%- comment -%} Two filters, each a row of chips: the order's status and its payment. The "all" entry has no slug. {%- endcomment -%}
-          {%- if customer.orders.statuses.size > 1 -%}
-            <div class="cv-ac__frow"><span class="cv-ac__flabel">{{ 'account.filter_status' | t }}</span><div class="cv-ac__chips">{%- for s in customer.orders.statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}" rel="nofollow"{% if s.selected %} aria-current="true"{% endif %}>{% if s.slug == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ s.name }}{% endif %} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div></div>
-          {%- endif -%}
-          {%- if customer.orders.payment_statuses.size > 1 -%}
-            <div class="cv-ac__frow"><span class="cv-ac__flabel">{{ 'account.filter_payment' | t }}</span><div class="cv-ac__chips">{%- for s in customer.orders.payment_statuses -%}<a class="cv-ac__chip{% if s.selected %} is-on{% endif %}" href="{{ s.url }}" rel="nofollow"{% if s.selected %} aria-current="true"{% endif %}>{% if s.slug == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ s.name }}{% endif %} <span class="cv-muted">{{ s.count }}</span></a>{%- endfor -%}</div></div>
+          {%- comment -%} Two filters, the order's status and its payment, each a dropdown that shows the current choice; the list
+            holds every choice with its count. One row however many statuses there are. The "all" entry has no slug. {%- endcomment -%}
+          {%- if customer.orders.statuses.size > 1 or customer.orders.payment_statuses.size > 1 -%}
+          <div class="cv-ac__filters">
+            {%- for cv_fl in (1..2) -%}
+              {%- if cv_fl == 1 -%}{%- assign cv_fs = customer.orders.statuses -%}{%- assign cv_fk = 'account.filter_status' -%}{%- else -%}{%- assign cv_fs = customer.orders.payment_statuses -%}{%- assign cv_fk = 'account.filter_payment' -%}{%- endif -%}
+              {%- if cv_fs.size > 1 -%}
+              {%- assign cv_now = '' -%}{%- for s in cv_fs -%}{%- if s.selected and s.slug != blank -%}{%- assign cv_now = s.name -%}{%- endif -%}{%- endfor -%}
+              <details class="cv-ac__drop" data-cv-ac-drop>
+                <summary><span class="cv-muted">{{ cv_fk | t }}</span> <strong>{% if cv_now == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ cv_now }}{% endif %}</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+                <ul role="list">{%- for s in cv_fs -%}<li><a href="{{ s.url }}" rel="nofollow"{% if s.selected %} aria-current="true"{% endif %}><span>{% if s.slug == blank %}{{ 'account.all_statuses' | t }}{% else %}{{ s.name }}{% endif %}</span><span class="cv-muted">{{ s.count }}</span></a></li>{%- endfor -%}</ul>
+              </details>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
           {%- endif -%}
         {%- endif -%}
         {%- if customer.orders.items.size > 0 -%}
@@ -290,10 +299,10 @@
             <tbody>
             {%- for ord in customer.orders.items -%}
               <tr data-cv-orow>
-                <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><strong>{{ ord.order_number }}</strong><span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at_display }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
+                <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><strong>{{ ord.order_number }}</strong>{%- if ord.pickup_location_name != blank -%} <span class="cv-ac__otag" title="{{ ord.pickup_location_name }}">{{ 'account.state_pickup' | t }}</span>{%- endif -%}<span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at_display }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
                 <td data-label="{{ 'account.filter_status' | t }}"><span>{{ ord.status_label.name }}</span>{%- assign cv_ak = '' -%}{%- assign cv_rc = ord.reship_count | default: 0 -%}{%- if ord.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}{%- elsif ord.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}{%- elsif ord.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}{%- elsif ord.return_status != blank and ord.return_status != 'cancelled' -%}{%- if ord.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: ord.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: ord.return_status -%}{%- endif -%}{%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</td>
                 <td data-label="{{ 'account.filter_payment' | t }}"><span>{{ ord.financial_status_display }}</span></td>
-                <td data-label="{{ 'account.state_shipping' | t }}"><span>{{ ord.fulfillment_status_display }}</span></td>
+                <td data-label="{% if ord.pickup_location_name != blank %}{{ 'account.state_pickup' | t }}{% else %}{{ 'account.state_shipping' | t }}{% endif %}"><span>{{ ord.fulfillment_status_display }}</span></td>
                 <td class="is-num" data-label="{{ 'cart.total' | t }}"><span>{{ ord.total | money: isolate: true, trim_zeros: cv_tz }}</span></td>
               </tr>
             {%- endfor -%}
@@ -740,6 +749,11 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   </div>
 </section>
 {%- if customer.logged_in -%}
+<script>(() => { const all = () => document.querySelectorAll('[data-cv-ac-drop][open]');
+  document.addEventListener('click', e => all().forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') all().forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+  document.querySelectorAll('[data-cv-ac-drop]').forEach(d => d.addEventListener('toggle', () => { if (d.open) all().forEach(o => { if (o !== d) o.open = false; }); }));
+})();</script>
 <script type="application/json" data-cv-afields-data>{{ customer.address_form.fields_by_country | json }}</script>
 <script type="application/json" data-cv-acountries-data>{{ customer.address_form.countries | json }}</script>
 <script type="application/json" data-cv-alookup-data>{{ customer.address_form.postal_lookup | json }}</script>
