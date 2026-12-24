@@ -189,15 +189,15 @@
                 {%- if o.tenders.size > 0 -%}
                   {%- for td in o.tenders -%}<div><dt>{{ td.label }}</dt><dd>−{{ td.amount | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endfor -%}
                 {%- else -%}
-                  {%- if pay.has_gift_card -%}<div><dt>{{ pay.gift_card_label | default: 'account.gift_card' | t }}</dt><dd>−{{ pay.gift_card | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
-                  {%- if pay.has_store_credit -%}<div><dt>{{ pay.store_credit_label | default: 'account.store_credit' | t }}</dt><dd>−{{ pay.store_credit | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                  {%- if pay.has_gift_card -%}<div><dt>{%- assign cv_paylbl = 'account.gift_card' | t -%}{{ pay.gift_card_label | default: cv_paylbl }}</dt><dd>−{{ pay.gift_card | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                  {%- if pay.has_store_credit -%}<div><dt>{%- assign cv_paylbl = 'account.store_credit' | t -%}{{ pay.store_credit_label | default: cv_paylbl }}</dt><dd>−{{ pay.store_credit | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
                 {%- endif -%}
                 {%- if pay.has_paid -%}<div><dt>{{ 'account.paid' | t }}</dt><dd>{{ pay.paid | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
                 {%- if pay.has_refunded -%}
                   <div><dt>{{ 'account.refunded' | t }}</dt><dd>−{{ pay.refunded | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
                   <div class="cv-ac__grand"><dt>{{ 'account.net' | t }}</dt><dd>{{ pay.net | money: isolate: true, trim_zeros: cv_tz }}</dd></div>
                 {%- endif -%}
-                {%- if pay.has_due -%}<div class="cv-ac__grand"><dt>{{ pay.due_label | default: 'account.due' | t }}</dt><dd>{{ pay.due | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
+                {%- if pay.has_due -%}<div class="cv-ac__grand"><dt>{%- assign cv_paylbl = 'account.due' | t -%}{{ pay.due_label | default: cv_paylbl }}</dt><dd>{{ pay.due | money: isolate: true, trim_zeros: cv_tz }}</dd></div>{%- endif -%}
               {%- endif -%}
             </dl>
             {%- comment -%} Each refund: where it went back to, and whether it is done. {%- endcomment -%}

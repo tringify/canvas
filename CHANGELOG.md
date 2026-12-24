@@ -2,6 +2,12 @@
 
 All notable changes to Canvas are listed here. Canvas follows [semantic versioning](https://semver.org/).
 
+## 1.31.0 (2026-12-24)
+
+- Shopper text now comes in all 136 storefront languages, each with the plural forms that language uses.
+- Counts read correctly in Arabic, Hebrew, Thai and Traditional Chinese.
+- The order page shows the amount due, gift card and store credit lines in the shopper's language instead of a missing-translation message.
+
 ## 1.30.11 (2026-12-17)
 
 - Help requests are removed from the account page: the Help requests tab, the request pages and the "Get help with this order" form are gone, with their strings.
