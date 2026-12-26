@@ -136,7 +136,6 @@
   :where(.cv-sr) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   :where(.cv-icon) { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   :where([dir="rtl"] .cv-icon--dir) { transform: scaleX(-1); }
-  :where(.cv-pk-ico) { width: 1.15em; height: 1.15em; vertical-align: -0.2em; stroke-width: 1.6; }
   :where(.cv-grid) { display: grid; gap: var(--cv-grid-gap, clamp(28px, 3vw, 40px)) var(--cv-grid-gap-x, clamp(12px, 1.6vw, 24px)); grid-template-columns: repeat(var(--cv-cols-m, 2), minmax(0, 1fr)); }
   @media (min-width: 750px) { :where(.cv-grid) { grid-template-columns: repeat(var(--cv-cols, 4), minmax(0, 1fr)); } }
   :where(.cv-head) { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 3.4vw, 48px); }
@@ -486,18 +485,14 @@
     {%- if cv_p.available_for_sale == false -%}{%- assign cv_sold = true -%}{%- endif -%}
     {%- if cv_stock_on and cv_p.inventory_status == 'out_of_stock' -%}{%- assign cv_sold = true -%}{%- endif -%}
     {%- assign cv_sold_label = 'products.sold_out' | t -%}
-    {%- comment -%} A card the shopper cannot buy says why in the platform's words (sold out, or in pickup mode not at the pickup store); a wishlist row's own reason wins below. Options a pickup store lacks read "Not at this store". {%- endcomment -%}
+    {%- comment -%} A card the shopper cannot buy says why in the platform's words (sold out); a wishlist row's own reason wins below. {%- endcomment -%}
     {%- if cv_p.availability_reason != blank -%}{%- assign cv_sold_label = cv_p.availability_reason_label -%}{%- endif -%}
-    {%- assign cv_unavail = cv_sold_label -%}
-    {%- if shopping.mode == 'pickup' -%}{%- assign cv_unavail = 'pickup.not_at_store' | t -%}{%- endif -%}
     {%- assign cv_low_status = cv_p.inventory_status -%}
     {%- if cv_wl -%}
       {%- comment -%} A saved row the shopper cannot buy (sold out, unpublished) says why when the platform gives a reason. A saved variant's stock is known only when it is the card's selected variant. {%- endcomment -%}
       {%- if cv_wl.available_for_sale == false -%}{%- assign cv_sold = true -%}{%- assign cv_sold_label = cv_wl.availability_reason_label | default: cv_sold_label -%}{%- endif -%}
       {%- if cv_wl.variant_id and cv_p.selected_variant.id != cv_wl.variant_id -%}{%- assign cv_low_status = '' -%}{%- endif -%}
     {%- endif -%}
-    {%- comment -%} Price on request: the card says so where the price goes, not as a sold-out badge. {%- endcomment -%}
-    {%- assign cv_por = false -%}{%- if cv_p.purchase_state == 'on_request' -%}{%- assign cv_por = true -%}{%- assign cv_sold = false -%}{%- endif -%}
     {%- assign cv_low = false -%}
     {%- if cv_stock_on and cv_sold == false and cv_low_status == 'low_stock' -%}{%- assign cv_low = true -%}{%- endif -%}
     {%- if cv_sold or cv_low or cv_sale -%}
@@ -535,11 +530,8 @@
     {%- if cv_add_style != 'button' -%}
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label, cv_unavail and cv_tz. {%- endcomment -%}
-    {%- comment -%} Price on request: the button opens the product page, where the shopper sends an enquiry. {%- endcomment -%}
-    {%- if cv_p.purchase_state == 'on_request' and cv_wl == nil and cv_add_wide -%}
-      <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}"><span class="cv-card__add-label">{{ 'products.enquiry_title' | t }}</span></a>
-    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
+  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -575,7 +567,7 @@
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>
-        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_unavail }}">
+        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_sold_label }}">
           {%- for cv_r in cv_p.variant_matrix -%}{%- if cv_r.price -%}<span hidden data-cv-pick-px="{{ cv_r.id }}">{{ cv_r.price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}{%- endfor -%}
           <button class="cv-card__pick-x" type="button" data-cv-pick-close aria-label="{{ 'general.close' | t }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           {%- for cv_opt in cv_p.options -%}
@@ -610,9 +602,7 @@
     <p class="cv-card__price cv-price"{% if cv_inline %} aria-live="polite"{% endif %}>
       {%- if cv_inline -%}<span data-cv-pick-price hidden></span>{%- endif -%}
       <span class="cv-card__price-base" data-cv-pick-base>
-      {%- if cv_por and cv_cur == blank -%}
-        <span>{{ 'products.price_on_request' | t }}</span>
-      {%- elsif cv_range -%}
+      {%- if cv_range -%}
         <span><span class="cv-muted">{{ 'products.from' | t }}</span> {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
       {%- elsif cv_sale -%}
         <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
@@ -638,7 +628,7 @@
     {%- endif -%}
     {%- if cv_inline -%}
       {%- comment -%} The shopper's choice fills the quick-add form above; values with no variant left to sell are marked. {%- endcomment -%}
-      <div class="cv-card__opts" data-cv-pick data-cv-pick-inline data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_unavail }}">
+      <div class="cv-card__opts" data-cv-pick data-cv-pick-inline data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_sold_label }}">
         {%- for cv_r in cv_p.variant_matrix -%}{%- if cv_r.price -%}<span hidden data-cv-pick-px="{{ cv_r.id }}">{{ cv_r.price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}{%- endfor -%}
         {%- for cv_opt in cv_p.options -%}
           <div class="cv-card__opt" data-cv-pick-attr="{{ cv_opt.attribute_slug }}" role="group" aria-label="{{ cv_opt.attribute_name }}: {{ cv_p.title }}">
@@ -679,11 +669,8 @@
     <div class="cv-card__buy">
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label, cv_unavail and cv_tz. {%- endcomment -%}
-    {%- comment -%} Price on request: the button opens the product page, where the shopper sends an enquiry. {%- endcomment -%}
-    {%- if cv_p.purchase_state == 'on_request' and cv_wl == nil and cv_add_wide -%}
-      <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}"><span class="cv-card__add-label">{{ 'products.enquiry_title' | t }}</span></a>
-    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
+  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -719,7 +706,7 @@
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>
-        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_unavail }}">
+        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_sold_label }}">
           {%- for cv_r in cv_p.variant_matrix -%}{%- if cv_r.price -%}<span hidden data-cv-pick-px="{{ cv_r.id }}">{{ cv_r.price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}{%- endfor -%}
           <button class="cv-card__pick-x" type="button" data-cv-pick-close aria-label="{{ 'general.close' | t }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           {%- for cv_opt in cv_p.options -%}
@@ -834,8 +821,7 @@
     "routes",
     "csrf_token",
     "design_mode",
-    "customer_settings",
-    "shopping"
+    "customer_settings"
   ],
   "settings": [
     {

@@ -136,7 +136,6 @@
   :where(.cv-sr) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   :where(.cv-icon) { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   :where([dir="rtl"] .cv-icon--dir) { transform: scaleX(-1); }
-  :where(.cv-pk-ico) { width: 1.15em; height: 1.15em; vertical-align: -0.2em; stroke-width: 1.6; }
   :where(.cv-grid) { display: grid; gap: var(--cv-grid-gap, clamp(28px, 3vw, 40px)) var(--cv-grid-gap-x, clamp(12px, 1.6vw, 24px)); grid-template-columns: repeat(var(--cv-cols-m, 2), minmax(0, 1fr)); }
   @media (min-width: 750px) { :where(.cv-grid) { grid-template-columns: repeat(var(--cv-cols, 4), minmax(0, 1fr)); } }
   :where(.cv-head) { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 3.4vw, 48px); }
@@ -257,8 +256,6 @@
   .cv-ac__drop a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 16px; font-size: 15px; color: var(--text); text-decoration: none; outline: 0; }
   .cv-ac__drop a:hover, .cv-ac__drop a:focus-visible { background: var(--cv-soft); }
   .cv-ac__drop a[aria-current] { font-weight: 600; }
-  .cv-ac__olink .cv-ac__onum { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: inherit; }
-  .cv-ac__olink .cv-ac__otag { flex: none; padding: 2px 9px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--text); background: var(--cv-soft); border-radius: 999px; }
   @media (prefers-reduced-motion: reduce) { .cv-ac__drop > summary svg { transition: none; } }
   .cv-ac__chip { padding: 6px 14px; font-size: 13px; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; }
   .cv-ac__chip.is-on { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
@@ -468,8 +465,6 @@
   .cv-ac__ship--wait { border-style: dashed; }
   .cv-ac__shiptop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .cv-ac__shipid { display: block; font-size: 12px; }
-  .cv-ac__pcode { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; background: var(--cv-soft); border-radius: var(--cv-radius, 0px); }
-  .cv-ac__pcode strong { letter-spacing: 0.08em; }
   .cv-ac__fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: pointer; font-size: 14px; color: var(--text-muted); }
   .cv-ac__fold > summary::-webkit-details-marker { display: none; }
   .cv-ac__fold[open] > summary .cv-icon { transform: rotate(180deg); }
@@ -565,7 +560,7 @@
         <a class="cv-btn cv-btn--link cv-btn--plain cv-ac__back" href="{{ routes.account_orders_url }}"><svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>{{ 'account.all_orders' | t }}</a>
         <div class="cv-ac__ohead">
           <div><h2 class="cv-h3">{{ 'account.order' | t: number: o.order_number }}</h2>{%- if o.created_at != blank -%}<p class="cv-muted">{{ o.created_at_display }}</p>{%- endif -%}</div>
-          {%- comment -%} The order's three statuses, each in the shopper's language: the order, its payment, its shipping (or pickup).
+          {%- comment -%} The order's three statuses, each in the shopper's language: the order, its payment, its shipping.
             Under them, one note on what is happening after the sale: a delivery issue, a parcel coming back, a return or exchange, a reshipment. {%- endcomment -%}
           {%- assign cv_ak = '' -%}{%- assign cv_rc = o.reship_count | default: 0 -%}
           {%- if o.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}
@@ -576,7 +571,7 @@
           <dl class="cv-ac__states">
             <div><dt>{{ 'account.filter_status' | t }}</dt><dd>{{ o.status_name }}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</dd></div>
             <div><dt>{{ 'account.filter_payment' | t }}</dt><dd>{{ o.financial_status_display }}</dd></div>
-            <div><dt>{% if o.pickup_location %}{{ 'account.state_pickup' | t }}{% else %}{{ 'account.state_shipping' | t }}{% endif %}</dt><dd>{{ o.fulfillment_status_display }}</dd></div>
+            <div><dt>{{ 'account.state_shipping' | t }}</dt><dd>{{ o.fulfillment_status_display }}</dd></div>
           </dl>
         </div>
         {%- comment -%} The order's own actions, each only when the platform gives its address. {%- endcomment -%}
@@ -695,12 +690,7 @@
               </dl>
             {%- endif -%}
             <div class="cv-ac__addrs">
-              {%- if o.pickup_location -%}{%- assign cv_pl = o.pickup_location -%}<div><h3 class="cv-h4">{{ 'account.state_pickup' | t }}</h3>
-                <address dir="auto"><strong>{{ cv_pl.name }}</strong>{%- for line in cv_pl.address_lines -%}<br>{{ line }}{%- endfor -%}{%- if cv_pl.phone_display != blank -%}<br><a href="tel:{{ cv_pl.phone }}">{{ cv_pl.phone_display }}</a>{%- endif -%}</address>
-                {%- if cv_pl.ready_in_label != blank -%}<p class="cv-muted">{{ cv_pl.ready_in_label }}</p>{%- endif -%}
-                {%- if cv_pl.hours != blank -%}<p class="cv-muted" dir="auto">{{ cv_pl.hours }}</p>{%- endif -%}
-                {%- if cv_pl.instructions != blank -%}<p class="cv-muted" dir="auto">{{ cv_pl.instructions }}</p>{%- endif -%}</div>
-              {%- elsif o.shipping_address -%}{%- assign cv_ad = o.shipping_address -%}<div><h3 class="cv-h4">{{ 'account.shipping_address' | t }}</h3>
+              {%- if o.shipping_address -%}{%- assign cv_ad = o.shipping_address -%}<div><h3 class="cv-h4">{{ 'account.shipping_address' | t }}</h3>
                 <address>{{ cv_ad.first_name }} {{ cv_ad.last_name }}<br>{{ cv_ad.address1 }}{% if cv_ad.address2 != blank %}, {{ cv_ad.address2 }}{% endif %}<br>{{ cv_ad.city }} {{ cv_ad.province_name }} {{ cv_ad.postal_code }}<br>{{ cv_ad.country_name }}{% if cv_ad.phone_display != blank %}<br>{{ cv_ad.phone_display }}{% endif %}</address></div>{%- endif -%}
               {%- if o.billing_address -%}{%- assign cv_ad = o.billing_address -%}<div><h3 class="cv-h4">{{ 'account.billing_address' | t }}</h3>
                 <address>{{ cv_ad.first_name }} {{ cv_ad.last_name }}<br>{{ cv_ad.address1 }}{% if cv_ad.address2 != blank %}, {{ cv_ad.address2 }}{% endif %}<br>{{ cv_ad.city }} {{ cv_ad.province_name }} {{ cv_ad.postal_code }}<br>{{ cv_ad.country_name }}{% if cv_ad.phone_display != blank %}<br>{{ cv_ad.phone_display }}{% endif %}</address></div>{%- endif -%}
@@ -711,7 +701,7 @@
           {%- if cv_side -%}
           <aside class="cv-ac__oside" aria-label="{{ 'account.shipments' | t }}">
             {%- comment -%} One card per shipment, in the order given, cancelled ones last and muted; each lists its own items.
-              Its items, dates and timeline fold away (closed); the status, Track parcel and a pickup code stay in view. {%- endcomment -%}
+              Its items, dates and timeline fold away (closed); the status and Track parcel stay in view. {%- endcomment -%}
             {%- for cv_pass in (1..2) -%}
               {%- for f in o.fulfillments -%}
                 {%- assign cv_x = false -%}{%- if f.status == 'cancelled' -%}{%- assign cv_x = true -%}{%- endif -%}
@@ -721,7 +711,6 @@
                     <p><span class="cv-muted cv-ac__shipid">{{ f.display_id }}</span><strong>{{ f.status_display }}</strong>{% if f.carrier != blank %} · {{ f.carrier }}{% endif %}{% if f.tracking_number != blank %} · {{ f.tracking_number }}{% endif %}</p>
                     {%- if f.tracking_url != blank and cv_x == false -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ f.tracking_url }}" target="_blank" rel="noopener">{{ 'account.track' | t }}</a>{%- endif -%}
                   </div>
-                  {%- if f.status == 'ready_for_pickup' and f.pickup_code != blank -%}<p class="cv-ac__pcode"><span>{{ 'account.pickup_code' | t }}</span><strong>{{ f.pickup_code }}</strong></p>{%- endif -%}
                   <details class="cv-ac__fold">
                     <summary>{{ 'account.parcel_details' | t }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                     {%- if f.items.size > 0 -%}
@@ -731,8 +720,6 @@
                       <dl class="cv-ac__marks">
                         {%- if f.shipped_at != blank -%}<div><dt>{{ 'account.shipped_on' | t }}</dt><dd>{{ f.shipped_at_display }}</dd></div>{%- endif -%}
                         {%- if f.delivered_at != blank -%}<div><dt>{{ 'account.delivered_on' | t }}</dt><dd>{{ f.delivered_at_display }}</dd></div>{%- endif -%}
-                        {%- if f.ready_for_pickup_at != blank -%}<div><dt>{{ 'account.pk_ready' | t }}</dt><dd>{{ f.ready_for_pickup_at_display }}</dd></div>{%- endif -%}
-                        {%- if f.picked_up_at != blank -%}<div><dt>{{ 'account.pk_picked' | t }}</dt><dd>{{ f.picked_up_at_display }}</dd></div>{%- endif -%}
                       </dl>
                     {%- endif -%}
                     {%- if f.events.size > 0 -%}
@@ -744,7 +731,7 @@
             {%- endfor -%}
             {%- if o.remaining.size > 0 -%}
               <div class="cv-ac__ship cv-ac__ship--wait">
-                <p><strong>{% if o.pickup_location %}{{ 'account.not_ready' | t }}{% else %}{{ 'account.not_shipped' | t }}{% endif %}</strong></p>
+                <p><strong>{{ 'account.not_shipped' | t }}</strong></p>
                 <ul class="cv-ac__pitems" role="list">{%- for r in o.remaining -%}<li><span dir="auto">{{ r.title }}{% if r.variant_title != blank %} <span class="cv-muted">{{ r.variant_title }}</span>{% endif %}</span><span class="cv-muted">× {{ r.quantity }}</span></li>{%- endfor -%}</ul>
               </div>
             {%- endif -%}
@@ -786,10 +773,10 @@
             <tbody>
             {%- for ord in customer.orders.items -%}
               <tr data-cv-orow>
-                <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><span class="cv-ac__onum"><strong>{{ ord.order_number }}</strong>{%- if ord.pickup_location_name != blank -%}<span class="cv-ac__otag" title="{{ ord.pickup_location_name }}">{{ 'account.state_pickup' | t }}</span>{%- endif -%}</span><span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at_display }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
+                <th scope="row"><a class="cv-ac__olink" href="{{ routes.account_url }}/orders/{{ ord.id }}"><strong>{{ ord.order_number }}</strong><span class="cv-muted">{% if ord.created_at != blank %}{{ ord.created_at_display }} · {% endif %}{{ 'account.items' | t: count: ord.total_items }}</span></a></th>
                 <td data-label="{{ 'account.filter_status' | t }}"><span>{{ ord.status_label.name }}</span>{%- assign cv_ak = '' -%}{%- assign cv_rc = ord.reship_count | default: 0 -%}{%- if ord.delivery_issue_status != blank -%}{%- assign cv_ak = 'account.as_delivery_issue' -%}{%- elsif ord.rto_status == 'returning' -%}{%- assign cv_ak = 'account.as_returning' -%}{%- elsif ord.rto_status == 'awaiting_decision' -%}{%- assign cv_ak = 'account.as_back_at_store' -%}{%- elsif ord.return_status != blank and ord.return_status != 'cancelled' -%}{%- if ord.return_kind == 'exchange' -%}{%- assign cv_ak = 'account.as_exchange_' | append: ord.return_status -%}{%- else -%}{%- assign cv_ak = 'account.as_return_' | append: ord.return_status -%}{%- endif -%}{%- elsif cv_rc > 0 -%}{%- assign cv_ak = 'account.as_reshipped' -%}{%- endif -%}{%- if cv_ak != '' -%}<span class="cv-ac__after">{{ cv_ak | t }}</span>{%- endif -%}</td>
                 <td data-label="{{ 'account.filter_payment' | t }}"><span>{{ ord.financial_status_display }}</span></td>
-                <td data-label="{% if ord.pickup_location_name != blank %}{{ 'account.state_pickup' | t }}{% else %}{{ 'account.state_shipping' | t }}{% endif %}"><span>{{ ord.fulfillment_status_display }}</span></td>
+                <td data-label="{{ 'account.state_shipping' | t }}"><span>{{ ord.fulfillment_status_display }}</span></td>
                 <td class="is-num" data-label="{{ 'cart.total' | t }}"><span>{{ ord.total | money: isolate: true, trim_zeros: cv_tz }}</span></td>
               </tr>
             {%- endfor -%}

@@ -136,7 +136,6 @@
   :where(.cv-sr) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   :where(.cv-icon) { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   :where([dir="rtl"] .cv-icon--dir) { transform: scaleX(-1); }
-  :where(.cv-pk-ico) { width: 1.15em; height: 1.15em; vertical-align: -0.2em; stroke-width: 1.6; }
   :where(.cv-grid) { display: grid; gap: var(--cv-grid-gap, clamp(28px, 3vw, 40px)) var(--cv-grid-gap-x, clamp(12px, 1.6vw, 24px)); grid-template-columns: repeat(var(--cv-cols-m, 2), minmax(0, 1fr)); }
   @media (min-width: 750px) { :where(.cv-grid) { grid-template-columns: repeat(var(--cv-cols, 4), minmax(0, 1fr)); } }
   :where(.cv-head) { display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(24px, 3.4vw, 48px); }
@@ -458,10 +457,6 @@
   .cv-pdp__tab[open] .cv-pdp__mark::after { transform: rotate(0deg); }
   .cv-pdp__tab-a { padding-bottom: 20px; color: var(--text-muted); }
   .cv-pdp__giftonly { margin: 0; padding: 14px 18px; font-size: 14px; background: var(--cv-soft); border-radius: 14px; }
-  .cv-enquiry { display: grid; gap: 12px; }
-  .cv-enquiry__title { margin: 0; font-size: 15px; font-weight: 600; }
-  .cv-enquiry__form { display: grid; gap: 12px; }
-  .cv-enquiry .cv-hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; }
   .cv-pdp__stock { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--text-muted); }
   .cv-pdp__dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--text) 30%, transparent); }
   .cv-pdp__stock.is-ok .cv-pdp__dot { background: var(--status-in-stock); box-shadow: 0 0 0 4px color-mix(in srgb, var(--status-in-stock) 18%, transparent); }
@@ -730,30 +725,10 @@
 {%- assign cv_buy = product -%}
 {%- if cv_sel -%}{%- assign cv_buy = cv_sel -%}{%- endif -%}
 {%- assign cv_can_buy = cv_buy.available_for_sale -%}
-{%- comment -%} Price on request (purchase_state on_request): no price and no buying; the buy box sends an enquiry about the product instead. {%- endcomment -%}
-{%- assign cv_por = false -%}{%- if product.purchase_state == 'on_request' -%}{%- assign cv_por = true -%}{%- assign cv_can_buy = false -%}{%- endif -%}
 {%- assign cv_needs_choice = false -%}
 {%- if product.gift_only -%}{%- assign cv_can_buy = false -%}{%- endif -%}
 {%- if product.options.size > 0 and product.selection_complete == false -%}{%- assign cv_can_buy = false -%}{%- assign cv_needs_choice = true -%}{%- endif -%}
-{%- comment -%} Pickup (ctx.shopping). The chosen variant's stock at each pickup location is on its entry in product.variants (a simple product's on
-  its one variant). In pickup mode every stock figure is the pickup location's, so a variant the shopper cannot buy there and that the
-  location lists as out of stock (or does not list) reads "Not at this store", with the stores that have it. Nothing changes without pickup. {%- endcomment -%}
-{%- assign cv_so = 'products.sold_out' | t -%}{%- assign cv_so_opt = cv_so -%}
-{%- assign cv_pk_v = nil -%}{%- assign cv_pk_away = false -%}{%- assign cv_pk_n = 0 -%}
-{%- if shopping.pickup_available -%}
-  {%- assign cv_pk_vid = cv_sel.id -%}
-  {%- if cv_sel == nil and product.options.size == 0 -%}{%- assign cv_pk_vid = product.variants.first.id -%}{%- endif -%}
-  {%- for v in product.variants -%}{%- if v.id == cv_pk_vid -%}{%- assign cv_pk_v = v -%}{%- break -%}{%- endif -%}{%- endfor -%}
-  {%- for r in cv_pk_v.pickup_availability -%}{%- if r.status != 'out_of_stock' and r.location_id != shopping.pickup_location.id -%}{%- assign cv_pk_n = cv_pk_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-  {%- if shopping.mode == 'pickup' -%}
-    {%- assign cv_so_opt = 'pickup.not_at_store' | t -%}
-    {%- if cv_pk_v and cv_buy.available_for_sale == false -%}
-      {%- assign cv_pk_away = true -%}
-      {%- for r in cv_pk_v.pickup_availability -%}{%- if r.location_id == shopping.pickup_location.id and r.status != 'out_of_stock' -%}{%- assign cv_pk_away = false -%}{%- endif -%}{%- endfor -%}
-      {%- if cv_pk_away -%}{%- assign cv_so = cv_so_opt -%}{%- endif -%}
-    {%- endif -%}
-  {%- endif -%}
-{%- endif -%}
+{%- assign cv_so = 'products.sold_out' | t -%}
 {%- assign cv_price = cv_show.price | default: product.price -%}
 {%- assign cv_td = cv_price.tax_display.current -%}
 {%- assign cv_tr = cv_price.tax_display.regular -%}
@@ -866,9 +841,7 @@
     {%- for cv_col in (1..cv_cols) -%}
     <div class="cv-pdp__info{% if cv_cols > 1 %} cv-pdp__info--{{ cv_col }}{% endif %}">
       {%- if cv_col == 1 -%}
-      {%- comment -%} Pickup refusals show in the pickup notice (partials/pickup-sheet). {%- endcomment -%}
-      {%- assign cv_fn_msg = form_notice.message -%}{%- if form_notice.code contains 'SHOPPING_MODE' or form_notice.code contains 'PICKUP_LOCATION' -%}{%- assign cv_fn_msg = '' -%}{%- endif -%}
-      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if cv_fn_msg == blank %} hidden{% endif %}>{{ cv_fn_msg }}</p>
+      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
       {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled or b.settings.show == false -%}{%- continue -%}{%- endif -%}
@@ -913,9 +886,7 @@
           {%- when 'price' -%}
             {{ b._editor_block_open }}
             <div class="cv-pdp__price-wrap">
-              {%- if cv_por and cv_price == blank -%}
-              <p class="cv-pdp__price cv-price"><span>{{ 'products.price_on_request' | t }}</span></p>
-              {%- elsif cv_price -%}
+              {%- if cv_price -%}
               <p class="cv-pdp__price cv-price">
                 {%- if cv_price.on_sale -%}
                   <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
@@ -1046,9 +1017,9 @@
                          {% if cv_swatch %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label }}"{% endif %}>
                         {%- if cv_swatch -%}
                           {%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-                          <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so_opt }}){% endif %}</span>
+                          <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so }}){% endif %}</span>
                         {%- else -%}
-                          {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so_opt }})</span>{% endif %}
+                          {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
                         {%- endif -%}
                       </a>
                     {%- endfor -%}
@@ -1061,20 +1032,7 @@
           {%- when 'buy_buttons' -%}
             {{ b._editor_block_open }}
             <div class="cv-pdp__buy">
-              {%- if cv_por -%}
-                <div class="cv-enquiry" data-cv-notice-host>
-                  <p class="cv-enquiry__title">{{ 'products.enquiry_title' | t }}</p>
-                  <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
-                  {% form 'contact_submit', class: 'cv-enquiry__form' %}
-                    <input type="hidden" name="product_id" value="{{ product.id }}">
-                    <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="name" autocomplete="name" maxlength="{{ forms.contact.name.max_length | default: 100 }}"></label>
-                    <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }} *</span><input class="cv-input" type="email" name="email" required autocomplete="email" maxlength="{{ forms.contact.email.max_length | default: 254 }}" value="{{ customer.email }}"></label>
-                    <label class="cv-field"><span class="cv-label">{{ 'forms.message' | t }} *</span><textarea class="cv-input" name="body" required rows="4" maxlength="{{ forms.contact.body.max_length | default: 5000 }}"></textarea></label>
-                    <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <button class="cv-btn cv-btn--block" type="submit">{{ 'products.enquiry_send' | t }}</button>
-                  {% endform %}
-                </div>
-              {%- elsif cv_can_buy -%}
+              {%- if cv_can_buy -%}
                 {% form 'cart_add', class: 'cv-pdp__form' %}
                   <input type="hidden" name="product_id" value="{{ product.id }}">
                   {%- if cv_sel -%}<input type="hidden" name="variant_id" value="{{ cv_sel.id }}">{%- endif -%}
@@ -1547,44 +1505,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 {%- comment -%}/partial:notify-me{%- endcomment -%}
                 {%- endif -%}
               {%- endif -%}
-              {%- comment -%} Pickup: in delivery mode a line that opens the stores; in pickup mode where to collect, or the stores that have
-                the variant with one tap to switch, or delivery instead. Each choice posts shopping_mode_set; the page reloads for the new stock. {%- endcomment -%}
-              {%- if shopping.pickup_available -%}
-                {%- assign cv_pk_here = shopping.pickup_location -%}
-                {%- if cv_pk_here == nil -%}
-                  {%- if cv_pk_n > 0 and theme.settings.pickup_also != false -%}
-                  <p class="cv-pk-line"><svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg><button class="cv-pk-link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.also_available' | t: count: cv_pk_n }}</button></p>
-                  {%- endif -%}
-                {%- elsif cv_pk_away -%}
-                  <div class="cv-pk-box" role="group" aria-labelledby="cv-pk-off-{{ product.id }}">
-                    <p class="cv-pk-line"><svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg><span class="cv-pk-off" id="cv-pk-off-{{ product.id }}">{{ 'pickup.not_at' | t: store: cv_pk_here.name }}</span></p>
-                    {%- if cv_pk_n > 0 -%}
-                    <p class="cv-pk-sub">{{ 'pickup.available_at' | t }}</p>
-                    <ul class="cv-pk-avail" role="list">
-                      {%- for r in cv_pk_v.pickup_availability -%}
-                        {%- if r.status == 'out_of_stock' or r.location_id == cv_pk_here.id -%}{%- continue -%}{%- endif -%}
-                        <li>
-                          <span class="cv-pk-avail__name" dir="auto">{{ r.name }}</span>
-                          <span class="cv-pk-avail__stock{% if r.status == 'low_stock' %} cv-pk-avail__stock--low{% endif %}">{{ r.status_label }}</span>
-                          {% form 'shopping_mode_set' %}<input type="hidden" name="mode" value="pickup"><button class="cv-tbtn" type="submit" name="location_id" value="{{ r.location_id }}" aria-label="{{ 'pickup.pick_up_at' | t: store: r.name | escape }}">{{ 'pickup.pick_up_here' | t }}</button>{% endform %}
-                        </li>
-                      {%- endfor -%}
-                    </ul>
-                    {%- else -%}
-                    <p class="cv-muted">{{ 'pickup.no_other_store' | t }}</p>
-                    {%- endif -%}
-                    <div class="cv-pk-acts">
-                      {% form 'shopping_mode_set' %}<input type="hidden" name="mode" value="delivery"><button class="cv-tbtn" type="submit"><svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.75"/><circle cx="16.5" cy="17.5" r="1.75"/></svg> {{ 'pickup.deliver_instead' | t }}</button>{% endform %}
-                    </div>
-                  </div>
-                {%- else -%}
-                  <p class="cv-pk-line">
-                    <svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg>
-                    <span class="cv-pk-line__text">{%- if cv_buy.available_for_sale and cv_pk_v -%}{{ 'pickup.pickup_at' | t: store: cv_pk_here.name }}{%- if cv_pk_here.ready_in_label != blank -%}<span class="cv-pk-line__ready"> · {{ cv_pk_here.ready_in_label }}</span>{%- endif -%}{%- else -%}{{ 'pickup.shopping_at' | t: store: cv_pk_here.name }}{%- endif -%}</span>
-                    <button class="cv-pk-link" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.change' | t }}</button>
-                  </p>
-                {%- endif -%}
-              {%- endif -%}
               {%- if customer_settings.wishlist_enabled -%}
                 {% form 'wishlist_toggle', class: 'cv-pdp__wish' %}
                   <input type="hidden" name="product_id" value="{{ product.id }}">
@@ -1614,8 +1534,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {%- assign cv_sku = cv_show.sku | default: product.sku -%}
             {%- if cv_sku != blank -%}{{ b._editor_block_open }}<p class="cv-muted cv-pdp__sku">{{ 'products.sku' | t }}: {{ cv_sku }}</p>{{ b._editor_block_close }}{%- endif -%}
           {%- when 'availability' -%}
-            {%- comment -%} Price on request has no stock line: the buy box says what to do. {%- endcomment -%}
-            {%- unless cv_por -%}
             {%- assign cv_ps = cv_buy.purchase_state | default: product.purchase_state -%}
             {{ b._editor_block_open }}
             <p class="cv-pdp__stock{% if cv_buy.available_for_sale %} is-ok{% endif %}">
@@ -1634,7 +1552,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
               {%- else -%}{{ cv_so }}{%- endif -%}
             </p>
             {{ b._editor_block_close }}
-            {%- endunless -%}
           {%- when 'share' -%}
             {{ b._editor_block_open }}
             <button class="cv-btn cv-btn--link cv-btn--plain cv-pdp__share" type="button" data-cv-share data-title="{{ product.title | escape }}" data-copied="{{ 'general.link_copied' | t }}">
@@ -1669,7 +1586,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     section exactly as a pick on the page does, and values read sold out as the page's do. The section re-renders for each variant, so the
     bar and the sheet always show the variant on screen. The quick view takes only the info column, never the bar. {%- endcomment -%}
   {%- assign cv_sb = nil -%}
-  {%- if settings.sticky_add_to_cart != false and product.gift_only != true and product.purchase_state != 'on_request' -%}
+  {%- if settings.sticky_add_to_cart != false and product.gift_only != true -%}
     {%- for b in settings.blocks -%}{%- if b.type == 'buy_buttons' and b.disabled != true -%}{%- assign cv_sb = b -%}{%- break -%}{%- endif -%}{%- endfor -%}
   {%- endif -%}
   {%- if cv_sb -%}
@@ -1752,9 +1669,9 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                  {% if cv_swatch %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label }}"{% endif %}>
                 {%- if cv_swatch -%}
                   {%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 80 }}" alt="" loading="lazy">{%- endif -%}
-                  <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so_opt }}){% endif %}</span>
+                  <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so }}){% endif %}</span>
                 {%- else -%}
-                  {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so_opt }})</span>{% endif %}
+                  {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
                 {%- endif -%}
               </a>
             {%- endfor -%}
@@ -1841,9 +1758,9 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                      {% if cv_swatch %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label }}"{% endif %}>
                     {%- if cv_swatch -%}
                       {%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-                      <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so_opt }}){% endif %}</span>
+                      <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so }}){% endif %}</span>
                     {%- else -%}
-                      {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so_opt }})</span>{% endif %}
+                      {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
                     {%- endif -%}
                   </a>
                 {%- endfor -%}
@@ -2722,7 +2639,6 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     "design_mode",
     "phone_countries",
     "localization",
-    "shopping",
     "express",
     "breadcrumbs"
   ],

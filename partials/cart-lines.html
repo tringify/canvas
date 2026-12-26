@@ -78,17 +78,8 @@
                 <button class="cv-line__rm" type="submit" aria-label="{{ 'cart.remove_item' | t: title: cv_rm_name | escape }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
               {% endform %}
             </div>
-            {%- comment -%} Pickup mode: a line the pickup location cannot supply offers another store (the sheet) or delivery. {%- endcomment -%}
             {%- assign cv_qa = line.quantity_available | default: 0 -%}
-            {%- if line.available_for_sale == false and cart.mode == 'pickup' and line.availability_reason == 'not_at_pickup_location' or line.available_for_sale == false and cart.mode == 'pickup' and line.availability_reason == 'insufficient_stock' -%}
-              <div class="cv-pk-lwarn">
-                <p class="cv-line__warn">{{ line.availability_reason_label }}</p>
-                <div class="cv-pk-acts">
-                  <button class="cv-tbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>{{ 'pickup.switch_store' | t }}</button>
-                  {% form 'shopping_mode_set' %}<input type="hidden" name="mode" value="delivery"><button class="cv-tbtn" type="submit">{{ 'pickup.deliver_instead' | t }}</button>{% endform %}
-                </div>
-              </div>
-            {%- elsif line.available_for_sale == false and line.availability_reason == 'insufficient_stock' and cv_qa > 0 -%}
+            {%- if line.available_for_sale == false and line.availability_reason == 'insufficient_stock' and cv_qa > 0 -%}
               {%- comment -%} Short of stock: how many are left (unless the merchant hides stock levels) and a one-tap change to that quantity. {%- endcomment -%}
               <div class="cv-line__fix">
                 <p class="cv-line__warn">{%- if theme.settings.cart_show_stock_left != false -%}{{ 'cart.only_left' | t: count: line.quantity_available }}{%- else -%}{{ line.availability_reason_label }}{%- endif -%}</p>

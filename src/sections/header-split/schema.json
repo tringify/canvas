@@ -12,9 +12,7 @@
     "customer.logged_in",
     "customer_settings",
     "localization",
-    "design_mode",
-    "form_notice",
-    "shopping"
+    "design_mode"
   ],
   "settings": [
     {

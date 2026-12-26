@@ -1,9 +1,6 @@
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label, cv_unavail and cv_tz. {%- endcomment -%}
-    {%- comment -%} Price on request: the button opens the product page, where the shopper sends an enquiry. {%- endcomment -%}
-    {%- if cv_p.purchase_state == 'on_request' and cv_wl == nil and cv_add_wide -%}
-      <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}"><span class="cv-card__add-label">{{ 'products.enquiry_title' | t }}</span></a>
-    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
+  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -39,7 +36,7 @@
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>
-        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_unavail }}">
+        <div class="cv-card__pick" hidden data-cv-pick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ cv_sold_label }}">
           {%- for cv_r in cv_p.variant_matrix -%}{%- if cv_r.price -%}<span hidden data-cv-pick-px="{{ cv_r.id }}">{{ cv_r.price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}{%- endfor -%}
           <button class="cv-card__pick-x" type="button" data-cv-pick-close aria-label="{{ 'general.close' | t }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           {%- for cv_opt in cv_p.options -%}

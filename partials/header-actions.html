@@ -1,17 +1,3 @@
-      {%- comment -%} Delivery or pickup (Theme settings › Pickup), ahead of the blocks; it opens the sheet in partials/pickup-sheet. Nothing renders while the store offers no pickup. {%- endcomment -%}
-      {%- if shopping.pickup_available -%}
-        {%- if theme.settings.pickup_chip != false -%}
-        <button class="cv-pk-chip cv-pk-chip--{{ theme.settings.pickup_chip_style | default: 'text' }}{% if cv_menu.items.size > 0 %} cv-pk-chip--has-mnav{% endif %}" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>
-          <span class="cv-sr">{{ 'pickup.title' | t }}:</span>
-          {%- if shopping.pickup_location -%}
-          <svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg><span class="cv-pk-chip__text">{{ 'pickup.pickup' | t }} · <span dir="auto">{{ shopping.pickup_location.name }}</span></span>
-          {%- else -%}
-          <svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.75"/><circle cx="16.5" cy="17.5" r="1.75"/></svg><span class="cv-pk-chip__text">{{ 'pickup.delivery' | t }}</span>
-          {%- endif -%}
-          <svg class="cv-icon cv-pk-chip__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        {%- endif -%}
-      {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled -%}{%- continue -%}{%- endif -%}
         {%- case b.type -%}
@@ -48,8 +34,6 @@
             {%- endif -%}
           {%- when 'cart' -%}
             {%- if b.settings.show == false -%}{%- continue -%}{%- endif -%}
-            {%- comment -%} An enquiries-only storefront has no cart. {%- endcomment -%}
-            {%- if shop.checkout_enabled == false -%}{%- continue -%}{%- endif -%}
             {{ b._editor_block_open }}
             <a class="cv-hd__icon cv-hd__cart" href="{{ routes.cart_url }}" data-cv-cart-link data-cart-type="{{ theme.settings.cart_type }}">
               <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>

@@ -793,43 +793,6 @@
       }
     },
     {
-      "id": "pickup_chip",
-      "type": "checkbox",
-      "default": true,
-      "editor": {
-        "label": "pickup_chip",
-        "group": "pickup"
-      }
-    },
-    {
-      "id": "pickup_chip_style",
-      "type": "select",
-      "default": "text",
-      "options": [
-        {
-          "value": "text",
-          "label": "opt_pickup_text"
-        },
-        {
-          "value": "icon",
-          "label": "opt_pickup_icon"
-        }
-      ],
-      "editor": {
-        "label": "pickup_chip_style",
-        "group": "pickup"
-      }
-    },
-    {
-      "id": "pickup_also",
-      "type": "checkbox",
-      "default": true,
-      "editor": {
-        "label": "pickup_also",
-        "group": "pickup"
-      }
-    },
-    {
       "id": "custom_css",
       "type": "css",
       "default": "",
@@ -844,6 +807,27 @@
       "id": "retire-live-chat",
       "op": "remove_section",
       "section": "live-chat"
+    },
+    {
+      "id": "drop-pickup-chip",
+      "op": "remove_setting",
+      "from": {
+        "setting": "pickup_chip"
+      }
+    },
+    {
+      "id": "drop-pickup-chip-style",
+      "op": "remove_setting",
+      "from": {
+        "setting": "pickup_chip_style"
+      }
+    },
+    {
+      "id": "drop-pickup-also",
+      "op": "remove_setting",
+      "from": {
+        "setting": "pickup_also"
+      }
     }
   ]
 }

@@ -9,20 +9,6 @@
           <span class="cv-sr">{{ 'general.close' | t }}</span>
         </button>
       </div>
-      {%- comment -%} Phones: the delivery or pickup choice heads the menu sheet (the last tag keeps the line break before the list, as without pickup). {%- endcomment -%}
-      {%- if shopping.pickup_available -%}
-        {%- if theme.settings.pickup_chip != false -%}
-        <button class="cv-mnav__pk" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cv-pickup" data-cv-pk-open>
-          {%- if shopping.pickup_location -%}
-          <svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></svg><span class="cv-mnav__pk-text"><span>{{ 'pickup.pickup' | t }} · <span dir="auto">{{ shopping.pickup_location.name }}</span></span><small>{{ shopping.pickup_location.ready_in_label }}</small></span>
-          {%- else -%}
-          <svg class="cv-icon cv-pk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.75"/><circle cx="16.5" cy="17.5" r="1.75"/></svg><span class="cv-mnav__pk-text"><span>{{ 'pickup.delivery' | t }}</span><small>{{ 'pickup.or_pick_up' | t }}</small></span>
-          {%- endif -%}
-          <span class="cv-sr">{{ 'pickup.change' | t }}</span>
-          <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </button>
-        {%- endif -%}
-      {%- endif %}
       <nav class="cv-mnav__list" aria-label="{{ 'header.main_navigation' | t }}">
         {% for item in cv_menu.items %}
           {% if item.children.size > 0 %}

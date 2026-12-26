@@ -1,6 +1,6 @@
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
-{%- comment -%} Cart summary block: progress to free shipping. Reads cart. A pickup cart is not shipped, so it shows none. {%- endcomment -%}
-{%- if cart.free_shipping and cart.free_shipping.threshold and cart.mode != 'pickup' -%}
+{%- comment -%} Cart summary block: progress to free shipping. Reads cart. {%- endcomment -%}
+{%- if cart.free_shipping and cart.free_shipping.threshold -%}
   <div class="cv-sum__ship">
     {%- if cart.free_shipping.qualified -%}
       <p class="cv-sum__ship-text">{{ 'cart.free_shipping_done' | t }}</p>

@@ -1,14 +1,12 @@
-{%- comment -%} Cart page and drawer: the blocks beside the summary, in the merchant's order: Line items (with the pickup location above them and
+{%- comment -%} Cart page and drawer: the blocks beside the summary, in the merchant's order: Line items (with
   Clear cart below) and the theme and app blocks (Recently viewed, apps). The summary blocks render in partials/cart-summary. Reads cart,
-  shopping, routes, design_mode, restock_notifications, customer; cv_where is 'page' or 'drawer'. {%- endcomment -%}
+  routes, design_mode, restock_notifications, customer; cv_where is 'page' or 'drawer'. {%- endcomment -%}
 {%- for b in settings.blocks -%}
   {%- if b.disabled -%}{%- continue -%}{%- endif -%}
   {%- case b.type -%}
     {%- when 'lines' -%}
       {{ b._editor_block_open }}
       <div class="cv-cart__items" style="--cv-custom-fit: {{ b.settings.custom_image_fit | default: 'contain' }};">
-{%- comment -%}partial:pickup-cart{%- endcomment -%}
-{%- comment -%}/partial:pickup-cart{%- endcomment -%}
 {%- assign cv_ls = b.settings -%}
 {%- comment -%}partial:cart-lines{%- endcomment -%}
 {%- comment -%}/partial:cart-lines{%- endcomment -%}

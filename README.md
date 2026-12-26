@@ -113,7 +113,7 @@ Section and block schemas carry `migrations` (`rename_block`, `settings_to_block
 ## Conventions
 
 - **Print the platform's words.** Prices go through `money`. Tax, shipping and duty notes, offers, stock reasons, gift card statuses and error messages are printed as the platform gives them, in the shopper's language. The theme never calculates with money values or rewords platform text.
-- **Shopper actions use the documented forms** (`cart_add`, `cart_update`, `wishlist_toggle`, `localization_set`, `shopping_mode_set`, …). Every form works without JavaScript as a plain POST; with JavaScript, the platform bridge updates the page in place.
+- **Shopper actions use the documented forms** (`cart_add`, `cart_update`, `wishlist_toggle`, `localization_set`, …). Every form works without JavaScript as a plain POST; with JavaScript, the platform bridge updates the page in place.
 - **Nothing invented on the live store.** Sections without the merchant's content hide on the live store and explain themselves in the editor. Placeholder art, sample videos and sample cards show in the editor only.
 - **Accessibility.** Focus rings show for keyboard use only (see the focus rules in `src/_shared.css`). Drawers, sheets and dialogs trap focus and close on Escape, and phone tap targets are at least 44px.
 - **Overlays in the editor.** Every overlay that starts hidden opens on `tf:section-selected` for its own section and closes on `tf:section-deselected`. In the editor it opens nothing by itself and stores nothing.
@@ -158,10 +158,6 @@ Header and mobile navigation render up to three menu levels; footer menu blocks 
 ### Account
 
 `main-account` covers orders (with refunds and order totals as the platform reports them), addresses (fields from `customer.address_form`, per country), gift cards received and sent, store credit, profile and email confirmation.
-
-### Pickup
-
-While the store offers pickup (`shopping.pickup_available`), the header shows a Delivery / Pickup chip that opens `partials/pickup-sheet.html`. Any `[data-cv-pk-open]` element opens it. Choices post `shopping_mode_set`, and the page reloads because every stock figure follows the mode. Without pickup nothing renders.
 
 ### Wishlist
 
