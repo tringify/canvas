@@ -46,6 +46,7 @@
     {
       "id": "code",
       "type": "text",
+      "translatable": false,
       "default": "",
       "editor": {
         "label": "discount_code",
