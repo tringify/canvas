@@ -32,7 +32,7 @@
 {%- assign cv_menu = cv_menu_b.settings.menu_resolved -%}
 {%- comment -%} A promotion names the menu item it belongs to; without a name it joins the first item that opens a panel. {%- endcomment -%}
 {%- assign cv_first_dd = '' -%}
-{%- for item in cv_menu.items -%}{%- if item.children.size > 0 -%}{%- assign cv_first_dd = item.title | strip | downcase -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- for item in cv_menu.items -%}{%- if item.children.size > 0 -%}{%- assign cv_first_dd = item.source_title | strip | downcase -%}{%- break -%}{%- endif -%}{%- endfor -%}
 
 <header class="cv cv-hd cv-hm tf-scheme-{{ settings.color_scheme }}{% if settings.show_border %} cv-hd--border{% endif %} cv-hm--nav-{{ settings.nav_alignment }}"
         data-cv-header data-cv-type="header-mega" data-added-label="{{ 'products.added' | t }}" data-notice-ms="{{ theme.settings.notice_seconds | times: 1000 }}" data-notice-class="cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %}" data-cancel-label="{{ 'general.cancel' | t }}"{% if customer_settings.wishlist_enabled %}{% assign cv_wmax = customer_settings.wishlist_max_items | default: 0 %} data-cv-wish-count="{{ wishlist.item_count | default: 0 }}" data-cv-wish-max="{{ cv_wmax }}"{% if cv_wmax > 0 %} data-cv-wish-full="{{ 'products.wishlist_full' | t: count: cv_wmax }}"{% endif %}{% endif %} data-sticky="{{ settings.sticky }}">
@@ -374,7 +374,7 @@
         {%- for item in cv_menu.items -%}
           <li class="cv-hm__item{% if item.active %} is-active{% endif %}">
             {%- if item.children.size > 0 -%}
-              {%- assign cv_key = item.title | strip | downcase -%}
+              {%- assign cv_key = item.source_title | strip | downcase -%}
               {%- assign cv_deep = false -%}
               {%- for child in item.children -%}{%- if child.children.size > 0 -%}{%- assign cv_deep = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
               <details class="cv-hd__dd cv-hm__dd" data-cv-dd>
@@ -416,7 +416,7 @@
                       {%- if cv_want != cv_key -%}
                         {%- if design_mode and cv_key == cv_first_dd -%}
                           {%- assign cv_orphan = true -%}
-                          {%- for other in cv_menu.items -%}{%- assign cv_ok = other.title | strip | downcase -%}{%- if other.children.size > 0 and cv_ok == cv_want -%}{%- assign cv_orphan = false -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                          {%- for other in cv_menu.items -%}{%- assign cv_ok = other.source_title | strip | downcase -%}{%- if other.children.size > 0 and cv_ok == cv_want -%}{%- assign cv_orphan = false -%}{%- break -%}{%- endif -%}{%- endfor -%}
                         {%- endif -%}
                         {%- unless cv_orphan -%}{%- continue -%}{%- endunless -%}
                       {%- endif -%}

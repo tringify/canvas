@@ -21,6 +21,7 @@
     {
       "id": "menu_item",
       "type": "text",
+      "translatable": false,
       "default": "",
       "editor": {
         "label": "promo_menu_item",
