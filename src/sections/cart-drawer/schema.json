@@ -114,6 +114,7 @@
     }
   ],
   "blocks": {
+    "accept_app_blocks": true,
     "accept_theme_blocks": true,
     "theme_blocks": [
       "cart-recommendations"

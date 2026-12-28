@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- You can now add app blocks, such as a pay-later message, to the side cart. They sit after the items and scroll with them, so the total and checkout button stay in view
+
 ## 1.0.4
 
 - A menu item named in a setting now works in every language your store uses

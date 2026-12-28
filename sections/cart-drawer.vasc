@@ -2082,6 +2082,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     }
   ],
   "blocks": {
+    "accept_app_blocks": true,
     "accept_theme_blocks": true,
     "theme_blocks": [
       "cart-recommendations"
