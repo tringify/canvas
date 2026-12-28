@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6
+
+- The side cart now opens the moment a shopper adds a product, and shows a waiting row until the item is in
+- The cart count in the header goes up at once. If the store refuses the product, the count goes back and the shopper sees why
+- Totals fade while they are being updated
+
 ## 1.0.5
 
 - You can now add app blocks, such as a pay-later message, to the side cart. They sit after the items and scroll with them, so the total and checkout button stay in view

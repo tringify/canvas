@@ -162,6 +162,9 @@
   @media (prefers-reduced-motion: reduce) { .cv-offers-sheet[open] { animation: none; } }
   @media (scripting: none) { .cv-offers-sheet { position: static; display: block; width: auto; height: auto; box-shadow: none; } .cv-offers-sheet__close, .cv-offers { display: none; } }
   .cv-sum__totals { display: grid; gap: 8px; margin: 0; padding-top: 12px; border-top: 1px solid var(--cv-line); }
+  /* While a change of the cart runs, the old totals fade; the answer brings the new ones. */
+  .cv-sum__totals { transition: opacity 0.15s; }
+  [data-tf-bag-busy] .cv-sum__totals { opacity: 0.4; }
   .cv-sum__totals div { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
   .cv-sum__totals dt, .cv-sum__totals dd { margin: 0; }
   .cv-sum__disc { color: var(--accent); }

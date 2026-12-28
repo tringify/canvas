@@ -8,6 +8,7 @@
       <h2 class="cv-h3" id="cv-cart-drawer-title">{{ 'cart.title' | t }}{% if cart.item_count > 0 %} <span class="cv-muted">({{ cart.item_count }})</span>{% endif %}</h2>
       <button class="cv-drawer__close" type="button" data-cv-cart-close><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.close' | t }}</span></button>
     </div>
+    <div class="cv-drawer__wait" data-tf-bag-pending hidden aria-hidden="true"></div>
     {%- if cart.item_count > 0 -%}
       <div class="cv-drawer__body">
 {%- comment -%}partial:cart-main{%- endcomment -%}
@@ -824,17 +825,35 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+  // Adds from the cart itself, or from the video viewer (which shows its own confirmation), stay where they are.
+  function stays(form) {
+    return !!(document.querySelector("[data-tf-refresh='main-cart']") || (form && form.closest && form.closest("[data-cv-cart-drawer], .cv-cart, [data-cv-story]")));
+  }
+  function cartType() { return drawer() ? drawer().getAttribute("data-cart-type") : "page"; }
+  // The drawer opens on the click and shows the waiting row; the answer then fills in the real items.
+  var openedFor = null;
+  document.addEventListener("tf:action-start", function (e) {
+    var d = e.detail || {}, form = d.form;
+    if (d.action !== "cart_add" || cartType() !== "drawer" || stays(form)) return;
+    // Buy now posts the same form but goes to the checkout: only a change of the cart marks the page busy.
+    queueMicrotask(function () {
+      if (document.documentElement.getAttribute("data-tf-bag-busy") !== "cart_add") return;
+      var el = drawer(), was = el && !el.hidden && el.classList.contains("is-open");
+      if (open() && !was) openedFor = form;
+    });
+  });
+  // Refused: the drawer this add opened closes again, so the reason shows where the shopper was.
+  document.addEventListener("tf:action-error", function (e) {
+    if (openedFor && e.detail && e.detail.form === openedFor) { openedFor = null; close(); }
+  });
   document.addEventListener("tf:action-done", function (e) {
     var d = e.detail || {};
     if (d.action !== "cart_add") return;
-    // Adds from the cart itself, or from the video viewer (which shows its own confirmation), stay where they are.
-    // On the cart page the page is the cart; its refresh can detach the form before this runs.
-    if (document.querySelector("[data-tf-refresh='main-cart']")) return;
-    if (d.form && d.form.closest && d.form.closest("[data-cv-cart-drawer], .cv-cart, [data-cv-story]")) return;
-    var type = drawer() ? drawer().getAttribute("data-cart-type") : "page";
-    if (type === "drawer") open();
-    else if (type === "page") window.location.assign(document.querySelector("[data-cv-cart-link]") ? document.querySelector("[data-cv-cart-link]").getAttribute("href") : "/cart");
-    else toast();
+    openedFor = null;
+    if (stays(d.form)) return;
+    var type = cartType();
+    if (type === "page") window.location.assign(document.querySelector("[data-cv-cart-link]") ? document.querySelector("[data-cv-cart-link]").getAttribute("href") : "/cart");
+    else if (type !== "drawer") toast();
   });
   // Editor preview: selecting this section opens the drawer, selecting any
   // other section (or none) closes it, so the merchant can see what they edit.
