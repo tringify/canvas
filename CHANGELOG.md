@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8
+
+- Menus show all three levels in the header, the phone menu and the footer.
+- A menu heading without a link is plain text, no longer a link that goes nowhere.
+- Menu links set to open in a new tab do so, and the current page is marked in the menu.
+
 ## 1.0.7
 
 - Every message your store has for a shopper now shows on the page: why an item can't be added, a failed sign-up, or a message from an app.
