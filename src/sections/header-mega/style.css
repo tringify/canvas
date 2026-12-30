@@ -406,3 +406,9 @@
   /* The page being shown (aria-current) and the branch it sits in (is-active) are marked, from the menu's own flags. */
   :is(.cv-hd__item, .cv-hm__item).is-active > :is(.cv-hd__link, .cv-hd__dd > .cv-hd__link), .cv-hd__link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   :is(.cv-hd__sublink, .cv-hd__sub3 a, .cv-mnav__row, .cv-mnav__child)[aria-current="page"] { font-weight: 600; color: var(--text); }
+
+/* the store's messages: above everything, dialogs and the side cart included; a click closes one */
+.cv-tell { position: fixed; inset: max(14px, env(safe-area-inset-top)) auto auto 50%; transform: translateX(-50%); z-index: 2147482300; box-sizing: border-box; width: max-content; max-width: min(440px, calc(100vw - 28px)); margin: 0; padding: 14px 18px; border: 0; border-radius: 16px; background: var(--text); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 20%, transparent), 0 14px 40px color-mix(in srgb, var(--text) 30%, transparent); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-align: center; text-transform: none; overflow-wrap: anywhere; cursor: pointer; animation: cv-tell .22s ease-out; }
+.cv-tell[hidden] { display: none; }
+@keyframes cv-tell { from { opacity: 0; transform: translate(-50%, -10px); } }
+@media (prefers-reduced-motion: reduce) { .cv-tell { animation: none; } }

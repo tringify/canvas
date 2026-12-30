@@ -604,6 +604,12 @@
   /* The page being shown (aria-current) and the branch it sits in (is-active) are marked, from the menu's own flags. */
   :is(.cv-hd__item, .cv-hm__item).is-active > :is(.cv-hd__link, .cv-hd__dd > .cv-hd__link), .cv-hd__link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
   :is(.cv-hd__sublink, .cv-hd__sub3 a, .cv-mnav__row, .cv-mnav__child)[aria-current="page"] { font-weight: 600; color: var(--text); }
+
+/* the store's messages: above everything, dialogs and the side cart included; a click closes one */
+.cv-tell { position: fixed; inset: max(14px, env(safe-area-inset-top)) auto auto 50%; transform: translateX(-50%); z-index: 2147482300; box-sizing: border-box; width: max-content; max-width: min(440px, calc(100vw - 28px)); margin: 0; padding: 14px 18px; border: 0; border-radius: 16px; background: var(--text); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 20%, transparent), 0 14px 40px color-mix(in srgb, var(--text) 30%, transparent); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-align: center; text-transform: none; overflow-wrap: anywhere; cursor: pointer; animation: cv-tell .22s ease-out; }
+.cv-tell[hidden] { display: none; }
+@keyframes cv-tell { from { opacity: 0; transform: translate(-50%, -10px); } }
+@media (prefers-reduced-motion: reduce) { .cv-tell { animation: none; } }
 </style>
 {%- comment -%}partial:header-vars{%- endcomment -%}
 <style>
@@ -2272,6 +2278,55 @@
 })();
 </script>
 {%- endif -%}
+<script>
+/* What the store has to tell the shopper: why something was refused, that a request failed, what an app did.
+   A message the page already shows (beside its form, in the theme's own notice) is not repeated. */
+(function () {
+  if (window.__cvTell) return; window.__cvTell = true;
+  var box, hide;
+  /* 2: the page shows it, readable. 1: it is there but still covered, off screen or fading in. 0: nowhere. */
+  function shown(text) {
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), found = 0, n, p, r, top;
+    while ((n = walk.nextNode())) {
+      if (n.nodeValue.indexOf(text) < 0) continue;
+      p = n.parentElement;
+      if (!p || (box && box.contains(p)) || /^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName)) continue;
+      found = 1;
+      if ((p.checkVisibility && !p.checkVisibility({ opacityProperty: true, visibilityProperty: true })) || !p.isConnected) continue;
+      r = p.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth + 1) continue;
+      top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      if (top && (p.contains(top) || top.contains(p))) return 2;
+    }
+    return found;
+  }
+  function close() { clearTimeout(hide); if (box.hidePopover && box.matches(":popover-open")) box.hidePopover(); box.hidden = true; }
+  function show(text, ok) {
+    if (!box) {
+      var head = document.querySelector("header");
+      box = document.createElement("div"); box.className = "cv-tell"; box.hidden = true;
+      if (box.showPopover) box.setAttribute("popover", "manual");
+      if (head) box.style.fontFamily = getComputedStyle(head).fontFamily;
+      box.addEventListener("click", close); document.body.appendChild(box);
+    }
+    close();
+    box.setAttribute("role", ok ? "status" : "alert"); box.classList.toggle("is-bad", !ok);
+    box.hidden = false; if (box.showPopover) box.showPopover();
+    box.textContent = text;
+    hide = setTimeout(close, 5000 + text.length * 40);
+  }
+  function tell(e) {
+    var d = e.detail || {}, text = String(d.message || "").trim(), ok = e.type === "tf:notify" && d.ok !== false;
+    if (text) setTimeout(function () {
+      var at = shown(text);
+      if (at === 0) show(text, ok);
+      else if (at === 1) setTimeout(function () { if (shown(text) < 2) show(text, ok); }, 600);
+    }, 120);
+  }
+  document.addEventListener("tf:notify", tell);
+  document.addEventListener("tf:action-error", tell);
+})();
+</script>
 {% schema %}
 {
   "name": "header-split",

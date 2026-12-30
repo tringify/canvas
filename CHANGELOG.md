@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7
+
+- Every message your store has for a shopper now shows on the page: why an item can't be added, a failed sign-up, or a message from an app.
+
 ## 1.0.6
 
 - The side cart now opens the moment a shopper adds a product, and shows a waiting row until the item is in
