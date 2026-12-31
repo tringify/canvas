@@ -57,7 +57,7 @@
         </div>
       </section>
     {%- endif -%}
-    <p class="cv-notice cv-toast cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %} {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+    <p class="cv-notice cv-toast cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %} {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
     {%- if form_error and form_error.message != blank -%}<p class="cv-notice cv-toast cv-toast--{{ theme.settings.notice_position }}{% if theme.settings.notice_scheme != blank %} tf-scheme-{{ theme.settings.notice_scheme }}{% endif %} cv-notice--error" role="alert" data-cv-toast-error>{{ form_error.message }}</p>{%- endif -%}
 
     {%- assign cv_sec = customer.account_section | default: 'orders' -%}

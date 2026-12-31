@@ -136,6 +136,14 @@
     .cv-room-title--a, .cv-room-title--b { font-size: calc(clamp(56px, 17vw, 120px) * var(--cv-heading-scale, 1) * var(--cv-banner-hs, 1)); }
     .cv-room-title--a { max-width: 92%; }
     .cv-room-title--b { position: static; align-self: flex-end; max-width: 92%; margin-bottom: 6px; }
+    /* Room on a phone: the photo and its pins on top, the second heading, text and buttons below it on the
+       colour scheme, so the words never sit on a light photo or touch a pin. The first heading stays on the photo. */
+    .cv-banner--room .cv-banner__frame { min-height: 0; grid-template-rows: minmax(400px, 64svh) auto; background: var(--bg); }
+    .cv-banner--room .cv-banner__media { grid-area: 1 / 1; }
+    .cv-banner--room .cv-banner__content { grid-area: 2 / 1; position: static; }
+    .cv-banner--room .cv-banner__box { position: static; padding: 22px 20px 26px; gap: 14px; }
+    .cv-banner--room .cv-room-title--a { z-index: 2; }
+    .cv-banner--room .cv-room-title--b { margin: 0; text-shadow: none; }
   }
   .cv-banner__ithumb { width: 52px; height: 52px; border-radius: calc(var(--cv-radius, 16px) * 0.55); }
   .cv-banner__iprice { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }

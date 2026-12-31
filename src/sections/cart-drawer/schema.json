@@ -14,7 +14,8 @@
     "phone_countries",
     "customer_settings",
     "localization",
-    "express"
+    "express",
+    "form_notice"
   ],
   "settings": [
     {

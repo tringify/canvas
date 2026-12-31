@@ -2,7 +2,8 @@
   "name": "main-metaobject",
   "icon": "file",
   "ctx_needs": [
-    "metaobject"
+    "metaobject",
+    "routes"
   ],
   "settings": [
     {

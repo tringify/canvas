@@ -36,7 +36,7 @@
         {%- if post.comments_pagination.has_next -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ post.comments_pagination.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
       </nav>
       {%- endif -%}
-      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
       {%- if post.comments_login_required and customer.logged_in != true -%}
         <p class="cv-muted">{{ 'blog.comment_login' | t }} <a class="cv-tbtn" href="{{ routes.login_url }}">{{ 'header.sign_in' | t }}</a></p>
       {%- else -%}

@@ -9,6 +9,7 @@
       <button class="cv-drawer__close" type="button" data-cv-cart-close><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.close' | t }}</span></button>
     </div>
     <div class="cv-drawer__wait" data-tf-bag-pending hidden aria-hidden="true"></div>
+    {%- if form_notice.message != blank and form_notice.code contains 'STOREFRONT_CART_' -%}<p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-bagnote cv-drawer__note" role="status" data-cv-bag-note dir="auto">{{ form_notice.message }}</p>{%- endif -%}
     {%- if cart.item_count > 0 -%}
       <div class="cv-drawer__body">
 {%- comment -%}partial:cart-main{%- endcomment -%}
@@ -923,6 +924,16 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     if (type === "page") window.location.assign(document.querySelector("[data-cv-cart-link]") ? document.querySelector("[data-cv-cart-link]").getAttribute("href") : "/cart");
     else if (type !== "drawer") toast();
   });
+  // An item the store took out of the cart is named in the drawer; with the drawer closed (and no cart page
+  // on screen) the same words show once in the store message.
+  function gone() {
+    var d = drawer(), n = d && d.querySelector("[data-cv-bag-note]:not([data-said])");
+    if (!n || !d.hidden || document.querySelector("[data-tf-refresh='main-cart']")) return;
+    n.setAttribute("data-said", "");
+    document.dispatchEvent(new CustomEvent("tf:notify", { detail: { message: n.textContent.trim(), ok: true } }));
+  }
+  if (document.readyState === "complete") gone(); else addEventListener("load", gone);
+  document.addEventListener("tf:section-rendered", gone);
   // Editor preview: selecting this section opens the drawer, selecting any
   // other section (or none) closes it, so the merchant can see what they edit.
   document.addEventListener("tf:section-selected", function (e) {

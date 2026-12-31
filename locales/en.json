@@ -700,5 +700,8 @@
   "products.notify_account_phone_button": "Text me when it's back",
   "products.notify_account_phone_note": "We'll text the phone number on your account.",
   "content.gift_cards": "Gift cards",
-  "content.gift_cards_text": "Sent by email on the day you choose"
+  "content.gift_cards_text": "Sent by email on the day you choose",
+  "list.empty_heading": "This page has nothing on it yet",
+  "list.empty_text": "Its content has not been added yet. The shop is open in the meantime.",
+  "general.home": "Home"
 }

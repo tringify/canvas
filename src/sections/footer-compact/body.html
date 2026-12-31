@@ -4,7 +4,7 @@
 <footer data-cv-notice-host class="cv cv-ft cv-fc tf-scheme-{{ settings.color_scheme }} cv-ft--{{ settings.align | default: 'start' }}{% if settings.show_top_border %} cv-fc--border{% endif %}" style="--cv-sp-t: {{ settings.space_top | default: 100 | divided_by: 100.0 }}; --cv-sp-b: {{ settings.space_bottom | default: 100 | divided_by: 100.0 }};">
   <div class="cv-wrap">
 {%- comment -%}partial:footer-notice{%- endcomment -%}
-    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-ft__notice" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'NEWSLETTER' %} hidden{% endif %}>{% unless form_notice.code contains 'NEWSLETTER' %}{{ form_notice.message }}{% endunless %}</p>
+    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-ft__notice" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'NEWSLETTER' or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'NEWSLETTER' or form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
 {%- comment -%}/partial:footer-notice{%- endcomment -%}
     <div class="cv-fc__row">
       {%- if settings.show_store_name -%}

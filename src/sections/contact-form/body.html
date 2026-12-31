@@ -1,7 +1,7 @@
 <section data-cv-notice-host class="cv cv-section cv-cf tf-scheme-{{ settings.color_scheme }}" id="contact">
   <div class="cv-wrap cv-cf__wrap">
     {% blocks %}
-    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
     {% form 'contact_submit', class: 'cv-cf__form' %}
       <div class="cv-cf__two">
         <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="name" autocomplete="name"{% if forms.contact.name.max_length %} maxlength="{{ forms.contact.name.max_length }}"{% endif %}{% if forms.contact.name.required %} required{% endif %} value="{{ customer.display_name }}"></label>

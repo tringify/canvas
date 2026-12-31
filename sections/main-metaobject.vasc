@@ -223,6 +223,9 @@
   .cv-mo__value { margin: 0; }
   .cv-mo__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .cv-mo__img { display: block; max-width: 100%; height: auto; border-radius: var(--cv-radius, 0); }
+  .cv-mo__none { display: grid; gap: 14px; justify-items: start; padding-block: clamp(16px, 4vw, 48px); }
+  .cv-mo__none > * { margin: 0; }
+  .cv-mo__back { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 </style>
 {%- comment -%} One custom content entry: its name, then each filled field under its field name (rich text as text, images whole, references as links), then any app blocks. {%- endcomment -%}
 {%- assign cv_mo = metaobject -%}
@@ -273,7 +276,12 @@
 </section>
 {%- else -%}
 <section class="cv cv-section cv-section--page cv-mo tf-scheme-{{ settings.color_scheme }}">
-  <div class="cv-wrap"><p class="cv-muted">{{ 'list.empty' | t }}</p></div>
+  {%- comment -%} No entry to show: a heading, one plain line and the way back to the shop or the home page. {%- endcomment -%}
+  <div class="cv-wrap cv-mo__none">
+    <h1 dir="auto" class="cv-h2 cv-page-title">{{ 'list.empty_heading' | t }}</h1>
+    <p class="cv-muted">{{ 'list.empty_text' | t }}</p>
+    <div class="cv-mo__back"><a class="cv-btn" href="{{ routes.shop_url }}">{{ 'general.continue_shopping' | t }}</a><a class="cv-btn cv-btn--outline" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></div>
+  </div>
 </section>
 {%- endif -%}
 {% schema %}
@@ -281,7 +289,8 @@
   "name": "main-metaobject",
   "icon": "file",
   "ctx_needs": [
-    "metaobject"
+    "metaobject",
+    "routes"
   ],
   "settings": [
     {

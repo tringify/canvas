@@ -475,6 +475,7 @@
   .cv-notify__now { align-self: start; }
 /* /partial:notify */
   .cv-cart__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .cv-bagnote { margin-bottom: 24px; overflow-wrap: anywhere; }
   .cv-cart__grid { display: grid; gap: clamp(24px, 4vw, 56px); align-items: start; }
   @media (min-width: 990px) { .cv-cart__grid { grid-template-columns: 1fr 400px; } .cv-cart__side { position: sticky; top: 100px; } }
   .cv-cart__side { display: grid; gap: 16px; padding: clamp(20px, 3vw, 32px); background: var(--cv-soft); border-radius: calc(var(--cv-radius, 16px) * 1.25); }
@@ -547,6 +548,7 @@
   <div class="cv-wrap">
     <div class="cv-cart__head"><h1 class="cv-h2 cv-page-title">{{ 'cart.title' | t }}</h1>
       {%- if cart.item_count > 0 -%}<a class="cv-btn cv-btn--link" href="{{ routes.shop_url }}">{{ 'general.continue_shopping' | t }}</a>{%- endif -%}</div>
+    {%- if form_notice.message != blank and form_notice.code contains 'STOREFRONT_CART_' -%}<p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-bagnote" role="status" data-cv-bag-note dir="auto">{{ form_notice.message }}</p>{%- endif -%}
     {%- if cart.item_count > 0 -%}
       <div class="cv-cart__grid">
         <div class="cv-cart__lines">
@@ -2002,7 +2004,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     "design_mode",
     "phone_countries",
     "localization",
-    "express"
+    "express",
+    "form_notice"
   ],
   "settings": [
     {

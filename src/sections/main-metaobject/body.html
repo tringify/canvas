@@ -47,6 +47,11 @@
 </section>
 {%- else -%}
 <section class="cv cv-section cv-section--page cv-mo tf-scheme-{{ settings.color_scheme }}">
-  <div class="cv-wrap"><p class="cv-muted">{{ 'list.empty' | t }}</p></div>
+  {%- comment -%} No entry to show: a heading, one plain line and the way back to the shop or the home page. {%- endcomment -%}
+  <div class="cv-wrap cv-mo__none">
+    <h1 dir="auto" class="cv-h2 cv-page-title">{{ 'list.empty_heading' | t }}</h1>
+    <p class="cv-muted">{{ 'list.empty_text' | t }}</p>
+    <div class="cv-mo__back"><a class="cv-btn" href="{{ routes.shop_url }}">{{ 'general.continue_shopping' | t }}</a><a class="cv-btn cv-btn--outline" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></div>
+  </div>
 </section>
 {%- endif -%}

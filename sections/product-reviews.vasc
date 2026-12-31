@@ -335,7 +335,7 @@
     </div>
 
     <div class="cv-rv__main">
-      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
       {%- if cv_rvc > 0 -%}
         <div class="cv-rv__sort">
           {%- assign cv_sorts = 'newest,highest,lowest,helpful' | split: ',' -%}

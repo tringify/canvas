@@ -12,7 +12,8 @@
     "design_mode",
     "phone_countries",
     "localization",
-    "express"
+    "express",
+    "form_notice"
   ],
   "settings": [
     {

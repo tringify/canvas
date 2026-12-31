@@ -843,7 +843,7 @@
     {%- for cv_col in (1..cv_cols) -%}
     <div class="cv-pdp__info{% if cv_cols > 1 %} cv-pdp__info--{{ cv_col }}{% endif %}">
       {%- if cv_col == 1 -%}
-      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+      <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
       {%- endif -%}
       {%- for b in settings.blocks -%}
         {%- if b.disabled or b.settings.show == false -%}{%- continue -%}{%- endif -%}

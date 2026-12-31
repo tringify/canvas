@@ -4,6 +4,7 @@
   <div class="cv-wrap">
     <div class="cv-cart__head"><h1 class="cv-h2 cv-page-title">{{ 'cart.title' | t }}</h1>
       {%- if cart.item_count > 0 -%}<a class="cv-btn cv-btn--link" href="{{ routes.shop_url }}">{{ 'general.continue_shopping' | t }}</a>{%- endif -%}</div>
+    {%- if form_notice.message != blank and form_notice.code contains 'STOREFRONT_CART_' -%}<p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %} cv-bagnote" role="status" data-cv-bag-note dir="auto">{{ form_notice.message }}</p>{%- endif -%}
     {%- if cart.item_count > 0 -%}
       <div class="cv-cart__grid">
         <div class="cv-cart__lines">

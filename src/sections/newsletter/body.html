@@ -2,7 +2,7 @@
 <section data-cv-notice-host class="cv cv-section cv-nl tf-scheme-{{ settings.color_scheme }}">
   <div class="cv-wrap cv-nl__inner">
     {% blocks %}
-    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank %} hidden{% endif %}>{{ form_notice.message }}</p>
+    <p class="cv-notice {% if form_notice.success %}cv-notice--ok{% else %}cv-notice--error{% endif %}" role="status" data-cv-notice{% if form_notice.message == blank or form_notice.code contains 'STOREFRONT_CART_' %} hidden{% endif %}>{% unless form_notice.code contains 'STOREFRONT_CART_' %}{{ form_notice.message }}{% endunless %}</p>
     {% form 'newsletter_subscribe', class: 'cv-nl__form cv-shell' %}
       <label class="cv-sr" for="cv-nl-email">{{ 'forms.email' | t }}</label>
       <input class="cv-input" id="cv-nl-email" type="email" name="email" required autocomplete="email"{% if forms.newsletter.email.max_length %} maxlength="{{ forms.newsletter.email.max_length }}"{% endif %} placeholder="{{ 'forms.email' | t }}">

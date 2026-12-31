@@ -256,6 +256,7 @@
   .cv-notify__now { align-self: start; }
 /* /partial:notify */
   .cv-cart__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .cv-bagnote { margin-bottom: 24px; overflow-wrap: anywhere; }
   .cv-cart__grid { display: grid; gap: clamp(24px, 4vw, 56px); align-items: start; }
   @media (min-width: 990px) { .cv-cart__grid { grid-template-columns: 1fr 400px; } .cv-cart__side { position: sticky; top: 100px; } }
   .cv-cart__side { display: grid; gap: 16px; padding: clamp(20px, 3vw, 32px); background: var(--cv-soft); border-radius: calc(var(--cv-radius, 16px) * 1.25); }
