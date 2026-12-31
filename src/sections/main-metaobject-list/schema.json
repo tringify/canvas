@@ -37,6 +37,28 @@
       }
     },
     {
+      "id": "page_size",
+      "type": "range",
+      "min": 12,
+      "max": 60,
+      "step": 12,
+      "default": 48,
+      "editor": {
+        "label": "page_size",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "show_search",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "show_search",
+        "info": "show_search_info",
+        "group": "layout"
+      }
+    },
+    {
       "id": "color_scheme",
       "type": "color_scheme",
       "default": "default",

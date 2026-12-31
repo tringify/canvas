@@ -20,7 +20,12 @@ once). In the editor it is rendered hidden so selecting this section can open it
       {%- for p in policies -%}{%- if p.type == 'privacy' or p.type == 'cookie' -%}<a dir="auto" href="{{ p.url }}">{{ p.title }}</a>{%- endif -%}{%- endfor -%}
     </p>
     {%- endif -%}
-    {%- if cv_cs_detailed -%}
+    {%- comment -%} One switch per kind of cookie with a plain explanation: behind Choose cookies (compact, the small first view) or shown at once
+      (detailed). Necessary only and Accept all are the same size and weight in both. {%- endcomment -%}
+    {%- unless cv_cs_detailed -%}
+    <details class="cv-consent__prefs">
+      <summary class="cv-tbtn">{{ 'consent.choose' | t }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    {%- endunless -%}
     {% form 'consent_give', class: 'cv-consent__form cv-consent__form--detailed' %}
       <ul class="cv-consent__cats" role="list">
         <li class="cv-consent__cat">
@@ -34,27 +39,15 @@ once). In the editor it is rendered hidden so selecting this section can open it
         </li>
         {%- endfor -%}
       </ul>
-      <div class="cv-consent__actions">
-        <button class="cv-btn cv-btn--outline cv-btn--sm" type="submit">{{ 'consent.save' | t }}</button>
-        <button class="cv-btn cv-btn--sm" type="submit" name="accept_all" value="1">{{ 'consent.accept_all' | t }}</button>
-      </div>
+      <button class="{% if cv_cs_detailed %}cv-tbtn{% else %}cv-btn cv-btn--sm cv-btn--outline{% endif %} cv-consent__save" type="submit">{{ 'consent.save' | t }}</button>
     {% endform %}
-    {% form 'consent_give', class: 'cv-consent__only' %}<button class="cv-tbtn" type="submit">{{ 'consent.necessary_only' | t }}</button>{% endform %}
-    {%- else -%}
-    <details class="cv-consent__prefs">
-      <summary class="cv-tbtn">{{ 'consent.choose' | t }}<svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      {% form 'consent_give', class: 'cv-consent__form' %}
-        {%- for category in consent.available_categories -%}
-          <label class="cv-check"><input type="checkbox" name="categories" value="{{ category }}"{% if consent.categories contains category %} checked{% endif %}> {{ 'consent.' | append: category | t }}</label>
-        {%- endfor -%}
-        <button class="cv-btn cv-btn--sm cv-btn--outline" type="submit">{{ 'consent.save' | t }}</button>
-      {% endform %}
+    {%- unless cv_cs_detailed -%}
     </details>
+    {%- endunless -%}
     <div class="cv-consent__actions">
-      {% form 'consent_give' %}<button class="cv-btn cv-btn--outline cv-btn--sm" type="submit">{{ 'consent.necessary_only' | t }}</button>{% endform %}
+      {% form 'consent_give' %}<button class="cv-btn cv-btn--sm" type="submit">{{ 'consent.necessary_only' | t }}</button>{% endform %}
       {% form 'consent_give' %}<button class="cv-btn cv-btn--sm" type="submit" name="accept_all" value="1">{{ 'consent.accept_all' | t }}</button>{% endform %}
     </div>
-    {%- endif -%}
     {%- if consent.given -%}
       {% form 'consent_withdraw', class: 'cv-consent__withdraw' %}<button class="cv-tbtn" type="submit">{{ 'consent.withdraw' | t }}</button>{% endform %}
     {%- endif -%}

@@ -216,6 +216,24 @@
               "label": "show_search",
               "group": "content"
             }
+          },
+          {
+            "id": "hint",
+            "type": "text",
+            "default": "@t:header.search_placeholder",
+            "editor": {
+              "label": "search_hint",
+              "group": "content"
+            }
+          },
+          {
+            "id": "button_word",
+            "type": "text",
+            "default": "@t:header.search",
+            "editor": {
+              "label": "search_button_word",
+              "group": "content"
+            }
           }
         ]
       },

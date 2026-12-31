@@ -1,6 +1,11 @@
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
   cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
-    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
+    {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
+      {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
+      <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span class="cv-card__add-label">{{ 'products.customise' | t }}</span>
+      </a>
+    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}

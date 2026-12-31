@@ -24,7 +24,7 @@
             {% form 'email_add', class: 'cv-ac__verify-form' %}
               <input type="hidden" name="email" value="{{ customer.email }}">
               <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
-                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code"></label>
               <button class="cv-btn" type="submit">{{ 'account.verify_confirm' | t }}</button>
             {% endform %}
           </div>
@@ -46,7 +46,7 @@
             {% form 'phone_add', class: 'cv-ac__verify-form' %}
               <input type="hidden" name="phone_number" value="{{ customer.phone }}">
               <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
-                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+                <input class="cv-input cv-ac__verify-code" name="code" required inputmode="numeric" autocomplete="one-time-code"></label>
               <button class="cv-btn" type="submit">{{ 'account.verify_confirm' | t }}</button>
             {% endform %}
           </div>
@@ -475,7 +475,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
       <span class="cv-sr" data-cv-phone-cc-label></span>
     </span>
-    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr" maxlength="24"
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
       pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
     <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
   </div>
@@ -589,7 +589,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
       <span class="cv-sr" data-cv-phone-cc-label></span>
     </span>
-    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr" maxlength="24"
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
       pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
     <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
   </div>
@@ -642,8 +642,8 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <h2 class="cv-h3">{{ 'account.profile' | t }}</h2>
       {% form 'profile_update', class: 'cv-ac__pform' %}
         <div class="cv-ac__two">
-          <label class="cv-field"><span class="cv-label">{{ 'forms.first_name' | t }}</span><input class="cv-input" name="first_name" value="{{ customer.first_name }}" maxlength="100" autocomplete="given-name"></label>
-          <label class="cv-field"><span class="cv-label">{{ 'forms.last_name' | t }}</span><input class="cv-input" name="last_name" value="{{ customer.last_name }}" maxlength="100" autocomplete="family-name"></label>
+          <label class="cv-field"><span class="cv-label">{{ 'forms.first_name' | t }}</span><input class="cv-input" name="first_name" value="{{ customer.first_name }}" autocomplete="given-name"></label>
+          <label class="cv-field"><span class="cv-label">{{ 'forms.last_name' | t }}</span><input class="cv-input" name="last_name" value="{{ customer.last_name }}" autocomplete="family-name"></label>
         </div>
         {%- comment -%} The hidden field is what is sent: it keeps the saved birthday until all three lists are set (or all cleared),
         so a partial choice or a page without the script never erases it. {%- endcomment -%}
@@ -706,7 +706,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
       <span class="cv-sr" data-cv-phone-cc-label></span>
     </span>
-    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr" maxlength="24"
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
       pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
     <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
   </div>
@@ -818,29 +818,51 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   load();
   document.addEventListener("tf:section-rendered", load);
   document.addEventListener("change", function (e) { if (e.target.matches && e.target.matches("[data-cv-country]")) render(e.target.form, e.target.value); });
-  // A complete postal code fills the state, where the platform's postal lookup knows the country
-  // (customer.address_form.postal_lookup: India's PINs). The shopper can still change it; an unknown code changes nothing.
-  var asked = new WeakMap();
-  document.addEventListener("input", function (e) {
-    var t = e.target;
-    if (!t.matches || !t.matches('[data-cv-afields] [name="postal_code"]') || !lookup.url) return;
-    var form = t.form, ci = form && form.querySelector('[name="country_code"]'), cc = ci ? ci.value : "";
-    if ((lookup.countries || []).indexOf(cc) < 0) return;
-    var v = t.value.replace(/\s+/g, "");
-    if (!v || (t.pattern && !new RegExp("^(?:" + t.pattern + ")$").test(v)) || asked.get(form) === cc + v) return;
-    asked.set(form, cc + v);
-    fetch(lookup.url + "?country_code=" + encodeURIComponent(cc) + "&postal_code=" + encodeURIComponent(v), { headers: { Accept: "application/json" } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var p = form.querySelector('[name="province_code"]');
-        if (!d || !d.province_code || !p || t.value.replace(/\s+/g, "") !== v) return;
-        p.value = d.province_code;
-        p.dispatchEvent(new Event("change", { bubbles: true }));
-      })
-      .catch(function () {});
+  // Postal code and state: partials/postal-script asks the platform's lookup (customer.address_form.postal_lookup) with the chosen state.
+  document.addEventListener("change", function (e) {
+    var t = e.target, box = t.closest && t.closest("[data-cv-afields]");
+    if (!box || !/^(postal_code|province_code)$/.test(t.name) || !window.cvPostal || !lookup.url) return;
+    var form = t.form, ci = form && form.querySelector('[name="country_code"]');
+    window.cvPostal({ root: box, url: lookup.url, countries: (lookup.countries || []).join(","), country: ci ? ci.value : "",
+      code: box.querySelector('[name="postal_code"]'), state: box.querySelector('[name="province_code"]') });
   });
 })();
 </script>
+{%- comment -%}partial:postal-script{%- endcomment -%}
+<script>
+// Postal code and state (account addresses and the cart's shipping estimate). After a postal code or a state is chosen, the platform's
+// postal lookup is asked with the country, the code and the state already chosen: a known code fills the state only while it is empty;
+// when the code belongs to another state than the chosen one, the platform's suggestion shows under the code with its button.
+// A state the shopper chose is never changed for them, and nothing stops the form being sent.
+(function () {
+  if (window.cvPostal) return;
+  function clear(root) { root.querySelectorAll("[data-cv-postal]").forEach(function (n) { n.remove(); }); }
+  function hint(code, state, h, done) {
+    var at = code && (code.closest(".cv-field") || code.closest("label") || code); if (!at || !h || !h.message) return;
+    var p = document.createElement("p"), t = document.createElement("span"), b = document.createElement("button");
+    p.className = "cv-postal"; p.setAttribute("data-cv-postal", ""); p.setAttribute("role", "status");
+    t.textContent = h.message; b.type = "button"; b.className = "cv-tbtn"; b.textContent = h.action || h.province_name || h.province_code;
+    b.addEventListener("click", function (e) { e.preventDefault(); state.value = h.province_code; state.dispatchEvent(new Event("change", { bubbles: true })); p.remove(); state.focus(); if (done) done(); });
+    p.appendChild(t); p.appendChild(b); at.insertAdjacentElement("afterend", p);
+  }
+  window.cvPostal = function (o) {
+    clear(o.root);
+    var v = o.code && o.code.value.trim();
+    if (!v || !o.state || !o.url || (o.countries || "").split(",").indexOf(o.country) < 0) return;
+    var my = o.root.__cvPostal = (o.root.__cvPostal || 0) + 1, u = new URL(o.url, location.href);
+    u.searchParams.set("country_code", o.country); u.searchParams.set("postal_code", v); u.searchParams.set("province_code", o.state.value || "");
+    fetch(u.href, { headers: { Accept: "application/json" }, credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || my !== o.root.__cvPostal || !o.state.isConnected) return;
+        if (j.province_code && !o.state.value) { o.state.value = j.province_code; o.state.dispatchEvent(new Event("change", { bubbles: true })); if (o.done) o.done(); }
+        clear(o.root); hint(o.code, o.state, j.postal_hint, o.done);
+      })
+      .catch(function () {});
+  };
+})();
+</script>
+{%- comment -%}/partial:postal-script{%- endcomment -%}
 <script>
 (function () {
   if (window.__cvVerify) return; window.__cvVerify = true;

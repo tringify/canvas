@@ -58,10 +58,10 @@
     {
       "id": "page_size",
       "type": "range",
-      "min": 8,
+      "min": 12,
       "max": 60,
-      "step": 4,
-      "default": 24,
+      "step": 12,
+      "default": 48,
       "editor": {
         "label": "items_per_page",
         "group": "layout"
@@ -70,8 +70,12 @@
     {
       "id": "paging",
       "type": "select",
-      "default": "numbered",
+      "default": "theme",
       "options": [
+        {
+          "value": "theme",
+          "label": "opt_theme_setting"
+        },
         {
           "value": "numbered",
           "label": "opt_numbered"
@@ -87,6 +91,16 @@
       ],
       "editor": {
         "label": "paging",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "show_search",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "show_search",
+        "info": "show_search_info",
         "group": "layout"
       }
     },

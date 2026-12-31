@@ -30,7 +30,7 @@
   .cv-ac__drop { position: relative; min-width: 0; }
   .cv-ac__drop > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; font-size: 15px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; list-style: none; outline: 0; }
   .cv-ac__drop > summary::-webkit-details-marker { display: none; }
-  .cv-ac__drop > summary strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .cv-ac__drop > summary strong { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
   .cv-ac__drop > summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.2s; }
   .cv-ac__drop[open] > summary { color: var(--btn-text); background: var(--btn); border-color: var(--btn); }
   .cv-ac__drop[open] > summary .cv-muted { color: inherit; opacity: 0.75; }
@@ -262,3 +262,7 @@
   .cv-ac__events li span { display: block; font-size: 12px; }
 
   .cv-ac__cnote { margin: 8px 0 0; font-size: 13px; }
+/* partial:postal */
+  .cv-postal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+  .cv-postal .cv-tbtn { font-size: 13.5px; font-weight: 600; color: var(--text); }
+/* /partial:postal */

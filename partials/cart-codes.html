@@ -31,8 +31,10 @@
   </details>
   {%- endunless -%}
   {%- if cv_show_offers -%}
+  {%- comment -%} An advertised code already applied (in any letter case) is not offered again: each code is listed once. {%- endcomment -%}
+  {%- assign cv_applied = ',' -%}{%- for code in cart.coupon_codes -%}{%- assign cv_applied = cv_applied | append: code | upcase | append: ',' -%}{%- endfor -%}
   {%- assign cv_offer_n = 0 -%}
-  {%- for c in cart.advertised_coupons -%}{%- unless cart.coupon_codes contains c.code -%}{%- assign cv_offer_n = cv_offer_n | plus: 1 -%}{%- endunless -%}{%- endfor -%}
+  {%- for c in cart.advertised_coupons -%}{%- assign cv_ck = ',' | append: c.code | upcase | append: ',' -%}{%- unless cv_applied contains cv_ck -%}{%- assign cv_offer_n = cv_offer_n | plus: 1 -%}{%- endunless -%}{%- endfor -%}
   {%- if cv_offer_n > 0 -%}
   <button type="button" class="cv-offers" data-cv-offers-open aria-haspopup="dialog">
     <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
@@ -47,7 +49,7 @@
     </div>
     <ul class="cv-offers__list" role="list">
       {%- for c in cart.advertised_coupons -%}
-        {%- if cart.coupon_codes contains c.code -%}{%- continue -%}{%- endif -%}
+        {%- assign cv_ck = ',' | append: c.code | upcase | append: ',' -%}{%- if cv_applied contains cv_ck -%}{%- continue -%}{%- endif -%}
         <li class="cv-offer{% unless c.eligible %} is-locked{% endunless %}">
           <p class="cv-offer__stub">{{ c.savings_text }}</p>
           <div class="cv-offer__body">

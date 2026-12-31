@@ -45,4 +45,8 @@
     <div class="cv-app-blocks">{%- blocks -%}</div>
   </div>
 </section>
+{%- else -%}
+<section class="cv cv-section cv-section--page cv-mo tf-scheme-{{ settings.color_scheme }}">
+  <div class="cv-wrap"><p class="cv-muted">{{ 'list.empty' | t }}</p></div>
+</section>
 {%- endif -%}

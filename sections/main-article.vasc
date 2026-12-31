@@ -10,6 +10,8 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
+  /* A long word (a product or brand name in any language) breaks inside its box instead of pushing the page wider. */
+  :where(.cv) :where(h1, h2, h3, h4, h5, h6, p, a, li, label, legend, summary, td, th, dt, dd, figcaption, blockquote, button, span) { overflow-wrap: anywhere; }
   :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
@@ -32,8 +34,8 @@
   :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
   :where(.cv-rte li + li) { margin-top: 0.3em; }
 
-  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
-    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-align: center; text-decoration: none; cursor: pointer;
     background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
@@ -50,7 +52,7 @@
   :where(.cv-btn--link:active) { transform: none; }
   :where(.cv-btn--plain)::after { content: none; }
   :where(.cv-btn--block) { width: 100%; }
-  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 4px 16px; font-size: 14px; }
   :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
   :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
   :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
@@ -176,7 +178,7 @@
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
   :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
-  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: anywhere; }
   :where(.cv-blk-text--small) { font-size: 14px; }
   :where(.cv-blk-text--medium) { font-size: 17px; }
   :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
@@ -285,13 +287,13 @@
           <input type="hidden" name="client_mutation_id" value="{{ post.comment_submission_id }}">
           <div class="cv-ar__two">
             {%- if post.comments_name_required -%}
-              <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="author_name" required maxlength="{{ forms.comment.author_name.max_length | default: 255 }}" autocomplete="name"></label>
+              <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="author_name" required{% if forms.comment.author_name.max_length %} maxlength="{{ forms.comment.author_name.max_length }}"{% endif %} autocomplete="name"></label>
             {%- endif -%}
             {%- unless customer.logged_in -%}
-              <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }}</span><input class="cv-input" type="email" name="author_email" required maxlength="{{ forms.comment.author_email.max_length | default: 255 }}" autocomplete="email"></label>
+              <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }}</span><input class="cv-input" type="email" name="author_email" required{% if forms.comment.author_email.max_length %} maxlength="{{ forms.comment.author_email.max_length }}"{% endif %} autocomplete="email"></label>
             {%- endunless -%}
           </div>
-          <label class="cv-field"><span class="cv-label">{{ 'blog.comment' | t }}</span><textarea class="cv-input" name="content" required rows="4" maxlength="{{ forms.comment.content.max_length | default: 5000 }}"></textarea></label>
+          <label class="cv-field"><span class="cv-label">{{ 'blog.comment' | t }}</span><textarea class="cv-input" name="content" required rows="4"{% if forms.comment.content.max_length %} maxlength="{{ forms.comment.content.max_length }}"{% endif %}></textarea></label>
           <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="cv-btn" type="submit">{{ 'blog.post_comment' | t }}</button>
         {% endform %}

@@ -55,7 +55,7 @@
   .cv-pin__thumb { display: block; width: 60px; height: 60px; overflow: hidden; border-radius: calc(var(--cv-radius, 16px) * 0.6); background: var(--media-placeholder); }
   .cv-pin__thumb img, .cv-pin__thumb svg { width: 100%; height: 100%; object-fit: cover; }
   .cv-pin__info { display: grid; gap: 2px; min-width: 0; }
-  .cv-pin__title { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; font-weight: 500; line-height: 1.25; color: inherit; text-decoration: none; }
+  .cv-pin__title { display: block; overflow-wrap: anywhere; font-size: 14px; font-weight: 500; line-height: 1.25; color: inherit; text-decoration: none; }
   .cv-pin__title { transition: opacity 0.2s var(--cv-ease); }
   .cv-pin__title:hover { opacity: 0.65; }
   .cv-pin__price { font-size: 13px; color: var(--media-ink-muted); font-variant-numeric: tabular-nums; }

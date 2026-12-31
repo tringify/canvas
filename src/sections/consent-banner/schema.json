@@ -65,13 +65,18 @@
           "label": "opt_start"
         },
         {
+          "value": "center",
+          "label": "opt_center"
+        },
+        {
           "value": "end",
           "label": "opt_end"
         }
       ],
       "editor": {
         "label": "position",
-        "group": "design"
+        "group": "design",
+        "info": "consent_position_info"
       },
       "visible_if": {
         "setting": "layout",

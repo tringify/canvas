@@ -10,6 +10,8 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
+  /* A long word (a product or brand name in any language) breaks inside its box instead of pushing the page wider. */
+  :where(.cv) :where(h1, h2, h3, h4, h5, h6, p, a, li, label, legend, summary, td, th, dt, dd, figcaption, blockquote, button, span) { overflow-wrap: anywhere; }
   :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
@@ -32,8 +34,8 @@
   :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
   :where(.cv-rte li + li) { margin-top: 0.3em; }
 
-  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
-    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-align: center; text-decoration: none; cursor: pointer;
     background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
@@ -50,7 +52,7 @@
   :where(.cv-btn--link:active) { transform: none; }
   :where(.cv-btn--plain)::after { content: none; }
   :where(.cv-btn--block) { width: 100%; }
-  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 4px 16px; font-size: 14px; }
   :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
   :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
   :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
@@ -176,7 +178,7 @@
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
   :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
-  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: anywhere; }
   :where(.cv-blk-text--small) { font-size: 14px; }
   :where(.cv-blk-text--medium) { font-size: 17px; }
   :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
@@ -264,6 +266,9 @@
   /* Phones with the wishlist heart in the bar: below 520px the account icon leaves the bar for the menu sheet (cv-hd__icon--in-menu),
      so the menu button and the icons still balance around the logo. */
   @media (max-width: 519px) { .cv-hd__icon--in-menu { display: none; } }
+  /* Counter under long text fields (partials/count-script), on every page. */
+  .cv-count { display: block; margin-top: 4px; font-size: 12.5px; text-align: end; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cv-count.is-full { color: var(--accent); }
 /* /partial:header-base */
   /* Split: three equal-weight columns, the navigation (both menu halves with the logo between them) in the middle one.
      The two halves are equal 1fr tracks inside the navigation, so the logo is centred on the page whatever the menu lengths. */
@@ -329,6 +334,7 @@
   .cv-hd__search { padding-block: 8px 18px; }
   .cv-hd__sform { display: flex; align-items: center; gap: 10px; padding-inline-start: 18px; background: var(--cv-soft); border-radius: 999px; }
   .cv-hd__sinput { flex: 1; min-width: 0; height: 48px; font: inherit; font-size: 16px; color: var(--text); background: transparent; border: 0; outline: none; }
+  .cv-hd__sgo { flex: none; }
 /* partial:suggest */
   /* Predictive search suggestions (the header's search panel and the search page): partials/suggest-script.html fills the box */
   .cv-hd__suggest { display: grid; gap: 14px; margin-top: 10px; max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; }
@@ -339,7 +345,7 @@
   @media (min-width: 750px) { .cv-hd__slist--grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
   .cv-hd__sitem { display: flex; align-items: center; gap: 14px; padding: 8px; font-size: 15px; color: var(--text); text-decoration: none; border-radius: 14px; }
   .cv-hd__sitem:hover, .cv-hd__sitem.is-active, .cv-hd__sall:hover, .cv-hd__sall.is-active { background: var(--cv-soft); }
-  .cv-hd__sthumb { flex: none; width: 52px; height: 52px; overflow: hidden; background: var(--surface); border-radius: 10px; }
+  .cv-hd__sthumb { flex: none; width: 52px; height: 52px; overflow: hidden; background: var(--surface); border-radius: var(--cv-r-find, 10px); }
   .cv-hd__sthumb img { width: 100%; height: 100%; object-fit: cover; }
   .cv-hd__stitle { min-width: 0; flex: 1; }
   .cv-hd__stitle mark { color: inherit; background: none; font-weight: 600; }
@@ -394,7 +400,7 @@
     transition: background-color 0.2s var(--cv-ease), box-shadow 0.2s var(--cv-ease); }
   .cv-loc__trigger:hover { background: var(--cv-soft); }
   .cv-loc__trigger--pill { min-height: 36px; padding: 0 10px 0 12px; gap: 6px; font-weight: 500; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
-  .cv-loc__tname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc__tname { min-width: 0; overflow-wrap: anywhere; }
   .cv-loc__tmeta { color: var(--text-muted); white-space: nowrap; }
   .cv-loc__sep { width: 1px; height: 14px; background: var(--cv-line); }
   .cv-loc__chev { width: 14px; height: 14px; color: var(--text-muted); }
@@ -444,7 +450,7 @@
   .cv-loc-dlg__list--modal .cv-loc-dlg__opt[aria-current="true"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text); }
   .cv-loc-dlg__opt .cv-loc__flag { min-width: 30px; height: 20px; font-size: 11px; }
   /* A name in another script runs in its own direction (<bdi>) but lines up with the others. */
-  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .cv-loc-dlg__meta { flex: none; font-size: 13.5px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .cv-loc-dlg__tick { width: 18px; height: 18px; flex: none; }
   .cv-loc-dlg__none { margin: 0; padding: 10px 14px; font-size: 14px; color: var(--text-muted); }
@@ -587,6 +593,29 @@
     .cv-qv__media { position: sticky; top: 0; }
     .cv-qv__info { padding-top: 10px; }
   }
+  /* Arrows on the photos, on every product page layout. */
+  .cv-qv .cv-pdp__stage { position: relative; }
+  .cv-qv .cv-pdp__step { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin-top: -20px;
+    color: var(--text); background: color-mix(in srgb, var(--bg) 92%, transparent); border: 0; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.2s; }
+  .cv-qv .cv-pdp__step:disabled { opacity: 0; pointer-events: none; }
+  .cv-qv .cv-pdp__step--prev { inset-inline-start: 10px; }
+  .cv-qv .cv-pdp__step--next { inset-inline-end: 10px; }
+  .cv-qv .cv-pdp__step .cv-icon { width: 18px; height: 18px; }
+  /* Quick view look (theme setting) on wider screens: a window in the middle, or a sheet from the bottom. The side panel is the rule above. */
+  @media (min-width: 750px) {
+    .cv-qv--window .cv-qv__panel { inset: 50% auto auto 50%; width: min(calc(100vw - 48px), 960px); max-height: min(88vh, 860px); border-radius: calc(var(--cv-radius, 16px) * 1.4);
+      opacity: 0; transform: translate(-50%, -47%) scale(0.98); transition: opacity 0.25s var(--cv-ease), transform 0.35s var(--cv-ease); }
+    [dir="rtl"] .cv-qv--window .cv-qv__panel { inset: 50% 50% auto auto; transform: translate(50%, -47%) scale(0.98); }
+    .cv-qv--window.is-open .cv-qv__panel { opacity: 1; transform: translate(-50%, -50%); }
+    [dir="rtl"] .cv-qv--window.is-open .cv-qv__panel { transform: translate(50%, -50%); }
+    .cv-qv--sheet .cv-qv__panel { inset: auto 0 0; width: min(100%, 1100px); margin-inline: auto; max-height: 88vh;
+      border-radius: calc(var(--cv-radius, 16px) * 1.5) calc(var(--cv-radius, 16px) * 1.5) 0 0; box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 0.35); transform: translateY(105%); }
+    [dir="rtl"] .cv-qv--sheet .cv-qv__panel { transform: translateY(105%); }
+    .cv-qv--sheet.is-open .cv-qv__panel { transform: none; }
+    .cv-qv--sheet .cv-qv__handle { display: block; position: absolute; top: 9px; left: 50%; z-index: 3; width: 40px; height: 5px; margin-left: -20px; border-radius: 5px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+  }
+  @media (min-width: 750px) and (max-width: 989px) { .cv-qv--window .cv-qv__panel, .cv-qv--sheet .cv-qv__panel { width: min(calc(100vw - 48px), 640px); } }
   /* Phones: a bottom sheet */
   @media (max-width: 749px) {
     .cv-qv__panel { inset: auto 0 0; width: auto; max-height: 92svh; border-radius: calc(var(--cv-radius, 16px) * 1.5) calc(var(--cv-radius, 16px) * 1.5) 0 0;
@@ -629,19 +658,40 @@
     --cv-heading-case: {{ theme.settings.heading_case }};
     {% case theme.settings.heading_scale %}{% when '90' %}--cv-heading-scale: 0.9;{% when '115' %}--cv-heading-scale: 1.15;{% else %}--cv-heading-scale: 1;{% endcase %}
     {% case theme.settings.section_spacing %}{% when 'compact' %}--cv-gap-y: clamp(36px, 5vw, 64px);{% when 'relaxed' %}--cv-gap-y: clamp(72px, 10vw, 144px);{% else %}--cv-gap-y: clamp(56px, 8vw, 112px);{% endcase %}
+    {%- comment -%} Card photo corners, background and fit; cart photos; corners of search photos and FAQ boxes (theme settings). "Same as images" sets nothing, so each part keeps its own share of Image corners. {%- endcomment -%}
+    {%- case theme.settings.card_corners -%}{%- when 'square' %} --cv-r-card: 0px;{%- when 'soft' %} --cv-r-card: 8px;{%- when 'round' %} --cv-r-card: 24px;{%- endcase %}
+    {%- case theme.settings.card_image_bg -%}{%- when 'none' %} --cv-card-bg: transparent;{%- when 'custom' %} --cv-card-bg: {{ theme.settings.card_image_bg_colour | default: '#ffffff' | escape }};{%- endcase %}
+    {%- if theme.settings.card_image_fit == 'contain' %} --cv-card-zoom: 1;{%- if theme.settings.card_image_bg == 'none' %} --cv-card-own: auto; --cv-card-ownf: 1;{%- endif -%}{%- endif %}
+    {%- case theme.settings.bag_thumb_ratio -%}{%- when 'card' %} --cv-line-ratio: {{ theme.settings.card_image_ratio }};{%- when 'portrait' %} --cv-line-ratio: 4 / 5;{%- when 'original' %} --cv-line-ratio: auto; --cv-line-ih: auto;{%- endcase %}
+    {%- if theme.settings.bag_thumb_fit == 'whole' %} --cv-line-fit: contain;{%- endif %}
+    {%- if theme.settings.bag_thumb_corners == 'square' %} --cv-line-r: 0px;{%- endif %}
+    {%- if theme.settings.bag_thumb_bg == 'none' %} --cv-line-bg: transparent;{%- endif %}
+    {%- assign cv_bts = theme.settings.bag_thumb_size | default: 100 %} --cv-line-s: {{ cv_bts | divided_by: 100.0 }};
+    {%- case theme.settings.search_photo_corners -%}{%- when 'square' %} --cv-r-find: 0px;{%- when 'soft' %} --cv-r-find: 6px;{%- when 'round' %} --cv-r-find: 16px;{%- endcase %}
+    {%- case theme.settings.faq_corners -%}{%- when 'square' %} --cv-r-faq: 0px;{%- when 'soft' %} --cv-r-faq: 10px;{%- when 'round' %} --cv-r-faq: 24px;{%- endcase %}
   }
+  {%- comment -%} Pop-up corners (theme setting): cookie notice, pop-ups, quick view, cart drawer, menu and filter panels, country picker, age check.
+    "Same as images" leaves each its own rounding; a choice sets one radius for all, and sheets along a phone's bottom edge round their top corners only. {%- endcomment -%}
+  {%- case theme.settings.popup_corners -%}{%- when 'square' -%}{%- assign cv_rp = '0px' -%}{%- when 'soft' -%}{%- assign cv_rp = '12px' -%}{%- when 'round' -%}{%- assign cv_rp = '28px' -%}{%- else -%}{%- assign cv_rp = nil -%}{%- endcase -%}
+  {%- if cv_rp %}
+  .cv-consent:not(.cv-consent--bar) .cv-consent__box, .cv-popup__panel, .cv-qv__panel, .cv-drawer--floating .cv-drawer__panel, .cv-mnav__panel, .cv-loc-dlg, .cv-lp:not(.cv-lp--bar) .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel, .cv-fx-sort__list, .cv-fx--horizontal .cv-fx__pop { border-radius: {{ cv_rp }} !important; }
+  @media (min-width: 768px) { .cv-fx--drawer { border-radius: {{ cv_rp }} !important; } }
+  @media (min-width: 768px) and (max-width: 989px) { .cv-fx--sidebar, .cv-fx--horizontal { border-radius: {{ cv_rp }} !important; } }
+  @media (max-width: 767px) { .cv-fx { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  @media (max-width: 749px) { .cv-consent:not(.cv-consent--bar):not(.cv-consent--modal) .cv-consent__box, .cv-popup:not(.cv-popup--corner) .cv-popup__panel, .cv-qv__panel, .cv-loc-dlg, .cv-lp--sheet .cv-lp__box, .cv-lp--modal .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  {%- endif %}
 </style>
 {%- comment -%}/partial:header-vars{%- endcomment -%}
 {%- comment -%} Header, split layout: the logo in the middle, the menu divided either side of it, the icons on the right.
   It reads the same blocks and store data as the header section, and shares its search, menu sheet, icons and script. {%- endcomment -%}
 {%- comment -%} cv_refresh: this section's name, the key the platform uses to refresh the cart and wishlist counts after an action. {%- endcomment -%}
-{%- assign cv_refresh = 'header-split' -%}{%- assign cv_search_inline = false -%}{%- assign cv_logo_b = nil -%}{%- assign cv_menu_b = nil -%}{%- assign cv_search_on = false -%}{%- assign cv_account_on = false -%}{%- assign cv_wish_on = false -%}{%- assign cv_wish_phone = false -%}{%- assign cv_loc_b = nil -%}
+{%- assign cv_search_hint = 'header.search_placeholder' | t -%}{%- assign cv_search_word = 'header.search' | t -%}{%- assign cv_refresh = 'header-split' -%}{%- assign cv_search_inline = false -%}{%- assign cv_logo_b = nil -%}{%- assign cv_menu_b = nil -%}{%- assign cv_search_on = false -%}{%- assign cv_search_b = nil -%}{%- assign cv_account_on = false -%}{%- assign cv_wish_on = false -%}{%- assign cv_wish_phone = false -%}{%- assign cv_loc_b = nil -%}
 {%- for b in settings.blocks -%}
   {%- if b.disabled -%}{%- continue -%}{%- endif -%}
   {%- case b.type -%}
     {%- when 'logo' -%}{%- if cv_logo_b == nil -%}{%- assign cv_logo_b = b -%}{%- endif -%}
     {%- when 'menu' -%}{%- if cv_menu_b == nil -%}{%- assign cv_menu_b = b -%}{%- endif -%}
-    {%- when 'search' -%}{%- if b.settings.show_search != false -%}{%- assign cv_search_on = true -%}{%- endif -%}
+    {%- when 'search' -%}{%- if b.settings.show_search != false -%}{%- assign cv_search_on = true -%}{%- assign cv_search_b = b -%}{%- endif -%}
     {%- when 'account' -%}{%- if b.settings.show_account != false -%}{%- assign cv_account_on = true -%}{%- endif -%}
     {%- when 'wishlist' -%}{%- if b.settings.show_wishlist != false -%}{%- assign cv_wish_on = true -%}{%- if b.settings.show_on_phones != false and customer_settings.wishlist_enabled -%}{%- assign cv_wish_phone = true -%}{%- endif -%}{%- endif -%}
     {%- when 'localization' -%}{%- if cv_loc_b == nil -%}{%- assign cv_loc_b = b -%}{%- endif -%}
@@ -1068,8 +1118,9 @@
       <form class="cv-hd__sform cv-shell" action="{{ routes.search_url }}" method="get" role="search">
         <label class="cv-sr" for="cv-search-q">{{ 'header.search' | t }}</label>
         <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="cv-hd__sinput" id="cv-search-q" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}"
+        <input class="cv-hd__sinput" id="cv-search-q" type="search" name="q" placeholder="{{ cv_search_b.settings.hint | default: cv_search_hint }}"
                role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-autocomplete="list" aria-expanded="false" aria-controls="cv-suggest" data-cv-suggest-input>
+        <button class="cv-btn cv-btn--sm cv-hd__sgo" type="submit">{{ cv_search_b.settings.button_word | default: cv_search_word }}</button>
         <button class="cv-hd__icon" type="button" data-cv-close="cv-search">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
           <span class="cv-sr">{{ 'general.close' | t }}</span>
@@ -1866,8 +1917,11 @@
       var keyed = p.key && host.querySelector('[data-cv-notice-host="' + (window.CSS && CSS.escape ? CSS.escape(p.key) : p.key) + '"]');
       host = keyed || host.querySelector("[data-cv-notice-host]") || host;
     }
-    noticeIn(host, true, p.msg);
+    var shown = noticeIn(host, true, p.msg);
     if (form.isConnected && !p.keep) form.reset();
+    // Back in stock: the confirmation takes the form's place, with no empty space left behind.
+    var stack = shown && host && host.matches && host.matches(".cv-notify") && host.querySelector(".cv-notify__stack");
+    if (stack) stack.hidden = true;
   });
   onDoc("tf:action-error", function (e) {
     var d = e.detail || {}, form = d.form, host = form && form.closest && form.closest("[data-cv-notice-host]");
@@ -2019,17 +2073,41 @@
 })();
 </script>
 {%- comment -%}/partial:loc-script{%- endcomment -%}
+{%- comment -%}partial:count-script{%- endcomment -%}
+<script>
+// Limits on long text (review, comment, contact message, order note, a fee's text): a counter under the field shows how much of the
+// platform's own maxlength is used (120 / 2000). Short fields show it only near their end. The gift message has its own counter.
+(function () {
+  if (window.__cvCount) { window.__cvCount(); return; }
+  function show(f) {
+    var m = f.maxLength, long = f.matches("textarea"), n = f.__cvCount;
+    if (!(m > 0) || f.hasAttribute("data-cv-gift-msg") || !f.closest(".cv")) return;
+    var used = f.value.length, on = long || (m > 20 && used >= Math.min(m * 0.9, m - 10));
+    if (!n) { if (!on) return; n = f.__cvCount = document.createElement("span"); n.className = "cv-count"; f.insertAdjacentElement("afterend", n); }
+    n.hidden = !on; n.textContent = used + " / " + m; n.classList.toggle("is-full", used >= m);
+    if (used >= m) n.setAttribute("role", "status"); else n.removeAttribute("role");
+  }
+  function all() { document.querySelectorAll("textarea[maxlength]").forEach(show); }
+  document.addEventListener("input", function (e) { var f = e.target; if (f.matches && f.matches("textarea[maxlength], input.cv-input[maxlength]:not([type=search]):not([type=tel])")) show(f); });
+  document.addEventListener("reset", function () { setTimeout(all, 0); });
+  ["tf:section-rendered", "tf:action-done", "section:soft-nav"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(all, 0); }); });
+  window.__cvCount = all;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
+})();
+</script>
+{%- comment -%}/partial:count-script{%- endcomment -%}
 {%- comment -%}/partial:header-script{%- endcomment -%}
 {%- comment -%}partial:quick-view{%- endcomment -%}
-{%- comment -%} Quick view (theme setting "Choose options opens": Quick view). Any link marked data-cv-qv (a card's Choose options, Shop the look,
-  the hero's pins, Featured product) opens its product over the page: a side drawer on wider screens, a bottom sheet on phones.
+{%- comment -%} Quick view (theme settings "Choose options opens": Quick view, and Quick view button). Any link marked data-cv-qv (a card's Choose
+  options or eye button, Shop the look, the hero's pins, Featured product) opens its product over the page. Quick view look: a side panel, a window
+  in the middle or a sheet from the bottom on wider screens; phones always get the bottom sheet.
   The content is the product page's own buy box, rendered by the platform for this product and this shopper (?_sections=main-product on
-  the product's address, so the language, market and prices are the page's): media, title, price, options, quantity, Add to cart and
-  Buy it now. Picking an option renders it again for the new choice. Add to cart posts through the platform like on the product page;
+  the product's address, so the language, market and prices are the page's): the photos with arrows and dots, then the product page's
+  blocks in their order up to and including the buying buttons (no wallet button: it belongs on the product page), then View full details. Picking an option renders it again for the new choice. Add to cart posts through the platform like on the product page;
   after an add the drawer closes and the cart behaves as "After adding to cart" says. When the product cannot be shown (an alternative
   product template without the Product section, a network error) the link opens the product page instead. {%- endcomment -%}
-{%- if theme.settings.card_choose_opens != 'product_page' -%}
-<div class="cv cv-qv" hidden data-cv-qv-root>
+{%- if theme.settings.card_choose_opens != 'product_page' or theme.settings.card_quick_view -%}
+<div class="cv cv-qv cv-qv--{{ theme.settings.quick_view_look | default: 'panel' }}" hidden data-cv-qv-root data-prev="{{ 'general.previous' | t }}" data-next="{{ 'general.next' | t }}">
   <div class="cv-qv__backdrop" data-cv-qv-close></div>
   <div class="cv-qv__panel" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" data-label="{{ 'products.quick_view' | t }}" tabindex="-1" data-cv-qv-panel>
     <span class="cv-qv__handle" aria-hidden="true"></span>
@@ -2153,7 +2231,15 @@
     if (gallery && shown && mediaKey(shown) === mediaKey(gallery)) {
       media = shown;
     } else if (gallery) {
-      gallery.querySelectorAll("[data-cv-gallery-step]").forEach(function (b) { b.remove(); });
+      // Arrows on every layout: the product page draws them for some layouts only.
+      var stage = gallery.querySelector(".cv-pdp__stage"), many = gallery.querySelectorAll("[data-cv-slide]").length > 1;
+      if (stage && many && !stage.querySelector("[data-cv-gallery-step]")) {
+        [["-1", "prev", "m15 6-6 6 6 6"], ["1", "next", "m9 6 6 6-6 6"]].forEach(function (a) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "cv-pdp__step cv-pdp__step--" + a[1]; b.setAttribute("data-cv-gallery-step", a[0]);
+          b.innerHTML = '<svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="' + a[2] + '"/></svg><span class="cv-sr"></span>';
+          b.lastChild.textContent = r.getAttribute("data-" + a[1]) || ""; if (a[0] === "-1") b.disabled = true; stage.appendChild(b);
+        });
+      }
       // Sized for the drawer, not the product page.
       gallery.querySelectorAll("img[sizes]").forEach(function (i) { i.setAttribute("sizes", "(min-width: 990px) 520px, 100vw"); });
       media.appendChild(gallery);
@@ -2161,14 +2247,23 @@
     var col = document.createElement("div"); col.className = "cv-qv__info"; col.setAttribute("data-cv-notice-host", "");
     var notice = pick("[data-cv-notice]");
     if (notice) { notice.hidden = true; notice.textContent = ""; col.appendChild(notice); }
-    var vendor = info.querySelector(".cv-eyebrow"); if (vendor) col.appendChild(vendor);
     var h = document.createElement("h2"); h.className = "cv-h2 cv-pdp__title cv-qv__title"; h.dir = "auto";
     var link = document.createElement("a"); link.href = details.toString(); link.textContent = title.textContent.trim(); h.appendChild(link);
-    col.appendChild(h);
-    var rating = pick(".cv-pdp__rating");
-    if (rating) { rating.setAttribute("href", details.toString().split("#")[0] + "#cv-reviews"); col.appendChild(rating); }
-    [".cv-pdp__price-wrap", ".cv-pdp__stock", ".cv-pdp__options"].forEach(function (sel) { var el = pick(sel); if (el) col.appendChild(el); });
-    col.appendChild(buy);
+    // The product page's blocks in their order, up to and including the buying buttons. The title becomes a link to the page;
+    // breadcrumbs and the wallet button stay on the product page.
+    var kids = [];
+    sec.querySelectorAll(".cv-pdp__info").forEach(function (i) { kids.push.apply(kids, i.children); });
+    for (var k = 0; k < kids.length; k++) {
+      var el = kids[k];
+      if (el === notice || /^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName)) continue;
+      if (el === title || el.contains(title)) { col.appendChild(h); continue; }
+      if (el.matches(".cv-crumbs, .cv-xc") || el.querySelector(".cv-crumbs, .cv-xc")) continue;
+      col.appendChild(el);
+      if (el === buy || el.contains(buy)) break;
+    }
+    if (!h.parentNode) col.insertBefore(h, notice && notice.parentNode === col ? notice.nextSibling : col.firstChild);
+    var rating = col.querySelector(".cv-pdp__rating");
+    if (rating) rating.setAttribute("href", details.toString().split("#")[0] + "#cv-reviews");
     var more = part(r, "details").content.firstElementChild.cloneNode(true); more.href = details.toString(); col.appendChild(more);
     // Option links are written for the product page ("?size=m"): they resolve against the product's address.
     col.querySelectorAll(".cv-pdp__value[href]").forEach(function (a) { absolute(a, details); a.setAttribute("data-cv-qv-option", ""); });
@@ -2178,6 +2273,7 @@
     var scheme = (sec.className.match(/\btf-scheme-\S+/) || [])[0]; if (scheme) panel.classList.add(scheme);
     panel.setAttribute("aria-label", link.textContent || panel.getAttribute("data-label"));
     body.replaceChildren(grid);
+    var track = grid.querySelector("[data-cv-gallery-track]"); if (track) requestAnimationFrame(function () { track.dispatchEvent(new Event("scroll")); });
     return true;
   }
   // Fetch the product section for href and show it. Resolves false when there is nothing to show (the caller opens the page).
@@ -2550,6 +2646,24 @@
             "default": true,
             "editor": {
               "label": "show_search",
+              "group": "content"
+            }
+          },
+          {
+            "id": "hint",
+            "type": "text",
+            "default": "@t:header.search_placeholder",
+            "editor": {
+              "label": "search_hint",
+              "group": "content"
+            }
+          },
+          {
+            "id": "button_word",
+            "type": "text",
+            "default": "@t:header.search",
+            "editor": {
+              "label": "search_button_word",
               "group": "content"
             }
           }

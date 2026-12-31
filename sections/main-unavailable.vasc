@@ -10,6 +10,8 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
+  /* A long word (a product or brand name in any language) breaks inside its box instead of pushing the page wider. */
+  :where(.cv) :where(h1, h2, h3, h4, h5, h6, p, a, li, label, legend, summary, td, th, dt, dd, figcaption, blockquote, button, span) { overflow-wrap: anywhere; }
   :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
@@ -32,8 +34,8 @@
   :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
   :where(.cv-rte li + li) { margin-top: 0.3em; }
 
-  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
-    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-align: center; text-decoration: none; cursor: pointer;
     background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
@@ -50,7 +52,7 @@
   :where(.cv-btn--link:active) { transform: none; }
   :where(.cv-btn--plain)::after { content: none; }
   :where(.cv-btn--block) { width: 100%; }
-  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 4px 16px; font-size: 14px; }
   :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
   :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
   :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
@@ -176,7 +178,7 @@
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
   :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
-  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: anywhere; }
   :where(.cv-blk-text--small) { font-size: 14px; }
   :where(.cv-blk-text--medium) { font-size: 17px; }
   :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
@@ -409,7 +411,7 @@
     transition: background-color 0.2s var(--cv-ease), box-shadow 0.2s var(--cv-ease); }
   .cv-loc__trigger:hover { background: var(--cv-soft); }
   .cv-loc__trigger--pill { min-height: 36px; padding: 0 10px 0 12px; gap: 6px; font-weight: 500; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
-  .cv-loc__tname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc__tname { min-width: 0; overflow-wrap: anywhere; }
   .cv-loc__tmeta { color: var(--text-muted); white-space: nowrap; }
   .cv-loc__sep { width: 1px; height: 14px; background: var(--cv-line); }
   .cv-loc__chev { width: 14px; height: 14px; color: var(--text-muted); }
@@ -459,7 +461,7 @@
   .cv-loc-dlg__list--modal .cv-loc-dlg__opt[aria-current="true"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text); }
   .cv-loc-dlg__opt .cv-loc__flag { min-width: 30px; height: 20px; font-size: 11px; }
   /* A name in another script runs in its own direction (<bdi>) but lines up with the others. */
-  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .cv-loc-dlg__meta { flex: none; font-size: 13.5px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .cv-loc-dlg__tick { width: 18px; height: 18px; flex: none; }
   .cv-loc-dlg__none { margin: 0; padding: 10px 14px; font-size: 14px; color: var(--text-muted); }
@@ -537,7 +539,28 @@ text, a way to try again, and the store's name as a wordmark across the foot. {%
     --cv-heading-case: {{ theme.settings.heading_case }};
     {% case theme.settings.heading_scale %}{% when '90' %}--cv-heading-scale: 0.9;{% when '115' %}--cv-heading-scale: 1.15;{% else %}--cv-heading-scale: 1;{% endcase %}
     {% case theme.settings.section_spacing %}{% when 'compact' %}--cv-gap-y: clamp(36px, 5vw, 64px);{% when 'relaxed' %}--cv-gap-y: clamp(72px, 10vw, 144px);{% else %}--cv-gap-y: clamp(56px, 8vw, 112px);{% endcase %}
+    {%- comment -%} Card photo corners, background and fit; cart photos; corners of search photos and FAQ boxes (theme settings). "Same as images" sets nothing, so each part keeps its own share of Image corners. {%- endcomment -%}
+    {%- case theme.settings.card_corners -%}{%- when 'square' %} --cv-r-card: 0px;{%- when 'soft' %} --cv-r-card: 8px;{%- when 'round' %} --cv-r-card: 24px;{%- endcase %}
+    {%- case theme.settings.card_image_bg -%}{%- when 'none' %} --cv-card-bg: transparent;{%- when 'custom' %} --cv-card-bg: {{ theme.settings.card_image_bg_colour | default: '#ffffff' | escape }};{%- endcase %}
+    {%- if theme.settings.card_image_fit == 'contain' %} --cv-card-zoom: 1;{%- if theme.settings.card_image_bg == 'none' %} --cv-card-own: auto; --cv-card-ownf: 1;{%- endif -%}{%- endif %}
+    {%- case theme.settings.bag_thumb_ratio -%}{%- when 'card' %} --cv-line-ratio: {{ theme.settings.card_image_ratio }};{%- when 'portrait' %} --cv-line-ratio: 4 / 5;{%- when 'original' %} --cv-line-ratio: auto; --cv-line-ih: auto;{%- endcase %}
+    {%- if theme.settings.bag_thumb_fit == 'whole' %} --cv-line-fit: contain;{%- endif %}
+    {%- if theme.settings.bag_thumb_corners == 'square' %} --cv-line-r: 0px;{%- endif %}
+    {%- if theme.settings.bag_thumb_bg == 'none' %} --cv-line-bg: transparent;{%- endif %}
+    {%- assign cv_bts = theme.settings.bag_thumb_size | default: 100 %} --cv-line-s: {{ cv_bts | divided_by: 100.0 }};
+    {%- case theme.settings.search_photo_corners -%}{%- when 'square' %} --cv-r-find: 0px;{%- when 'soft' %} --cv-r-find: 6px;{%- when 'round' %} --cv-r-find: 16px;{%- endcase %}
+    {%- case theme.settings.faq_corners -%}{%- when 'square' %} --cv-r-faq: 0px;{%- when 'soft' %} --cv-r-faq: 10px;{%- when 'round' %} --cv-r-faq: 24px;{%- endcase %}
   }
+  {%- comment -%} Pop-up corners (theme setting): cookie notice, pop-ups, quick view, cart drawer, menu and filter panels, country picker, age check.
+    "Same as images" leaves each its own rounding; a choice sets one radius for all, and sheets along a phone's bottom edge round their top corners only. {%- endcomment -%}
+  {%- case theme.settings.popup_corners -%}{%- when 'square' -%}{%- assign cv_rp = '0px' -%}{%- when 'soft' -%}{%- assign cv_rp = '12px' -%}{%- when 'round' -%}{%- assign cv_rp = '28px' -%}{%- else -%}{%- assign cv_rp = nil -%}{%- endcase -%}
+  {%- if cv_rp %}
+  .cv-consent:not(.cv-consent--bar) .cv-consent__box, .cv-popup__panel, .cv-qv__panel, .cv-drawer--floating .cv-drawer__panel, .cv-mnav__panel, .cv-loc-dlg, .cv-lp:not(.cv-lp--bar) .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel, .cv-fx-sort__list, .cv-fx--horizontal .cv-fx__pop { border-radius: {{ cv_rp }} !important; }
+  @media (min-width: 768px) { .cv-fx--drawer { border-radius: {{ cv_rp }} !important; } }
+  @media (min-width: 768px) and (max-width: 989px) { .cv-fx--sidebar, .cv-fx--horizontal { border-radius: {{ cv_rp }} !important; } }
+  @media (max-width: 767px) { .cv-fx { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  @media (max-width: 749px) { .cv-consent:not(.cv-consent--bar):not(.cv-consent--modal) .cv-consent__box, .cv-popup:not(.cv-popup--corner) .cv-popup__panel, .cv-qv__panel, .cv-loc-dlg, .cv-lp--sheet .cv-lp__box, .cv-lp--modal .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  {%- endif %}
 </style>
 {%- comment -%}/partial:header-vars{%- endcomment -%}
 <header class="cv-gate__top">

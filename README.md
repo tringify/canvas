@@ -7,7 +7,7 @@ What's included:
 - 70 sections covering every storefront page: home-page sections, product, listings, search, cart and cart drawer, account, sign-in, blog, gift cards, wishlist, the gate pages (coming soon, password, maintenance) and the overlays (cookie banner, age gate, country prompt, popups).
 - 20 theme blocks for section content (headings, text, buttons, images, slides, tiles, footer columns).
 - Three header layouts and three footer layouts, swappable in the editor.
-- Three style presets: **Everyday**, **Editorial** and **Night**.
+- Two style presets besides the default look: **Editorial** and **Night**.
 - Storefront text in ten languages (en, de, es, fr, it, ar, he, hi, th, zh-TW) and editor labels in five (en, de, es, fr, it).
 - A demo catalog for local previews.
 
@@ -130,7 +130,7 @@ The footer is made of theme blocks plus its own bottom-bar blocks: `copyright` (
 
 ### Navigation
 
-Header and mobile navigation render up to three menu levels; footer menu blocks render top-level items only. Every placement supports items without a link (rendered as labels) and links that open in a new tab. Read the selected menu from `settings.menu_resolved` (or `b.settings.menu_resolved` in a block); `ctx.menus` holds summaries, not trees. Leave out "View all" when a parent has no destination.
+Header and mobile navigation render up to three menu levels; footer menu blocks render them too. Every placement supports items without a link (rendered as labels) and links that open in a new tab. Read the selected menu from `settings.menu_resolved` (or `b.settings.menu_resolved` in a block); `ctx.menus` holds summaries, not trees. Leave out "View all" when a parent has no destination.
 
 ### Country and language picker
 
@@ -143,17 +143,23 @@ Header and mobile navigation render up to three menu levels; footer menu blocks 
 - **3D models** load `<model-viewer>` from jsDelivr, pinned with an SRI hash in `main-product`, only when a model slide nears the screen. To change the version, update the URL and the `sha384-` hash together.
 - **Sticky add to cart**: a bar that shows while the Buy buttons block is out of view, with optional variant picking (inline values or a sheet), quantity and a wishlist heart. It holds no form of its own: it drives the block's form, so the cart, button feedback and express checkout all read one form.
 - **Gift cards**: the recipient fields take every `maxlength` from `ctx.forms.cart_add`. The "Send on" picker posts the shopper's chosen moment as RFC 3339 with its offset. Cart lines print `deliver_at_display` as given, and the theme never formats the time.
-- **Quick view** (`partials/quick-view.*`): Choose options on cards opens the product page's own buy box in a drawer, fetched with `?_sections=main-product`.
+- **Quick view** (`partials/quick-view.*`): Choose options on cards, and the eye button that Theme settings › Product cards › Quick view button adds to every card (off by default), open the product page's own blocks up to the buying buttons, fetched with `?_sections=main-product`. The photos have arrows and dots; View full details leads to the page. Quick view look: a side panel, a window in the middle or a sheet from the bottom; phones always use the sheet. There is no wallet button in quick view.
 
 ### Listings and search
 
 - **Filters** (`partials/facets-*`): sidebar, filter bar or drawer layouts, and a bottom sheet on phones. Every choice is a link or GET form, so the state lives in the URL. Long value lists get a search and load the platform's further pages in place. Applied ranges print through `format_number` and the price through `money`.
-- **Paging** (`partials/pager.html`): numbered pages, a Load more button or infinite scroll. Product grids follow the returned links past the numbered pages. Each content group in search has its own items and previous and next links.
+- **Paging** (`partials/pager.html`): Theme settings › Layout › How more products load picks page numbers (the default), a Load more button or loading on scroll, for product lists, search, collections, categories, brands, vendors, custom content and the blog alike; a list section can still choose its own. Coming back from a product shows the same items at the same place; filters and sorting start the list again. Items per page is 12 to 60 on every list section, 48 by default. Lists of collections, categories, brands, vendors, custom content and the blog have a search box (Show search, on by default) while the store's search is on. Product grids follow the returned links past the numbered pages. Each content group in search has its own items and previous and next links.
 - **Predictive search**: one implementation (`partials/suggest-script.html`, `window.cvSuggest`) for the header and the search page, fetching `routes.search_suggest_url`.
+
+### Product cards and cart photos
+
+Theme settings › Product cards: image shape and fit (Fill the frame or Show the whole image, which never crops), Card photo background (light tint, none or your own colour), Card photo corners (same as images, square, soft or round; with the whole photo and no background the photo itself gets the corners), Show offers (the first offer the store shows on product cards), Quick view button and Quick view look. A product that an app finishes (a design, a photo or a text given on its page) shows Customise instead of quick add on every card, in Recently viewed in the cart, and for free gifts and bundle suggestions. Theme settings › Cart: Cart photo shape, fit, corners, background and size, for the cart page and the cart drawer.
+
+Theme settings › Layout also has Pop-up corners (cookie notice, pop-ups, quick view, cart drawer, menus, filter panels, country picker), Search photo corners (the search suggestions) and FAQ box corners (Lines between questions, or each question in a square, soft or round box).
 
 ### Cart
 
-`main-cart` and `cart-drawer` are made of blocks in the merchant's order. Line items and app blocks (such as Recently viewed) render beside the summary (`partials/cart-main`). Free shipping progress, offers, discount codes, totals, price notes, the order limit notice, optional services, the shopper's note, the shipping estimate, checkout and express checkout render in the summary (`partials/cart-summary`). Checkout always shows, and stays disabled while the platform says the cart cannot check out (`cart.checkout_ready`). It names its reason with `aria-describedby`.
+After adding to cart (Theme settings › Cart) shows a message by default, with a View cart button that opens the cart drawer; it can open the drawer or go to the cart page instead. The cart icon in the header opens the drawer unless the store sends shoppers to the cart page. `main-cart` and `cart-drawer` are made of blocks in the merchant's order. Line items and app blocks (such as Recently viewed) render beside the summary (`partials/cart-main`). Free shipping progress, offers, discount codes, totals, price notes, the order limit notice, optional services, the shopper's note, the shipping estimate, checkout and express checkout render in the summary (`partials/cart-summary`). Checkout always shows, and stays disabled while the platform says the cart cannot check out (`cart.checkout_ready`). It names its reason with `aria-describedby`.
 
 ### Account
 
@@ -167,7 +173,9 @@ Header and mobile navigation render up to three menu levels; footer menu blocks 
 
 - **Gate pages** (`main-coming-soon`, `main-password`, `main-maintenance`; shared parts in `partials/gate-*`) render without the header and footer, so they bring their own top row and footer. Every form is a plain POST without JavaScript. The maintenance page checks every 30 seconds whether the store is back.
 - **Age gate**: rendered only while `ctx.age_gate.show` is true. The platform's runtime handles focus, remembering the answer and declining.
-- **Cookie banner**, **country prompt** and **popups**: several layouts each. The platform decides when the banner and the prompt show. Popups remember they were seen in the browser's local or session storage, never in a cookie, and wait for the other overlays.
+- **Cookie banner**: a corner card on the left, in the centre or on the right, a bar along the bottom, a centred dialog or a side panel. Necessary only and Accept all are the same size; Choose cookies shows one switch per kind with a plain explanation; the footer's Cookie preferences link opens it again on every page.
+- **Header search**: each header's Search block has its own hint (Search products) and button word (Search).
+- **Country prompt** and **popups**: several layouts each. The platform decides when the banner and the prompt show. Popups remember they were seen in the browser's local or session storage, never in a cookie, and wait for the other overlays.
 
 ## Documentation
 

@@ -81,7 +81,7 @@
     transition: background-color 0.2s var(--cv-ease), box-shadow 0.2s var(--cv-ease); }
   .cv-loc__trigger:hover { background: var(--cv-soft); }
   .cv-loc__trigger--pill { min-height: 36px; padding: 0 10px 0 12px; gap: 6px; font-weight: 500; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
-  .cv-loc__tname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc__tname { min-width: 0; overflow-wrap: anywhere; }
   .cv-loc__tmeta { color: var(--text-muted); white-space: nowrap; }
   .cv-loc__sep { width: 1px; height: 14px; background: var(--cv-line); }
   .cv-loc__chev { width: 14px; height: 14px; color: var(--text-muted); }
@@ -131,7 +131,7 @@
   .cv-loc-dlg__list--modal .cv-loc-dlg__opt[aria-current="true"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text); }
   .cv-loc-dlg__opt .cv-loc__flag { min-width: 30px; height: 20px; font-size: 11px; }
   /* A name in another script runs in its own direction (<bdi>) but lines up with the others. */
-  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .cv-loc-dlg__meta { flex: none; font-size: 13.5px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .cv-loc-dlg__tick { width: 18px; height: 18px; flex: none; }
   .cv-loc-dlg__none { margin: 0; padding: 10px 14px; font-size: 14px; color: var(--text-muted); }

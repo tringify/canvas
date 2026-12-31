@@ -91,7 +91,7 @@
             {%- endfor -%}
           </fieldset>
           <label class="cv-field"><span class="cv-label">{{ 'reviews.title' | t }}{% unless cv_ft.required %} <span class="cv-rv__opt">{{ 'reviews.optional' | t }}</span>{% endunless %}</span>
-            <input class="cv-input" name="title" maxlength="{{ cv_ft.max_length | default: 200 }}"{% if cv_tmin > 0 %} minlength="{{ cv_tmin }}"{% endif %}{% if cv_ft.required %} required{% endif %}></label>
+            <input class="cv-input" name="title"{% if cv_ft.max_length %} maxlength="{{ cv_ft.max_length }}"{% endif %}{% if cv_tmin > 0 %} minlength="{{ cv_tmin }}"{% endif %}{% if cv_ft.required %} required{% endif %}></label>
           <div class="cv-field">
             <label class="cv-label" for="cv-rv-content-{{ product.id }}">{{ 'reviews.body' | t }}</label>
             <textarea class="cv-input" id="cv-rv-content-{{ product.id }}" name="content" rows="5"{% if cv_fc.required != false %} required{% endif %}{% if cv_cmin > 0 %} minlength="{{ cv_cmin }}"{% endif %}{% if cv_cmax > 0 %} maxlength="{{ cv_cmax }}"{% endif %} aria-describedby="cv-rv-count-{{ product.id }}" data-cv-rv-content></textarea>
@@ -103,9 +103,9 @@
           {%- unless customer.logged_in -%}
           <div class="cv-rv__two">
             <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}{% unless cv_fn.required %} <span class="cv-rv__opt">{{ 'reviews.optional' | t }}</span>{% endunless %}</span>
-              <input class="cv-input" name="reviewer_name" autocomplete="name" maxlength="{{ cv_fn.max_length | default: 100 }}"{% if cv_nmin > 0 %} minlength="{{ cv_nmin }}"{% endif %}{% if cv_fn.required %} required{% endif %}></label>
+              <input class="cv-input" name="reviewer_name" autocomplete="name"{% if cv_fn.max_length %} maxlength="{{ cv_fn.max_length }}"{% endif %}{% if cv_nmin > 0 %} minlength="{{ cv_nmin }}"{% endif %}{% if cv_fn.required %} required{% endif %}></label>
             <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }}{% unless cv_fe.required %} <span class="cv-rv__opt">{{ 'reviews.optional' | t }}</span>{% endunless %}</span>
-              <input class="cv-input" type="email" name="reviewer_email" autocomplete="email" maxlength="{{ cv_fe.max_length | default: 255 }}"{% if cv_emin > 0 %} minlength="{{ cv_emin }}"{% endif %}{% if cv_fe.required %} required{% endif %}></label>
+              <input class="cv-input" type="email" name="reviewer_email" autocomplete="email"{% if cv_fe.max_length %} maxlength="{{ cv_fe.max_length }}"{% endif %}{% if cv_emin > 0 %} minlength="{{ cv_emin }}"{% endif %}{% if cv_fe.required %} required{% endif %}></label>
           </div>
           {%- endunless -%}
           {%- assign cv_rmax = cv_rf.max_images | default: 0 -%}

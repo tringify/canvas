@@ -1,0 +1,2 @@
+  .cv-postal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
+  .cv-postal .cv-tbtn { font-size: 13.5px; font-weight: 600; color: var(--text); }

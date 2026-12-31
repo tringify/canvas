@@ -1,0 +1,33 @@
+<script>
+// Postal code and state (account addresses and the cart's shipping estimate). After a postal code or a state is chosen, the platform's
+// postal lookup is asked with the country, the code and the state already chosen: a known code fills the state only while it is empty;
+// when the code belongs to another state than the chosen one, the platform's suggestion shows under the code with its button.
+// A state the shopper chose is never changed for them, and nothing stops the form being sent.
+(function () {
+  if (window.cvPostal) return;
+  function clear(root) { root.querySelectorAll("[data-cv-postal]").forEach(function (n) { n.remove(); }); }
+  function hint(code, state, h, done) {
+    var at = code && (code.closest(".cv-field") || code.closest("label") || code); if (!at || !h || !h.message) return;
+    var p = document.createElement("p"), t = document.createElement("span"), b = document.createElement("button");
+    p.className = "cv-postal"; p.setAttribute("data-cv-postal", ""); p.setAttribute("role", "status");
+    t.textContent = h.message; b.type = "button"; b.className = "cv-tbtn"; b.textContent = h.action || h.province_name || h.province_code;
+    b.addEventListener("click", function (e) { e.preventDefault(); state.value = h.province_code; state.dispatchEvent(new Event("change", { bubbles: true })); p.remove(); state.focus(); if (done) done(); });
+    p.appendChild(t); p.appendChild(b); at.insertAdjacentElement("afterend", p);
+  }
+  window.cvPostal = function (o) {
+    clear(o.root);
+    var v = o.code && o.code.value.trim();
+    if (!v || !o.state || !o.url || (o.countries || "").split(",").indexOf(o.country) < 0) return;
+    var my = o.root.__cvPostal = (o.root.__cvPostal || 0) + 1, u = new URL(o.url, location.href);
+    u.searchParams.set("country_code", o.country); u.searchParams.set("postal_code", v); u.searchParams.set("province_code", o.state.value || "");
+    fetch(u.href, { headers: { Accept: "application/json" }, credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || my !== o.root.__cvPostal || !o.state.isConnected) return;
+        if (j.province_code && !o.state.value) { o.state.value = j.province_code; o.state.dispatchEvent(new Event("change", { bubbles: true })); if (o.done) o.done(); }
+        clear(o.root); hint(o.code, o.state, j.postal_hint, o.done);
+      })
+      .catch(function () {});
+  };
+})();
+</script>

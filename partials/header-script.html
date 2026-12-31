@@ -399,8 +399,11 @@
       var keyed = p.key && host.querySelector('[data-cv-notice-host="' + (window.CSS && CSS.escape ? CSS.escape(p.key) : p.key) + '"]');
       host = keyed || host.querySelector("[data-cv-notice-host]") || host;
     }
-    noticeIn(host, true, p.msg);
+    var shown = noticeIn(host, true, p.msg);
     if (form.isConnected && !p.keep) form.reset();
+    // Back in stock: the confirmation takes the form's place, with no empty space left behind.
+    var stack = shown && host && host.matches && host.matches(".cv-notify") && host.querySelector(".cv-notify__stack");
+    if (stack) stack.hidden = true;
   });
   onDoc("tf:action-error", function (e) {
     var d = e.detail || {}, form = d.form, host = form && form.closest && form.closest("[data-cv-notice-host]");
@@ -457,3 +460,5 @@
 </script>
 {%- comment -%}partial:loc-script{%- endcomment -%}
 {%- comment -%}/partial:loc-script{%- endcomment -%}
+{%- comment -%}partial:count-script{%- endcomment -%}
+{%- comment -%}/partial:count-script{%- endcomment -%}

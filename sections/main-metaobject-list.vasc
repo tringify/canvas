@@ -10,6 +10,8 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
+  /* A long word (a product or brand name in any language) breaks inside its box instead of pushing the page wider. */
+  :where(.cv) :where(h1, h2, h3, h4, h5, h6, p, a, li, label, legend, summary, td, th, dt, dd, figcaption, blockquote, button, span) { overflow-wrap: anywhere; }
   :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
@@ -32,8 +34,8 @@
   :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
   :where(.cv-rte li + li) { margin-top: 0.3em; }
 
-  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
-    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-align: center; text-decoration: none; cursor: pointer;
     background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
@@ -50,7 +52,7 @@
   :where(.cv-btn--link:active) { transform: none; }
   :where(.cv-btn--plain)::after { content: none; }
   :where(.cv-btn--block) { width: 100%; }
-  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 4px 16px; font-size: 14px; }
   :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
   :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
   :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
@@ -176,7 +178,7 @@
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
   :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
-  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: anywhere; }
   :where(.cv-blk-text--small) { font-size: 14px; }
   :where(.cv-blk-text--medium) { font-size: 17px; }
   :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
@@ -216,6 +218,31 @@
   :where(.cv-pl__block) { margin-block: 12px; }
 
 .cv-mol__img { display: block; width: 100%; height: auto; border-radius: var(--cv-radius, 0); }
+  .cv-li__title { margin-bottom: 28px; }
+  .cv-li__item { display: grid; gap: 10px; color: var(--text); text-decoration: none; }
+  .cv-li__name { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+/* partial:pager */
+  .cv-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin-top: 40px; font-size: 14px; }
+  .cv-pager__nums { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .cv-pager__num { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; color: var(--text); font-variant-numeric: tabular-nums; text-decoration: none; border-radius: var(--cv-btn-radius, 999px); transition: background-color 0.2s var(--cv-ease); }
+  a.cv-pager__num:hover { background: var(--cv-soft); }
+  .cv-pager__num.is-on { color: var(--btn-text); background: var(--btn); }
+  .cv-pager__gap { display: grid; place-items: center; min-width: 20px; height: 40px; color: var(--text-muted); }
+  .cv-pager__at--narrow { display: none; }
+  .cv-pager--more { flex-direction: column; }
+  .cv-pager__more { min-width: min(260px, 100%); }
+  @media (max-width: 749px) { .cv-pager__nums { display: none; } .cv-pager__at--narrow { display: inline; } }
+/* /partial:pager */
+/* partial:list-search */
+  .cv-lsearch { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 4px 4px 4px 18px; background: var(--cv-soft); border-radius: var(--cv-btn-radius, 999px); }
+  .cv-lsearch > .cv-icon { flex: none; width: 18px; height: 18px; color: var(--text-muted); }
+  .cv-lsearch input { flex: 1; min-width: 0; height: 40px; padding: 0; font: inherit; font-size: 16px; color: var(--text); background: none; border: 0; outline: 0; -webkit-appearance: none; appearance: none; }
+  .cv-lsearch input::-webkit-search-cancel-button { display: none; }
+  .cv-lsearch__x { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--text-muted); border-radius: 50%; }
+  .cv-lsearch__x .cv-icon { width: 16px; height: 16px; }
+  .cv-lsearch .cv-btn { flex: none; min-height: 40px; }
+/* /partial:list-search */
+  .cv-li__empty { margin: 0; font-size: 17px; }
 </style>
 {%- comment -%} All entries of one custom content type: a card per entry with its first image (whole, never cropped) and its name, then page links. {%- endcomment -%}
 {%- assign cv_ml = metaobject_list -%}
@@ -223,6 +250,20 @@
 <section class="cv cv-section cv-section--page cv-li cv-mol tf-scheme-{{ settings.color_scheme }}" data-tf-soft-nav="main-metaobject-list">
   <div class="cv-wrap">
     <h1 dir="auto" class="cv-h2 cv-page-title cv-li__title">{{ cv_ml.name }}</h1>
+{%- assign cv_ls_url = cv_ml.search.url -%}{%- assign cv_ls = cv_ml.search -%}{%- assign cv_ls_label = 'list.search_in' | t: name: cv_ml.name -%}
+{%- comment -%}partial:list-search{%- endcomment -%}
+{%- comment -%} Search inside one list (collections, categories, brands, vendors, custom content, the blog). Input: cv_ls (the list's search
+  node: enabled, query, max_length), cv_ls_url (its address; blank searches the page itself, as the blog does), cv_ls_label (what is searched). The store's own search switch (enabled) and the section's Show search
+  setting both decide. The query's limit is the platform's. {%- endcomment -%}
+{%- if settings.show_search != false and cv_ls.enabled -%}
+  <form class="cv-lsearch cv-shell" method="get" action="{{ cv_ls_url }}" role="search">
+    <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" value="{{ cv_ls.query | escape }}"{% if cv_ls.max_length %} maxlength="{{ cv_ls.max_length }}"{% endif %} placeholder="{{ cv_ls_label | escape }}" aria-label="{{ cv_ls_label | escape }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    {%- if cv_ls.query != blank -%}<a class="cv-lsearch__x" href="{{ cv_ls_url | default: '?' }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.clear_search' | t }}</span></a>{%- endif -%}
+    <button class="cv-btn cv-btn--sm" type="submit">{{ 'header.search' | t }}</button>
+  </form>
+{%- endif -%}
+{%- comment -%}/partial:list-search{%- endcomment -%}
     {%- if cv_ml.entries.size > 0 -%}
       <div data-cv-pager-grid class="cv-grid" style="--cv-cols: {{ settings.columns }}; --cv-cols-m: {{ settings.columns_mobile }}">
         {%- for e in cv_ml.entries -%}
@@ -234,66 +275,111 @@
           </a>
         {%- endfor -%}
       </div>
-      {%- assign cv_paging = 'numbered' -%}{%- assign cv_pg = cv_ml.pagination -%}{%- assign cv_count_is_estimated = false -%}
+      {%- assign cv_paging = 'theme' -%}{%- assign cv_pg = cv_ml.pagination -%}{%- assign cv_count_is_estimated = false -%}
 {%- comment -%}partial:pager{%- endcomment -%}
-{%- comment -%} Pages of a listing: numbered (Previous, Page X of Y, Next), a Load more button, or infinite scroll (the same button,
-pressed when it nears the screen). Load more and infinite scroll fetch the next page's section and append its items to the grid
-marked data-cv-pager-grid; without script the button is a plain link to the next page. Reads cv_pg (the pagination) and
-cv_paging (numbered, load_more or infinite). {%- endcomment -%}
+{%- comment -%} Pages of a list. Input: cv_pg (the list's pagination), cv_paging (the section's choice: theme, numbered, load_more or infinite;
+  "theme" and blank follow the theme setting How more products load), cv_count_is_estimated (the count is capped: no "of Y").
+  Page numbers print the platform's page_links; Load more and infinite scroll fetch the next page's section (?_sections=) and append its items
+  to the element marked data-cv-pager-grid. Infinite scroll hands over to the button after five pages in a row, so the footer stays reachable.
+  Coming back from a product shows the same items at the same place; filters, sorting and search start the list again. Without script every
+  control is a plain link. The script is printed once per page. {%- endcomment -%}
+{%- assign cv_pm = cv_paging | default: 'theme' -%}
+{%- if cv_pm == 'theme' -%}{%- case theme.settings.list_load -%}{%- when 'more' -%}{%- assign cv_pm = 'load_more' -%}{%- when 'scroll' -%}{%- assign cv_pm = 'infinite' -%}{%- else -%}{%- assign cv_pm = 'numbered' -%}{%- endcase -%}{%- endif -%}
 {%- if cv_pg.total_pages > 1 or cv_pg.has_next -%}
-  <nav class="cv-pager" aria-label="{{ 'general.pagination' | t }}" data-cv-pager="{{ cv_paging | default: 'numbered' }}">
-    {%- if cv_paging == 'load_more' or cv_paging == 'infinite' -%}
-      {%- if cv_pg.has_prev -%}<a class="cv-tbtn" href="{{ cv_pg.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
+  <nav class="cv-pager{% if cv_pm != 'numbered' %} cv-pager--more{% endif %}" aria-label="{{ 'general.pagination' | t }}" data-cv-pager="{{ cv_pm }}">
+    {%- if cv_pm == 'load_more' or cv_pm == 'infinite' -%}
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-pager__more" href="{{ cv_pg.next_url }}" rel="next" data-cv-more data-loading="{{ 'general.loading' | t }}">{{ 'general.load_more' | t }}</a>{%- endif -%}
+      {%- if cv_pg.has_prev -%}<a class="cv-tbtn" href="{{ cv_pg.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
     {%- else -%}
       {%- if cv_pg.has_prev -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
-      <span class="cv-muted" aria-current="page">{%- if cv_count_is_estimated -%}{{ cv_pg.current_page }}{%- else -%}{{ 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages }}{%- endif -%}</span>
+      {%- assign cv_pg_at = 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages -%}{%- if cv_count_is_estimated -%}{%- assign cv_pg_at = cv_pg.current_page -%}{%- endif -%}
+      {%- if cv_pg.page_links.size > 0 -%}
+        <ol class="cv-pager__nums" role="list">
+          {%- for pl in cv_pg.page_links -%}
+            <li>{%- if pl.gap -%}<span class="cv-pager__gap" aria-hidden="true">…</span>{%- elsif pl.current -%}<span class="cv-pager__num is-on" aria-current="page">{{ pl.number }}</span>{%- else -%}<a class="cv-pager__num" href="{{ pl.url }}">{{ pl.number }}</a>{%- endif -%}</li>
+          {%- endfor -%}
+        </ol>
+        <span class="cv-muted cv-pager__at--narrow">{{ cv_pg_at }}</span>
+      {%- else -%}
+        <span class="cv-muted" aria-current="page">{{ cv_pg_at }}</span>
+      {%- endif -%}
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
     {%- endif -%}
   </nav>
-  {%- if cv_paging == 'load_more' or cv_paging == 'infinite' -%}
+  {%- if cv_pm == 'load_more' or cv_pm == 'infinite' -%}
 <script>
 (function () {
   if (window.__cvPager) { window.__cvPager(); return; }
-  function more(a) {
+  var AUTO = 5, auto = 0, added = [], key = "cv-pg:" + location.pathname + location.search, io = null;
+  function navOf(a) { return a.closest("[data-cv-pager]"); }
+  function gridOf(n) { var s = n && n.closest("[data-tf-soft-nav]"); return s && s.querySelector("[data-cv-pager-grid]"); }
+  // Adds the items of one page (the section's HTML) and puts that page's pager in place of the current one.
+  function join(html, nav) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var next = doc.querySelector("[data-cv-pager-grid]"), nextNav = doc.querySelector("[data-cv-pager]"), grid = gridOf(nav);
+    if (!next || !grid) return null;
+    var first = null;
+    Array.prototype.slice.call(next.children).forEach(function (el) { var n = document.importNode(el, true); first = first || n; grid.appendChild(n); });
+    // The Previous link belongs to the page the shopper came in on.
+    if (nextNav) { nextNav = document.importNode(nextNav, true); var was = nav.querySelector('a[rel="prev"]'); nextNav.querySelectorAll('a[rel="prev"]').forEach(function (p) { p.remove(); }); if (was) nextNav.appendChild(was); nav.replaceWith(nextNav); } else nav.remove();
+    return first;
+  }
+  // Kept for the way back: only the items and the pager, so several pages fit in the session's storage.
+  function slim(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html"), g = doc.querySelector("[data-cv-pager-grid]"), n = doc.querySelector("[data-cv-pager]");
+    return "<div data-cv-pager-grid>" + (g ? g.innerHTML : "") + "</div>" + (n ? n.outerHTML : "");
+  }
+  function more(a, byHand) {
     if (a.__cvBusy) return;
-    var nav = a.closest("[data-cv-pager]"), sec = a.closest("[data-tf-soft-nav]");
-    var grid = sec && sec.querySelector("[data-cv-pager-grid]");
-    if (!nav || !grid) { location.href = a.href; return; }
+    var nav = navOf(a), sec = a.closest("[data-tf-soft-nav]");
+    if (!nav || !gridOf(nav)) { location.href = a.href; return; }
     a.__cvBusy = true; a.setAttribute("aria-busy", "true"); a.textContent = a.getAttribute("data-loading");
-    var type = sec.getAttribute("data-tf-soft-nav"), url = new URL(a.href, location.href);
+    var type = sec.getAttribute("data-tf-soft-nav"), url = new URL(a.href, location.href), focused = a === document.activeElement;
     url.searchParams.set("_sections", type);
     fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) {
         var html = j && j.sections && j.sections[type];
         if (!html) throw new Error("no section");
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var next = doc.querySelector("[data-cv-pager-grid]"), nextNav = doc.querySelector("[data-cv-pager]");
-        if (!next) throw new Error("no grid");
-        var first = null;
-        Array.prototype.slice.call(next.children).forEach(function (el) { var n = document.importNode(el, true); first = first || n; grid.appendChild(n); });
-        // Pages already on screen need no Previous link.
-        if (nextNav) { nextNav = document.importNode(nextNav, true); nextNav.querySelectorAll('a[rel="prev"]').forEach(function (p) { p.remove(); }); nav.replaceWith(nextNav); } else nav.remove();
+        if (!nav.isConnected) return;
+        var first = join(html, nav);
+        if (!first) throw new Error("no grid");
+        added.push(slim(html));
         // Keyboard and screen-reader users land on the first new item, not back at the top.
-        var focus = first && first.querySelector("a[href]");
-        if (focus && a === document.activeElement) focus.focus({ preventScroll: true });
-        watch();
+        var focus = first.matches("a[href]") ? first : first.querySelector("a[href]");
+        if (focus && focused) focus.focus({ preventScroll: true });
+        document.dispatchEvent(new CustomEvent("tf:section-rendered", { detail: { section: type, root: first.parentNode } }));
+        auto = byHand ? 0 : auto + 1; watch();
       })
-      .catch(function () { location.href = a.href; });
+      .catch(function () { if (byHand) location.href = a.href; else { a.__cvBusy = false; a.removeAttribute("aria-busy"); auto = AUTO; } });
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("[data-cv-more]");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-    e.preventDefault(); more(a);
+    e.preventDefault(); more(a, true);
   });
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); more(en.target); } });
-  }, { rootMargin: "600px 0px" }) : null;
   function watch() {
-    if (!io) return;
-    document.querySelectorAll('[data-cv-pager="infinite"] [data-cv-more]').forEach(function (a) { if (!a.__cvSeen) { a.__cvSeen = true; io.observe(a); } });
+    if (io) { io.disconnect(); io = null; }
+    var a = document.querySelector('[data-cv-pager="infinite"] [data-cv-more]');
+    if (!a || auto >= AUTO || !("IntersectionObserver" in window)) return;
+    io = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); io = null; more(a, false); } }, { rootMargin: "600px 0px" });
+    io.observe(a);
   }
+  addEventListener("pagehide", function () {
+    try { if (added.length) sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), y: scrollY, h: added })); else sessionStorage.removeItem(key); } catch (e) {}
+  });
+  // Filters, sorting and search replace the list: the pages added to the old one are gone.
+  document.addEventListener("section:soft-nav", function () { added = []; auto = 0; key = "cv-pg:" + location.pathname + location.search; setTimeout(watch, 0); });
+  // Back from a product: the same pages again, at the same place.
+  (function back() {
+    var t = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (!t || t.type !== "back_forward") return;
+    try {
+      var s = JSON.parse(sessionStorage.getItem(key) || "null"); if (!s || Date.now() - s.t > 1800000) return;
+      s.h.forEach(function (h) { var n = document.querySelector("[data-cv-pager]"); if (n && join(h, n)) added.push(h); });
+      requestAnimationFrame(function () { scrollTo(0, s.y); });
+    } catch (e) {}
+  })();
   window.__cvPager = watch;
   watch();
 })();
@@ -302,8 +388,15 @@ cv_paging (numbered, load_more or infinite). {%- endcomment -%}
 {%- endif -%}
 {%- comment -%}/partial:pager{%- endcomment -%}
     {%- else -%}
-      <p class="cv-muted">{{ 'list.empty' | t }}</p>
+      <p class="cv-li__empty cv-muted">{%- if cv_ml.search.query != blank -%}{{ 'list.no_results' | t: query: cv_ml.search.query }}{%- else -%}{{ 'list.empty' | t }}{%- endif -%}</p>
     {%- endif -%}
+  </div>
+</section>
+{%- else -%}
+{%- comment -%} No list to show (the type has no entries yet, or it is not published): say so in words. {%- endcomment -%}
+<section class="cv cv-section cv-section--page cv-li cv-mol tf-scheme-{{ settings.color_scheme }}">
+  <div class="cv-wrap">
+    <p class="cv-li__empty cv-muted">{{ 'list.empty' | t }}</p>
   </div>
 </section>
 {%- endif -%}
@@ -343,6 +436,28 @@ cv_paging (numbered, load_more or infinite). {%- endcomment -%}
       ],
       "editor": {
         "label": "columns_mobile",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "page_size",
+      "type": "range",
+      "min": 12,
+      "max": 60,
+      "step": 12,
+      "default": 48,
+      "editor": {
+        "label": "page_size",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "show_search",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "show_search",
+        "info": "show_search_info",
         "group": "layout"
       }
     },

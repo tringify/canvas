@@ -168,7 +168,8 @@
             "editor": {
               "label": "reel_handle",
               "group": "content"
-            }
+            },
+            "translatable": false
           },
           {
             "id": "products",

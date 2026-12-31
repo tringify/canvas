@@ -10,6 +10,8 @@
   .cv[hidden], .cv [hidden] { display: none !important; }
   :where(.cv img) { max-width: 100%; display: block; }
   :where(.cv a) { color: inherit; }
+  /* A long word (a product or brand name in any language) breaks inside its box instead of pushing the page wider. */
+  :where(.cv) :where(h1, h2, h3, h4, h5, h6, p, a, li, label, legend, summary, td, th, dt, dd, figcaption, blockquote, button, span) { overflow-wrap: anywhere; }
   :where(.cv-section) { padding-top: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-t, 1)); padding-bottom: calc(var(--cv-gap-y, clamp(56px, 8vw, 112px)) * 0.58 * var(--cv-sp-b, 1)); }
   :where(.cv-section--page) { padding-top: clamp(28px, 4vw, 56px); }
   :where(.cv-page-title) { font-size: calc(clamp(32px, 4vw, 56px) * var(--cv-heading-scale, 1)); }
@@ -32,8 +34,8 @@
   :where(.cv-rte ul, .cv-rte ol) { margin: 0; padding-inline-start: 1.25em; }
   :where(.cv-rte li + li) { margin-top: 0.3em; }
 
-  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px;
-    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  :where(.cv-btn) { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 26px;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; white-space: normal; text-align: center; text-decoration: none; cursor: pointer;
     background: var(--btn); color: var(--btn-text); border: 0; border-radius: var(--cv-btn-radius, 999px); -webkit-tap-highlight-color: transparent;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(0 0 0 / 0.08);
     transition: transform 0.25s var(--cv-ease), background-color 0.25s var(--cv-ease), color 0.25s var(--cv-ease), box-shadow 0.25s var(--cv-ease); }
@@ -50,7 +52,7 @@
   :where(.cv-btn--link:active) { transform: none; }
   :where(.cv-btn--plain)::after { content: none; }
   :where(.cv-btn--block) { width: 100%; }
-  :where(.cv-btn--sm) { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  :where(.cv-btn--sm) { min-height: 38px; padding: 4px 16px; font-size: 14px; }
   :where(.cv-btn--lg) { min-height: 56px; padding: 0 32px; font-size: 16px; }
   :where(.cv-btn:disabled, .cv-btn[aria-disabled="true"]) { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
   :where(.cv-btn.is-loading, .cv-btn.is-done) { opacity: 1; cursor: progress; }
@@ -176,7 +178,7 @@
 /* Theme blocks (blocks/*.vasc): the content blocks sections, slides and tiles hold. Section's style ("auto") is the look the
    section gives that part (a slide's headline, a tile's heading); sections style .cv-blk-*--auto where they hold blocks. */
   :where(.cv-blk-eyebrow, .cv-blk-heading, .cv-blk-text) { margin: 0; }
-  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: break-word; }
+  :where(.cv-blk-heading) { max-width: 100%; overflow-wrap: anywhere; }
   :where(.cv-blk-text--small) { font-size: 14px; }
   :where(.cv-blk-text--medium) { font-size: 17px; }
   :where(.cv-blk-text--large) { font-size: calc(clamp(18px, 1.6vw, 22px)); }
@@ -539,7 +541,7 @@
   .cv-satc__price { flex: none; flex-wrap: nowrap; gap: 6px; margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
   .cv-satc__row { display: flex; gap: 10px; height: 48px; min-width: 0; }
   .cv-satc__qty .cv-qty__btn, .cv-satc__qty .cv-qty__input { height: 48px; }
-  .cv-satc__btn { flex: 1; min-width: 0; min-height: 48px; padding-inline: 14px; font-size: 15px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .cv-satc__btn { flex: 1; min-width: 0; min-height: 48px; padding-inline: 14px; font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
   /* The variant summary opens the sheet: the chosen values, the options still to choose muted, and a chevron. */
   .cv-satc__sum { display: flex; align-items: center; gap: 2px; max-width: 100%; min-height: 20px; margin: 0; padding: 0; font: inherit; font-size: 13px; line-height: 1.3;
     color: var(--text); text-align: start; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1097,7 +1099,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
       <span class="cv-sr" data-cv-phone-cc-label></span>
     </span>
-    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr" maxlength="24"
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
       pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
     <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
   </div>
@@ -1399,12 +1401,15 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
                   {%- comment -%}partial:notify-me{%- endcomment -%}
 {%- comment -%} Back-in-stock request (cart_notify_me) for a sold-out product or variant. Inputs: cv_nf_pid (product id), cv_nf_vid (variant id, blank for the
   whole product), cv_nf_id (unique id prefix), cv_nf_head (false hides the heading, when a summary already says it).
-  Shows only while the store's restock alerts are on. In account_email mode a signed-in customer confirms with one button and the platform writes to their
-  account email; visitors type an email, or pick Text message and enter a phone number (partials/phone-field) when the store sends texts. {%- endcomment -%}
+  Shows only while the store's restock alerts are on. In account_email (or account_phone) mode a signed-in customer confirms with one button and the
+  platform writes to their account email (or texts their account phone): they are never asked again. In email_input mode visitors type an email, or
+  pick Text message and enter a phone number (partials/phone-field) when the store sends texts; phone_input asks for the phone number alone.
+  After a request the platform's confirmation takes the form's place. {%- endcomment -%}
 {%- assign cv_nf_mode = restock_notifications.mode | default: 'disabled' -%}
 {%- if restock_notifications.enabled and cv_nf_mode != 'disabled' -%}
 {%- assign cv_nf_sms = false -%}{%- if restock_notifications.sms_available and cv_nf_mode == 'email_input' -%}{%- assign cv_nf_sms = true -%}{%- endif -%}
-{%- assign cv_nf_account = false -%}{%- if cv_nf_mode == 'account_email' and customer.logged_in -%}{%- assign cv_nf_account = true -%}{%- endif -%}
+{%- assign cv_nf_account = false -%}{%- if cv_nf_mode == 'account_email' or cv_nf_mode == 'account_phone' -%}{%- if customer.logged_in -%}{%- assign cv_nf_account = true -%}{%- endif -%}{%- endif -%}
+{%- assign cv_nf_phone_only = false -%}{%- if cv_nf_mode == 'phone_input' -%}{%- assign cv_nf_phone_only = true -%}{%- assign cv_nf_sms = false -%}{%- endif -%}
 <div class="cv-notify" data-cv-notice-host="{{ cv_nf_id }}">
   {%- if cv_nf_head != false -%}<p class="cv-notify__title">{%- if cv_nf_sms -%}{{ 'products.notify_title_any' | t }}{%- else -%}{{ 'products.notify_title' | t }}{%- endif -%}</p>{%- endif -%}
   <p class="cv-notice cv-notice--ok" role="status" data-cv-notice hidden></p>
@@ -1427,9 +1432,60 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <input type="hidden" name="product_id" value="{{ cv_nf_pid }}">
       {%- if cv_nf_vid != blank -%}<input type="hidden" name="variant_id" value="{{ cv_nf_vid }}">{%- endif -%}
       {%- if cv_nf_account -%}
-        <input type="hidden" name="contact_type" value="email">
-        <button class="cv-btn cv-btn--block" type="submit">{{ 'products.notify_account_button' | t }}</button>
-        <p class="cv-notify__note">{%- if customer.email != blank -%}{{ 'products.notify_account_to' | t: email: customer.email }}{%- else -%}{{ 'products.notify_account_note' | t }}{%- endif -%}</p>
+        <input type="hidden" name="contact_type" value="{% if cv_nf_mode == 'account_phone' %}sms{% else %}email{% endif %}">
+        <button class="cv-btn cv-btn--block" type="submit">{% if cv_nf_mode == 'account_phone' %}{{ 'products.notify_account_phone_button' | t }}{% else %}{{ 'products.notify_account_button' | t }}{% endif %}</button>
+        <p class="cv-notify__note">{%- if cv_nf_mode == 'account_email' and customer.email != blank -%}{{ 'products.notify_account_to' | t: email: customer.email }}{%- elsif cv_nf_mode == 'account_phone' -%}{{ 'products.notify_account_phone_note' | t }}{%- else -%}{{ 'products.notify_account_note' | t }}{%- endif -%}</p>
+      {%- elsif cv_nf_phone_only -%}
+        <input type="hidden" name="contact_type" value="sms">
+        <div class="cv-notify__row">
+          <div class="cv-notify__phone" data-cv-notify-field="sms">
+          {%- assign cv_ph_id = cv_nf_id | append: '-phone' -%}{%- assign cv_ph_name = 'phone' -%}{%- assign cv_ph_value = '' -%}
+          {%- assign cv_ph_label = 'forms.phone' | t -%}{%- assign cv_ph_required = true -%}{%- assign cv_ph_country = localization.country.iso_code -%}
+          {%- assign cv_ph_disabled = false -%}{%- assign cv_ph_describedby = '' -%}{%- assign cv_ph_auto = 'tel' -%}
+{%- comment -%}partial:phone-field{%- endcomment -%}
+{%- comment -%} Phone field with a searchable country picker (country code, name and dial code from ctx.phone_countries; the section needs
+phone_countries and customer_settings in ctx_needs). Set every input before each use, since assigns carry over:
+cv_ph_id (unique id), cv_ph_name (the field the action takes), cv_ph_value (saved number, E.164), cv_ph_label,
+cv_ph_required and cv_ph_disabled (true/false), cv_ph_country (ISO code to start from when it is a phone country; then the store's
+default_phone_country, then the first country), cv_ph_describedby (extra hint id or blank), cv_ph_auto (autocomplete, blank: tel).
+The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, the number field itself is sent and asks for a
++ number; the hint shows the starting country's example in international form. {%- endcomment -%}
+{%- assign cv_ph_start = phone_countries.first -%}
+{%- for pc in phone_countries -%}{%- if pc.iso_code == customer_settings.default_phone_country -%}{%- assign cv_ph_start = pc -%}{%- endif -%}{%- endfor -%}
+{%- if cv_ph_country != blank -%}{%- for pc in phone_countries -%}{%- if pc.iso_code == cv_ph_country -%}{%- assign cv_ph_start = pc -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- assign cv_ph_ex = '' -%}{%- if cv_ph_start.example != blank -%}{%- assign cv_ph_ex = cv_ph_start.dial_code | append: ' ' | append: cv_ph_start.example -%}{%- endif -%}
+{%- assign cv_ph_desc = cv_ph_id | append: '-hint' -%}{%- if cv_ph_describedby != blank -%}{%- assign cv_ph_desc = cv_ph_desc | append: ' ' | append: cv_ph_describedby -%}{%- endif -%}
+{%- assign cv_ph_ac = cv_ph_auto | default: 'tel' -%}
+<div class="cv-field cv-phone" data-cv-phone data-default="{{ cv_ph_start.iso_code }}" data-countries="{{ phone_countries | json | escape }}"
+     data-label-selected="{{ 'phone.selected' | t: country: '__C__' }}" data-label-example="{{ 'phone.example' | t: example: '__EX__' }}">
+  <label class="cv-label" for="{{ cv_ph_id }}">{{ cv_ph_label }}</label>
+  <div class="cv-phone__row" data-cv-phone-row>
+    <button class="cv-phone__cc" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="{{ cv_ph_id }}-pop" hidden data-cv-phone-cc>
+      <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
+      <svg class="cv-phone__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="cv-sr" data-cv-phone-cc-label></span>
+    </button>
+    <span class="cv-phone__cc cv-phone__cc--fixed" id="{{ cv_ph_id }}-cc" hidden data-cv-phone-fixed>
+      <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
+      <span class="cv-sr" data-cv-phone-cc-label></span>
+    </span>
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
+      pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
+    <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
+  </div>
+  <p class="cv-sr cv-phone__hint" id="{{ cv_ph_id }}-hint" data-cv-phone-hint{% if cv_ph_ex == blank %} hidden{% endif %}>{%- if cv_ph_ex != blank -%}{{ 'phone.example' | t: example: cv_ph_ex }}{%- endif -%}</p>
+  <div class="cv-phone__pop" id="{{ cv_ph_id }}-pop" hidden data-cv-phone-pop>
+    <input class="cv-input cv-phone__search" type="search" role="combobox" aria-expanded="true" aria-controls="{{ cv_ph_id }}-list" aria-autocomplete="list"
+           autocomplete="off" spellcheck="false" placeholder="{{ 'phone.search' | t }}" aria-label="{{ 'phone.search' | t }}" data-cv-phone-q>
+    <ul class="cv-phone__list" id="{{ cv_ph_id }}-list" role="listbox" aria-label="{{ 'phone.country' | t }}" data-cv-phone-list></ul>
+    <p class="cv-muted cv-phone__none" role="status" data-cv-phone-none></p>
+    <span hidden data-cv-phone-none-text>{{ 'phone.no_results' | t }}</span>
+  </div>
+</div>
+{%- comment -%}/partial:phone-field{%- endcomment -%}
+          </div>
+          <button class="cv-btn" type="submit">{{ 'products.notify_button' | t }}</button>
+        </div>
       {%- else -%}
         {%- if cv_nf_sms -%}
           <fieldset class="cv-notify__by">
@@ -1444,7 +1500,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
         {%- endif -%}
         <div class="cv-notify__row">
           <label class="cv-sr" for="{{ cv_nf_id }}-email">{{ 'forms.email' | t }}</label>
-          <input class="cv-input" id="{{ cv_nf_id }}-email" type="email" name="email" required autocomplete="email" maxlength="256" placeholder="{{ 'forms.email' | t }}" data-cv-notify-field="email">
+          <input class="cv-input" id="{{ cv_nf_id }}-email" type="email" name="email" required autocomplete="email" placeholder="{{ 'forms.email' | t }}" data-cv-notify-field="email">
           {%- if cv_nf_sms -%}
             <div class="cv-notify__phone" data-cv-notify-field="sms" hidden>
             {%- assign cv_ph_id = cv_nf_id | append: '-phone' -%}{%- assign cv_ph_name = 'phone' -%}{%- assign cv_ph_value = '' -%}
@@ -1477,7 +1533,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       <span class="cv-phone__flag" aria-hidden="true" data-cv-phone-flag></span><bdi class="cv-phone__dial" dir="ltr" data-cv-phone-dial></bdi>
       <span class="cv-sr" data-cv-phone-cc-label></span>
     </span>
-    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr" maxlength="24"
+    <input class="cv-input cv-phone__num" id="{{ cv_ph_id }}" type="tel" name="{{ cv_ph_name }}" value="{{ cv_ph_value }}" autocomplete="{{ cv_ph_ac }}" inputmode="tel" dir="ltr"
       pattern="[+][1-9][\d \(\)\-\.]{5,22}" title="{{ 'products.gift_phone_plus' | t }}"{% if cv_ph_ex != blank %} placeholder="{{ cv_ph_ex }}"{% endif %} aria-describedby="{{ cv_ph_desc }}"{% if cv_ph_required %} required{% endif %}{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-num>
     <input type="hidden" value="{{ cv_ph_value }}" data-name="{{ cv_ph_name }}"{% if cv_ph_disabled %} disabled{% endif %} data-cv-phone-out>
   </div>
@@ -1921,13 +1977,16 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     if (!p.buy) return;
     bar.classList.add("is-instant"); bar.__cvWant = shown; want(bar);
     var seen = false;
-    // The block counts as in view only above the bar's area, so the bar never sits over the button it stands in for.
+    // The bar steps aside only while the page's own Add to cart button is fully in view, above the bar's area, so it never sits over
+    // the button it stands in for and shows from the first screen whenever that button is not wholly visible.
+    var own = (p.form && p.form.querySelector(".cv-pdp__add")) || p.buy;
     var io = new IntersectionObserver(function (es) {
       if (!bar.isConnected) { io.disconnect(); return; }
-      bar.__cvWant = !es[es.length - 1].isIntersecting; want(bar);
+      var en = es[es.length - 1];
+      bar.__cvWant = !(en.isIntersecting && en.intersectionRatio >= 0.99); want(bar);
       if (!seen) { seen = true; requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.remove("is-instant"); }); }); }
-    }, { rootMargin: "0px 0px -" + Math.round(bar.offsetHeight || 120) + "px 0px" });
-    io.observe(p.buy);
+    }, { rootMargin: "0px 0px -" + Math.round(bar.offsetHeight || 120) + "px 0px", threshold: [0, 0.99, 1] });
+    io.observe(own);
     bar.__cvIo = io;
     var add = p.form && p.form.querySelector(".cv-pdp__add");
     if (add) new MutationObserver(function () { if (bar.isConnected) mirror(bar, add); }).observe(add, { attributes: true, attributeFilter: ["class", "aria-busy"], childList: true, subtree: true, characterData: true });

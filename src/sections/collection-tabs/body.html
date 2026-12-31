@@ -124,10 +124,14 @@
         <button class="cv-card__wish" type="submit" data-cv-wish data-tf-saved="product:{{ cv_p.id }}" aria-pressed="false" aria-label="{{ 'products.wishlist_add' | t }}: {{ cv_p.title }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
       {% endform %}
     {%- endif -%}
+    {%- comment -%} Quick view (theme setting): an eye button that opens the product over the page. Not for gift cards or products an app finishes. {%- endcomment -%}
+    {%- if theme.settings.card_quick_view and cv_p.is_gift_card != true and cv_p.needs_app_input != true and cv_url != blank -%}
+      <a class="cv-card__qv" href="{{ cv_p.url }}" data-cv-qv aria-haspopup="dialog" aria-label="{{ 'products.quick_view' | t }}: {{ cv_p.title }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
+    {%- endif -%}
     {%- comment -%} Inline option picker (theme setting, off by default): a product with several variants shows its options under the price, and quick add adds the chosen variant. {%- endcomment -%}
     {%- assign cv_inline = false -%}
     {%- comment -%} Nested so that a card reads its variant matrix (fetched on demand) only with the picker on. {%- endcomment -%}
-    {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil -%}
+    {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil and cv_p.needs_app_input != true -%}
       {%- if cv_p.available_for_sale and cv_p.is_gift_card != true and cv_p.options.size > 0 -%}{%- if cv_p.variant_matrix.size > 1 -%}{%- assign cv_inline = true -%}{%- endif -%}{%- endif -%}
     {%- endif -%}
     {%- assign cv_pre = '' -%}{%- if cv_inline and cv_p.selection_complete and cv_p.selected_variant.available_for_sale -%}{%- assign cv_pre = cv_p.selected_variant.id -%}{%- endif -%}
@@ -135,7 +139,12 @@
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
   cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
-    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
+    {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
+      {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
+      <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span class="cv-card__add-label">{{ 'products.customise' | t }}</span>
+      </a>
+    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -216,6 +225,8 @@
       {%- endif -%}
       </span>
     </p>
+    {%- comment -%} Offers (theme setting): the first offer the store shows on cards, in the platform's words (a payment offer names its method). {%- endcomment -%}
+    {%- if theme.settings.card_offers != false and cv_p.offers.size > 0 -%}<p dir="auto" class="cv-card__offer">{{ cv_p.offers.first.card_text }}</p>{%- endif -%}
     {%- comment -%} Stock line (theme setting) on cards the shopper can buy: "In stock" or "Low stock"; with Stock count, how many are left when the
       platform gives a number (products without options), else the same words. {%- endcomment -%}
     {%- assign cv_sl = theme.settings.card_stock_line | default: 'off' -%}
@@ -274,7 +285,12 @@
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
   cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
-    {%- if cv_add_wide and cv_p.available_for_sale != true -%}
+    {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
+      {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
+      <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span class="cv-card__add-label">{{ 'products.customise' | t }}</span>
+      </a>
+    {%- elsif cv_add_wide and cv_p.available_for_sale != true -%}
       <button class="cv-card__quick cv-card__add cv-btn" type="button" disabled><span class="cv-card__add-label">{{ cv_sold_label }}</span></button>
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
@@ -342,7 +358,9 @@
       {%- comment -%} Wishlist actions. Move to cart adds the saved variant (or the product's only one) directly; a product with options left to
         choose opens them as the theme's Choose options does (quick view or the product page). A row the shopper cannot buy has none. {%- endcomment -%}
       <div class="cv-card__wl">
-        {%- if cv_wl.available_for_sale and cv_url != blank -%}
+        {%- if cv_p.needs_app_input and cv_wl.available_for_sale and cv_url != blank -%}
+          <a class="cv-btn cv-btn--sm cv-btn--block" href="{{ cv_url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">{{ 'products.customise' | t }}</a>
+        {%- elsif cv_wl.available_for_sale and cv_url != blank -%}
           {%- comment -%} Without a saved variant, a product with nothing to choose is added as the shop grid's quick add adds it. {%- endcomment -%}
           {%- assign cv_wl_vid = cv_wl.variant_id -%}{%- assign cv_wl_direct = true -%}
           {%- unless cv_wl_vid -%}

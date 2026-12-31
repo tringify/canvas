@@ -45,13 +45,13 @@
           <input type="hidden" name="client_mutation_id" value="{{ post.comment_submission_id }}">
           <div class="cv-ar__two">
             {%- if post.comments_name_required -%}
-              <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="author_name" required maxlength="{{ forms.comment.author_name.max_length | default: 255 }}" autocomplete="name"></label>
+              <label class="cv-field"><span class="cv-label">{{ 'forms.name' | t }}</span><input class="cv-input" name="author_name" required{% if forms.comment.author_name.max_length %} maxlength="{{ forms.comment.author_name.max_length }}"{% endif %} autocomplete="name"></label>
             {%- endif -%}
             {%- unless customer.logged_in -%}
-              <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }}</span><input class="cv-input" type="email" name="author_email" required maxlength="{{ forms.comment.author_email.max_length | default: 255 }}" autocomplete="email"></label>
+              <label class="cv-field"><span class="cv-label">{{ 'forms.email' | t }}</span><input class="cv-input" type="email" name="author_email" required{% if forms.comment.author_email.max_length %} maxlength="{{ forms.comment.author_email.max_length }}"{% endif %} autocomplete="email"></label>
             {%- endunless -%}
           </div>
-          <label class="cv-field"><span class="cv-label">{{ 'blog.comment' | t }}</span><textarea class="cv-input" name="content" required rows="4" maxlength="{{ forms.comment.content.max_length | default: 5000 }}"></textarea></label>
+          <label class="cv-field"><span class="cv-label">{{ 'blog.comment' | t }}</span><textarea class="cv-input" name="content" required rows="4"{% if forms.comment.content.max_length %} maxlength="{{ forms.comment.content.max_length }}"{% endif %}></textarea></label>
           <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="cv-btn" type="submit">{{ 'blog.post_comment' | t }}</button>
         {% endform %}

@@ -1,12 +1,13 @@
-{%- comment -%} Quick view (theme setting "Choose options opens": Quick view). Any link marked data-cv-qv (a card's Choose options, Shop the look,
-  the hero's pins, Featured product) opens its product over the page: a side drawer on wider screens, a bottom sheet on phones.
+{%- comment -%} Quick view (theme settings "Choose options opens": Quick view, and Quick view button). Any link marked data-cv-qv (a card's Choose
+  options or eye button, Shop the look, the hero's pins, Featured product) opens its product over the page. Quick view look: a side panel, a window
+  in the middle or a sheet from the bottom on wider screens; phones always get the bottom sheet.
   The content is the product page's own buy box, rendered by the platform for this product and this shopper (?_sections=main-product on
-  the product's address, so the language, market and prices are the page's): media, title, price, options, quantity, Add to cart and
-  Buy it now. Picking an option renders it again for the new choice. Add to cart posts through the platform like on the product page;
+  the product's address, so the language, market and prices are the page's): the photos with arrows and dots, then the product page's
+  blocks in their order up to and including the buying buttons (no wallet button: it belongs on the product page), then View full details. Picking an option renders it again for the new choice. Add to cart posts through the platform like on the product page;
   after an add the drawer closes and the cart behaves as "After adding to cart" says. When the product cannot be shown (an alternative
   product template without the Product section, a network error) the link opens the product page instead. {%- endcomment -%}
-{%- if theme.settings.card_choose_opens != 'product_page' -%}
-<div class="cv cv-qv" hidden data-cv-qv-root>
+{%- if theme.settings.card_choose_opens != 'product_page' or theme.settings.card_quick_view -%}
+<div class="cv cv-qv cv-qv--{{ theme.settings.quick_view_look | default: 'panel' }}" hidden data-cv-qv-root data-prev="{{ 'general.previous' | t }}" data-next="{{ 'general.next' | t }}">
   <div class="cv-qv__backdrop" data-cv-qv-close></div>
   <div class="cv-qv__panel" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view' | t }}" data-label="{{ 'products.quick_view' | t }}" tabindex="-1" data-cv-qv-panel>
     <span class="cv-qv__handle" aria-hidden="true"></span>
@@ -130,7 +131,15 @@
     if (gallery && shown && mediaKey(shown) === mediaKey(gallery)) {
       media = shown;
     } else if (gallery) {
-      gallery.querySelectorAll("[data-cv-gallery-step]").forEach(function (b) { b.remove(); });
+      // Arrows on every layout: the product page draws them for some layouts only.
+      var stage = gallery.querySelector(".cv-pdp__stage"), many = gallery.querySelectorAll("[data-cv-slide]").length > 1;
+      if (stage && many && !stage.querySelector("[data-cv-gallery-step]")) {
+        [["-1", "prev", "m15 6-6 6 6 6"], ["1", "next", "m9 6 6 6-6 6"]].forEach(function (a) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "cv-pdp__step cv-pdp__step--" + a[1]; b.setAttribute("data-cv-gallery-step", a[0]);
+          b.innerHTML = '<svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="' + a[2] + '"/></svg><span class="cv-sr"></span>';
+          b.lastChild.textContent = r.getAttribute("data-" + a[1]) || ""; if (a[0] === "-1") b.disabled = true; stage.appendChild(b);
+        });
+      }
       // Sized for the drawer, not the product page.
       gallery.querySelectorAll("img[sizes]").forEach(function (i) { i.setAttribute("sizes", "(min-width: 990px) 520px, 100vw"); });
       media.appendChild(gallery);
@@ -138,14 +147,23 @@
     var col = document.createElement("div"); col.className = "cv-qv__info"; col.setAttribute("data-cv-notice-host", "");
     var notice = pick("[data-cv-notice]");
     if (notice) { notice.hidden = true; notice.textContent = ""; col.appendChild(notice); }
-    var vendor = info.querySelector(".cv-eyebrow"); if (vendor) col.appendChild(vendor);
     var h = document.createElement("h2"); h.className = "cv-h2 cv-pdp__title cv-qv__title"; h.dir = "auto";
     var link = document.createElement("a"); link.href = details.toString(); link.textContent = title.textContent.trim(); h.appendChild(link);
-    col.appendChild(h);
-    var rating = pick(".cv-pdp__rating");
-    if (rating) { rating.setAttribute("href", details.toString().split("#")[0] + "#cv-reviews"); col.appendChild(rating); }
-    [".cv-pdp__price-wrap", ".cv-pdp__stock", ".cv-pdp__options"].forEach(function (sel) { var el = pick(sel); if (el) col.appendChild(el); });
-    col.appendChild(buy);
+    // The product page's blocks in their order, up to and including the buying buttons. The title becomes a link to the page;
+    // breadcrumbs and the wallet button stay on the product page.
+    var kids = [];
+    sec.querySelectorAll(".cv-pdp__info").forEach(function (i) { kids.push.apply(kids, i.children); });
+    for (var k = 0; k < kids.length; k++) {
+      var el = kids[k];
+      if (el === notice || /^(SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName)) continue;
+      if (el === title || el.contains(title)) { col.appendChild(h); continue; }
+      if (el.matches(".cv-crumbs, .cv-xc") || el.querySelector(".cv-crumbs, .cv-xc")) continue;
+      col.appendChild(el);
+      if (el === buy || el.contains(buy)) break;
+    }
+    if (!h.parentNode) col.insertBefore(h, notice && notice.parentNode === col ? notice.nextSibling : col.firstChild);
+    var rating = col.querySelector(".cv-pdp__rating");
+    if (rating) rating.setAttribute("href", details.toString().split("#")[0] + "#cv-reviews");
     var more = part(r, "details").content.firstElementChild.cloneNode(true); more.href = details.toString(); col.appendChild(more);
     // Option links are written for the product page ("?size=m"): they resolve against the product's address.
     col.querySelectorAll(".cv-pdp__value[href]").forEach(function (a) { absolute(a, details); a.setAttribute("data-cv-qv-option", ""); });
@@ -155,6 +173,7 @@
     var scheme = (sec.className.match(/\btf-scheme-\S+/) || [])[0]; if (scheme) panel.classList.add(scheme);
     panel.setAttribute("aria-label", link.textContent || panel.getAttribute("data-label"));
     body.replaceChildren(grid);
+    var track = grid.querySelector("[data-cv-gallery-track]"); if (track) requestAnimationFrame(function () { track.dispatchEvent(new Event("scroll")); });
     return true;
   }
   // Fetch the product section for href and show it. Resolves false when there is nothing to show (the caller opens the page).

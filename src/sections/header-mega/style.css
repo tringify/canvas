@@ -47,6 +47,9 @@
   /* Phones with the wishlist heart in the bar: below 520px the account icon leaves the bar for the menu sheet (cv-hd__icon--in-menu),
      so the menu button and the icons still balance around the logo. */
   @media (max-width: 519px) { .cv-hd__icon--in-menu { display: none; } }
+  /* Counter under long text fields (partials/count-script), on every page. */
+  .cv-count { display: block; margin-top: 4px; font-size: 12.5px; text-align: end; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cv-count.is-full { color: var(--accent); }
 /* /partial:header-base */
   /* Row one: logo, search field, icons. The field takes the free width, up to a comfortable reading length. */
   .cv-hm__top { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(16px, 3vw, 48px); }
@@ -61,6 +64,13 @@
   .cv-hm__sgo:hover { background: color-mix(in srgb, var(--btn) 86%, var(--bg)); }
   .cv-hm__sgo:active { transform: scale(0.94); }
   .cv-hm__sgo .cv-icon { width: 18px; height: 18px; }
+  /* The search button's word (header setting): read by screen readers on small screens, shown on the button from 990px. */
+  .cv-hm__sword { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 990px) {
+    .cv-hm__sgo { display: inline-flex; width: auto; min-width: 40px; padding: 0 18px; font: inherit; font-size: 14px; font-weight: 500; border-radius: var(--cv-btn-radius, 999px); }
+    .cv-hm__sgo .cv-icon { display: none; }
+    .cv-hm__sword { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  }
   /* Predictive results drop over the page below the field. */
   .cv-hm__drop { position: absolute; top: calc(100% + 8px); inset-inline: 0; z-index: 5; }
   .cv-hm__drop .cv-hd__suggest { margin: 0; padding: 10px; background: var(--bg); border-radius: 20px; box-shadow: 0 0 0 1px var(--cv-line), 0 28px 56px -20px rgb(0 0 0 / 0.28);
@@ -131,6 +141,7 @@
   .cv-hd__search { padding-block: 8px 18px; }
   .cv-hd__sform { display: flex; align-items: center; gap: 10px; padding-inline-start: 18px; background: var(--cv-soft); border-radius: 999px; }
   .cv-hd__sinput { flex: 1; min-width: 0; height: 48px; font: inherit; font-size: 16px; color: var(--text); background: transparent; border: 0; outline: none; }
+  .cv-hd__sgo { flex: none; }
 /* partial:suggest */
   /* Predictive search suggestions (the header's search panel and the search page): partials/suggest-script.html fills the box */
   .cv-hd__suggest { display: grid; gap: 14px; margin-top: 10px; max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; }
@@ -141,7 +152,7 @@
   @media (min-width: 750px) { .cv-hd__slist--grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
   .cv-hd__sitem { display: flex; align-items: center; gap: 14px; padding: 8px; font-size: 15px; color: var(--text); text-decoration: none; border-radius: 14px; }
   .cv-hd__sitem:hover, .cv-hd__sitem.is-active, .cv-hd__sall:hover, .cv-hd__sall.is-active { background: var(--cv-soft); }
-  .cv-hd__sthumb { flex: none; width: 52px; height: 52px; overflow: hidden; background: var(--surface); border-radius: 10px; }
+  .cv-hd__sthumb { flex: none; width: 52px; height: 52px; overflow: hidden; background: var(--surface); border-radius: var(--cv-r-find, 10px); }
   .cv-hd__sthumb img { width: 100%; height: 100%; object-fit: cover; }
   .cv-hd__stitle { min-width: 0; flex: 1; }
   .cv-hd__stitle mark { color: inherit; background: none; font-weight: 600; }
@@ -196,7 +207,7 @@
     transition: background-color 0.2s var(--cv-ease), box-shadow 0.2s var(--cv-ease); }
   .cv-loc__trigger:hover { background: var(--cv-soft); }
   .cv-loc__trigger--pill { min-height: 36px; padding: 0 10px 0 12px; gap: 6px; font-weight: 500; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
-  .cv-loc__tname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc__tname { min-width: 0; overflow-wrap: anywhere; }
   .cv-loc__tmeta { color: var(--text-muted); white-space: nowrap; }
   .cv-loc__sep { width: 1px; height: 14px; background: var(--cv-line); }
   .cv-loc__chev { width: 14px; height: 14px; color: var(--text-muted); }
@@ -246,7 +257,7 @@
   .cv-loc-dlg__list--modal .cv-loc-dlg__opt[aria-current="true"] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text); }
   .cv-loc-dlg__opt .cv-loc__flag { min-width: 30px; height: 20px; font-size: 11px; }
   /* A name in another script runs in its own direction (<bdi>) but lines up with the others. */
-  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cv-loc-dlg__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .cv-loc-dlg__meta { flex: none; font-size: 13.5px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .cv-loc-dlg__tick { width: 18px; height: 18px; flex: none; }
   .cv-loc-dlg__none { margin: 0; padding: 10px 14px; font-size: 14px; color: var(--text-muted); }
@@ -389,6 +400,29 @@
     .cv-qv__media { position: sticky; top: 0; }
     .cv-qv__info { padding-top: 10px; }
   }
+  /* Arrows on the photos, on every product page layout. */
+  .cv-qv .cv-pdp__stage { position: relative; }
+  .cv-qv .cv-pdp__step { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; margin-top: -20px;
+    color: var(--text); background: color-mix(in srgb, var(--bg) 92%, transparent); border: 0; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.2s; }
+  .cv-qv .cv-pdp__step:disabled { opacity: 0; pointer-events: none; }
+  .cv-qv .cv-pdp__step--prev { inset-inline-start: 10px; }
+  .cv-qv .cv-pdp__step--next { inset-inline-end: 10px; }
+  .cv-qv .cv-pdp__step .cv-icon { width: 18px; height: 18px; }
+  /* Quick view look (theme setting) on wider screens: a window in the middle, or a sheet from the bottom. The side panel is the rule above. */
+  @media (min-width: 750px) {
+    .cv-qv--window .cv-qv__panel { inset: 50% auto auto 50%; width: min(calc(100vw - 48px), 960px); max-height: min(88vh, 860px); border-radius: calc(var(--cv-radius, 16px) * 1.4);
+      opacity: 0; transform: translate(-50%, -47%) scale(0.98); transition: opacity 0.25s var(--cv-ease), transform 0.35s var(--cv-ease); }
+    [dir="rtl"] .cv-qv--window .cv-qv__panel { inset: 50% 50% auto auto; transform: translate(50%, -47%) scale(0.98); }
+    .cv-qv--window.is-open .cv-qv__panel { opacity: 1; transform: translate(-50%, -50%); }
+    [dir="rtl"] .cv-qv--window.is-open .cv-qv__panel { transform: translate(50%, -50%); }
+    .cv-qv--sheet .cv-qv__panel { inset: auto 0 0; width: min(100%, 1100px); margin-inline: auto; max-height: 88vh;
+      border-radius: calc(var(--cv-radius, 16px) * 1.5) calc(var(--cv-radius, 16px) * 1.5) 0 0; box-shadow: 0 -20px 60px -20px rgb(0 0 0 / 0.35); transform: translateY(105%); }
+    [dir="rtl"] .cv-qv--sheet .cv-qv__panel { transform: translateY(105%); }
+    .cv-qv--sheet.is-open .cv-qv__panel { transform: none; }
+    .cv-qv--sheet .cv-qv__handle { display: block; position: absolute; top: 9px; left: 50%; z-index: 3; width: 40px; height: 5px; margin-left: -20px; border-radius: 5px; background: color-mix(in srgb, var(--text) 22%, transparent); }
+  }
+  @media (min-width: 750px) and (max-width: 989px) { .cv-qv--window .cv-qv__panel, .cv-qv--sheet .cv-qv__panel { width: min(calc(100vw - 48px), 640px); } }
   /* Phones: a bottom sheet */
   @media (max-width: 749px) {
     .cv-qv__panel { inset: auto 0 0; width: auto; max-height: 92svh; border-radius: calc(var(--cv-radius, 16px) * 1.5) calc(var(--cv-radius, 16px) * 1.5) 0 0;

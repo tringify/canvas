@@ -22,7 +22,28 @@ text, a way to try again, and the store's name as a wordmark across the foot. {%
     --cv-heading-case: {{ theme.settings.heading_case }};
     {% case theme.settings.heading_scale %}{% when '90' %}--cv-heading-scale: 0.9;{% when '115' %}--cv-heading-scale: 1.15;{% else %}--cv-heading-scale: 1;{% endcase %}
     {% case theme.settings.section_spacing %}{% when 'compact' %}--cv-gap-y: clamp(36px, 5vw, 64px);{% when 'relaxed' %}--cv-gap-y: clamp(72px, 10vw, 144px);{% else %}--cv-gap-y: clamp(56px, 8vw, 112px);{% endcase %}
+    {%- comment -%} Card photo corners, background and fit; cart photos; corners of search photos and FAQ boxes (theme settings). "Same as images" sets nothing, so each part keeps its own share of Image corners. {%- endcomment -%}
+    {%- case theme.settings.card_corners -%}{%- when 'square' %} --cv-r-card: 0px;{%- when 'soft' %} --cv-r-card: 8px;{%- when 'round' %} --cv-r-card: 24px;{%- endcase %}
+    {%- case theme.settings.card_image_bg -%}{%- when 'none' %} --cv-card-bg: transparent;{%- when 'custom' %} --cv-card-bg: {{ theme.settings.card_image_bg_colour | default: '#ffffff' | escape }};{%- endcase %}
+    {%- if theme.settings.card_image_fit == 'contain' %} --cv-card-zoom: 1;{%- if theme.settings.card_image_bg == 'none' %} --cv-card-own: auto; --cv-card-ownf: 1;{%- endif -%}{%- endif %}
+    {%- case theme.settings.bag_thumb_ratio -%}{%- when 'card' %} --cv-line-ratio: {{ theme.settings.card_image_ratio }};{%- when 'portrait' %} --cv-line-ratio: 4 / 5;{%- when 'original' %} --cv-line-ratio: auto; --cv-line-ih: auto;{%- endcase %}
+    {%- if theme.settings.bag_thumb_fit == 'whole' %} --cv-line-fit: contain;{%- endif %}
+    {%- if theme.settings.bag_thumb_corners == 'square' %} --cv-line-r: 0px;{%- endif %}
+    {%- if theme.settings.bag_thumb_bg == 'none' %} --cv-line-bg: transparent;{%- endif %}
+    {%- assign cv_bts = theme.settings.bag_thumb_size | default: 100 %} --cv-line-s: {{ cv_bts | divided_by: 100.0 }};
+    {%- case theme.settings.search_photo_corners -%}{%- when 'square' %} --cv-r-find: 0px;{%- when 'soft' %} --cv-r-find: 6px;{%- when 'round' %} --cv-r-find: 16px;{%- endcase %}
+    {%- case theme.settings.faq_corners -%}{%- when 'square' %} --cv-r-faq: 0px;{%- when 'soft' %} --cv-r-faq: 10px;{%- when 'round' %} --cv-r-faq: 24px;{%- endcase %}
   }
+  {%- comment -%} Pop-up corners (theme setting): cookie notice, pop-ups, quick view, cart drawer, menu and filter panels, country picker, age check.
+    "Same as images" leaves each its own rounding; a choice sets one radius for all, and sheets along a phone's bottom edge round their top corners only. {%- endcomment -%}
+  {%- case theme.settings.popup_corners -%}{%- when 'square' -%}{%- assign cv_rp = '0px' -%}{%- when 'soft' -%}{%- assign cv_rp = '12px' -%}{%- when 'round' -%}{%- assign cv_rp = '28px' -%}{%- else -%}{%- assign cv_rp = nil -%}{%- endcase -%}
+  {%- if cv_rp %}
+  .cv-consent:not(.cv-consent--bar) .cv-consent__box, .cv-popup__panel, .cv-qv__panel, .cv-drawer--floating .cv-drawer__panel, .cv-mnav__panel, .cv-loc-dlg, .cv-lp:not(.cv-lp--bar) .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel, .cv-fx-sort__list, .cv-fx--horizontal .cv-fx__pop { border-radius: {{ cv_rp }} !important; }
+  @media (min-width: 768px) { .cv-fx--drawer { border-radius: {{ cv_rp }} !important; } }
+  @media (min-width: 768px) and (max-width: 989px) { .cv-fx--sidebar, .cv-fx--horizontal { border-radius: {{ cv_rp }} !important; } }
+  @media (max-width: 767px) { .cv-fx { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  @media (max-width: 749px) { .cv-consent:not(.cv-consent--bar):not(.cv-consent--modal) .cv-consent__box, .cv-popup:not(.cv-popup--corner) .cv-popup__panel, .cv-qv__panel, .cv-loc-dlg, .cv-lp--sheet .cv-lp__box, .cv-lp--modal .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
+  {%- endif %}
 </style>
 {%- comment -%}/partial:header-vars{%- endcomment -%}
 <header class="cv-gate__top">

@@ -26,6 +26,7 @@
     {
       "id": "payment_methods",
       "type": "text",
+      "translatable": false,
       "default": "",
       "editor": {
         "label": "payment_methods",

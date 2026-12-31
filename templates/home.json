@@ -337,9 +337,9 @@
             "id": "canvas-home-icons__2",
             "type": "item",
             "settings": {
-              "icon": "lock",
-              "title": "@t:content.secure_checkout",
-              "text": "@t:content.encrypted_payments"
+              "icon": "gift",
+              "title": "@t:content.gift_cards",
+              "text": "@t:content.gift_cards_text"
             }
           },
           {

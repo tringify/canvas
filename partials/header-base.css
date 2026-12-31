@@ -46,3 +46,6 @@
   /* Phones with the wishlist heart in the bar: below 520px the account icon leaves the bar for the menu sheet (cv-hd__icon--in-menu),
      so the menu button and the icons still balance around the logo. */
   @media (max-width: 519px) { .cv-hd__icon--in-menu { display: none; } }
+  /* Counter under long text fields (partials/count-script), on every page. */
+  .cv-count { display: block; margin-top: 4px; font-size: 12.5px; text-align: end; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .cv-count.is-full { color: var(--accent); }

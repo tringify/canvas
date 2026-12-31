@@ -1,0 +1,21 @@
+<script>
+// Limits on long text (review, comment, contact message, order note, a fee's text): a counter under the field shows how much of the
+// platform's own maxlength is used (120 / 2000). Short fields show it only near their end. The gift message has its own counter.
+(function () {
+  if (window.__cvCount) { window.__cvCount(); return; }
+  function show(f) {
+    var m = f.maxLength, long = f.matches("textarea"), n = f.__cvCount;
+    if (!(m > 0) || f.hasAttribute("data-cv-gift-msg") || !f.closest(".cv")) return;
+    var used = f.value.length, on = long || (m > 20 && used >= Math.min(m * 0.9, m - 10));
+    if (!n) { if (!on) return; n = f.__cvCount = document.createElement("span"); n.className = "cv-count"; f.insertAdjacentElement("afterend", n); }
+    n.hidden = !on; n.textContent = used + " / " + m; n.classList.toggle("is-full", used >= m);
+    if (used >= m) n.setAttribute("role", "status"); else n.removeAttribute("role");
+  }
+  function all() { document.querySelectorAll("textarea[maxlength]").forEach(show); }
+  document.addEventListener("input", function (e) { var f = e.target; if (f.matches && f.matches("textarea[maxlength], input.cv-input[maxlength]:not([type=search]):not([type=tel])")) show(f); });
+  document.addEventListener("reset", function () { setTimeout(all, 0); });
+  ["tf:section-rendered", "tf:action-done", "section:soft-nav"].forEach(function (n) { document.addEventListener(n, function () { setTimeout(all, 0); }); });
+  window.__cvCount = all;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
+})();
+</script>

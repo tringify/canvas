@@ -11,3 +11,6 @@
   .cv-faq__mark::after { transform: rotate(90deg); }
   .cv-faq__item[open] .cv-faq__mark::after { transform: rotate(0deg); }
   .cv-faq__a { padding: 0 0 22px; color: var(--text-muted); max-width: 68ch; }
+  /* FAQ box corners (theme setting): with a corner choice each question sits in its own soft box instead of between lines. */
+  .cv-faq--boxed .cv-faq__list { display: grid; gap: 10px; border-top: 0; }
+  .cv-faq--boxed .cv-faq__item { padding-inline: 20px; background: var(--cv-soft); border-bottom: 0; border-radius: var(--cv-r-faq, 0px); }

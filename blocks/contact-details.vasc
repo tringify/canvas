@@ -32,6 +32,7 @@
     {
       "id": "phone",
       "type": "text",
+      "translatable": false,
       "default": "",
       "editor": {
         "label": "phone",
@@ -41,6 +42,7 @@
     {
       "id": "email",
       "type": "text",
+      "translatable": false,
       "default": "",
       "editor": {
         "label": "email",

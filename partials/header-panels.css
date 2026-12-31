@@ -1,6 +1,7 @@
   .cv-hd__search { padding-block: 8px 18px; }
   .cv-hd__sform { display: flex; align-items: center; gap: 10px; padding-inline-start: 18px; background: var(--cv-soft); border-radius: 999px; }
   .cv-hd__sinput { flex: 1; min-width: 0; height: 48px; font: inherit; font-size: 16px; color: var(--text); background: transparent; border: 0; outline: none; }
+  .cv-hd__sgo { flex: none; }
 /* partial:suggest */
 /* /partial:suggest */
   .cv-mnav { position: fixed; inset: 0; z-index: 100; }

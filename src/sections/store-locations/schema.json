@@ -129,7 +129,8 @@
               "label": "phone",
               "group": "content"
             },
-            "default": ""
+            "default": "",
+            "translatable": false
           },
           {
             "id": "email",
@@ -138,7 +139,8 @@
               "label": "email",
               "group": "content"
             },
-            "default": ""
+            "default": "",
+            "translatable": false
           },
           {
             "id": "map_link",

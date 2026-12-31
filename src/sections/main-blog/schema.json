@@ -32,12 +32,22 @@
     {
       "id": "page_size",
       "type": "range",
-      "min": 1,
-      "max": 48,
-      "step": 1,
-      "default": 12,
+      "min": 12,
+      "max": 60,
+      "step": 12,
+      "default": 48,
       "editor": {
         "label": "posts_per_page",
+        "group": "layout"
+      }
+    },
+    {
+      "id": "show_search",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "show_search",
+        "info": "show_search_info",
         "group": "layout"
       }
     },

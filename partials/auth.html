@@ -25,15 +25,15 @@
         <input type="hidden" name="email" value="{{ cv_af.email }}" data-cv-auth-email{% if cv_af.provider == 'phone' %} disabled{% endif %}>
         <input type="hidden" name="phone_number" value="{{ cv_af.phone_number }}" data-cv-auth-phone{% if cv_af.provider != 'phone' %} disabled{% endif %}>
         <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
-          <input class="cv-input cv-auth__code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+          <input class="cv-input cv-auth__code" name="code" required inputmode="numeric" autocomplete="one-time-code"></label>
         {%- assign cv_first_shown = true -%}{%- assign cv_first_req = false -%}{%- assign cv_last_shown = true -%}{%- assign cv_last_req = false -%}
         {%- for f in customer_settings.registration_fields -%}
           {%- if f.field == 'first_name' -%}{%- assign cv_first_shown = f.shown -%}{%- assign cv_first_req = f.required -%}{%- endif -%}
           {%- if f.field == 'last_name' -%}{%- assign cv_last_shown = f.shown -%}{%- assign cv_last_req = f.required -%}{%- endif -%}
         {%- endfor -%}
         <div class="cv-auth__two">
-          {%- if cv_first_shown -%}<label class="cv-field"><span class="cv-label">{{ 'forms.first_name' | t }}</span><input class="cv-input" name="first_name" autocomplete="given-name" maxlength="100"{% if cv_first_req %} required{% endif %}></label>{%- endif -%}
-          {%- if cv_last_shown -%}<label class="cv-field"><span class="cv-label">{{ 'forms.last_name' | t }}</span><input class="cv-input" name="last_name" autocomplete="family-name" maxlength="100"{% if cv_last_req %} required{% endif %}></label>{%- endif -%}
+          {%- if cv_first_shown -%}<label class="cv-field"><span class="cv-label">{{ 'forms.first_name' | t }}</span><input class="cv-input" name="first_name" autocomplete="given-name"{% if cv_first_req %} required{% endif %}></label>{%- endif -%}
+          {%- if cv_last_shown -%}<label class="cv-field"><span class="cv-label">{{ 'forms.last_name' | t }}</span><input class="cv-input" name="last_name" autocomplete="family-name"{% if cv_last_req %} required{% endif %}></label>{%- endif -%}
         </div>
         {%- if customer_settings.collect_marketing_consent -%}
           <label class="cv-check"><input type="checkbox" name="accepts_marketing" value="1"> {{ 'auth.marketing' | t }}</label>
@@ -47,7 +47,7 @@
         <input type="hidden" name="email" value="{{ cv_af.email }}" data-cv-auth-email{% if cv_af.provider == 'phone' %} disabled{% endif %}>
         <input type="hidden" name="phone_number" value="{{ cv_af.phone_number }}" data-cv-auth-phone{% if cv_af.provider != 'phone' %} disabled{% endif %}>
         <label class="cv-field"><span class="cv-label">{{ 'auth.code' | t }}</span>
-          <input class="cv-input cv-auth__code" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>
+          <input class="cv-input cv-auth__code" name="code" required inputmode="numeric" autocomplete="one-time-code"></label>
         <button class="cv-btn cv-btn--block" type="submit">{{ 'auth.sign_in' | t }}</button>
       {% endform %}
     </div>

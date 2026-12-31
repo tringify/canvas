@@ -1,14 +1,16 @@
 /* partial:card */
   .cv-card { position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .cv-card__media { z-index: 2; aspect-ratio: var(--cv-card-ratio, 4 / 5); }
+  .cv-card__media { z-index: 2; aspect-ratio: var(--cv-card-ratio, 4 / 5); border-radius: var(--cv-r-card, var(--cv-card-r0, var(--cv-radius, 16px))); background: var(--cv-card-bg, var(--cv-card-bg0, var(--surface))); }
   .cv-card__img { position: absolute; inset: 0; display: block; }
-  .cv-card__img > img { width: 100%; height: 100%; object-fit: var(--cv-card-fit, cover); transition: transform 0.9s var(--cv-ease); }
+  .cv-card__img > img { position: absolute; inset: 0; margin: auto; width: var(--cv-card-own, 100%); height: var(--cv-card-own, 100%); max-width: 100%; max-height: 100%; object-fit: var(--cv-card-fit, cover); transition: transform 0.9s var(--cv-ease); }
+  /* Whole photo with no background (theme settings): the photo itself takes the card's corners, not only its frame. */
+  .cv-card__img > img { border-radius: calc(var(--cv-r-card, var(--cv-card-r0, var(--cv-radius, 16px))) * var(--cv-card-ownf, 0)); }
   .cv-card__img > svg { width: 100%; height: 100%; }
   /* Second image: hidden until a pointer hovers the card; touch screens keep the first. */
   .cv-card__img > .cv-card__img2 { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s var(--cv-ease), transform 0.9s var(--cv-ease); }
   /* It shows only once it has loaded (is-ready, set by the header script), so a hover never reveals an empty frame. */
   @media (hover: hover) { .cv-card:hover .cv-card__img > .cv-card__img2.is-ready { opacity: 1; } }
-  .cv-card:hover .cv-card__img > img { transform: scale(1.04); }
+  .cv-card:hover .cv-card__img > img { transform: scale(var(--cv-card-zoom, 1.04)); }
   .cv-card__badges { position: absolute; top: 12px; inset-inline-start: 12px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: calc(100% - 64px); pointer-events: none; }
   .cv-badge--low { gap: 6px; color: var(--text); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent); }
   .cv-badge--low::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -120,12 +122,12 @@
   /* Card styles (theme setting): soft is the default above; tile sets each product on a soft panel; editorial is square, centred and quiet. */
   .cv-card--tile { gap: 0; padding: 8px; background: var(--cv-soft); border-radius: calc(var(--cv-radius, 16px) * 1.15); transition: background-color 0.3s var(--cv-ease); }
   .cv-card--tile:hover { background: color-mix(in srgb, var(--text) 8%, var(--bg)); }
-  .cv-card--tile .cv-card__media { border-radius: calc(var(--cv-radius, 16px) * 0.75); background: var(--bg); }
+  .cv-card--tile { --cv-card-r0: calc(var(--cv-radius, 16px) * 0.75); --cv-card-bg0: var(--bg); }
   .cv-card--tile .cv-card__info { padding: 12px 8px 6px; }
   .cv-card--tile .cv-card__title { font-size: 14px; }
   .cv-card--tile .cv-card__price { font-weight: 600; font-size: 14px; }
   .cv-card--editorial { gap: 16px; }
-  .cv-card--editorial .cv-card__media { border-radius: 0; }
+  .cv-card--editorial { --cv-card-r0: 0px; }
   .cv-card--editorial .cv-card__info { justify-items: center; text-align: center; gap: 6px; }
   .cv-card--editorial .cv-card__title { font-size: 12.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
   .cv-card--editorial .cv-card__price { font-size: 14px; color: var(--text-muted); justify-content: center; }
@@ -147,6 +149,23 @@
     :is(.cv-card--add-button, .cv-card--add-bar) .cv-card__add-label { min-width: 0; overflow-wrap: anywhere; }
   }
   @media (max-width: 749px) and (hover: hover) { .cv-card__add:hover { max-width: min(220px, 100cqw - 16px); } }
+  /* Quick view button (theme setting): an eye under the wishlist heart, shown like the heart. */
+  .cv-card__qv { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; color: var(--text);
+    background: color-mix(in srgb, var(--bg) 88%, transparent); border-radius: 999px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform 0.2s var(--cv-ease), opacity 0.2s var(--cv-ease); }
+  .cv-card__qv:hover { transform: scale(1.06); }
+  .cv-card__qv .cv-icon { width: 18px; height: 18px; }
+  .cv-card__wishform ~ .cv-card__qv { inset-block-start: 54px; }
+  .cv-card--editorial .cv-card__qv { border-radius: 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .cv-card--wish-hover .cv-card__qv { opacity: 0; }
+    .cv-card--wish-hover:hover .cv-card__qv, .cv-card--wish-hover .cv-card__qv:focus-visible { opacity: 1; }
+  }
+  @media (max-width: 749px) { .cv-card__qv { inset-block-start: 6px; inset-inline-end: 6px; width: 44px; height: 44px; } .cv-card__wishform ~ .cv-card__qv { inset-block-start: 54px; } }
+  /* Long option values in the card's pickers wrap inside the card. */
+  .cv-card__pick-val, .cv-card__opt-val { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .cv-card__pick-name { overflow-wrap: anywhere; }
+  /* Offer line (theme setting): the platform's short text, in the accent colour, wrapping inside the card. */
+  .cv-card__offer { margin: 0; font-size: 13px; line-height: 1.4; color: var(--accent); overflow-wrap: anywhere; }
 /* /partial:card */
 /* partial:crumbs */
   .cv-crumbs { margin-bottom: 16px; font-size: 13px; color: var(--text-muted); }
@@ -427,7 +446,6 @@
   @media (prefers-reduced-motion: reduce) { .cv-fx__switch, .cv-fx__switch::after, .cv-fx__tile img { transition: none; } }
 /* /partial:facets */
   .cv-pl__results { min-width: 0; }
-  .cv-pager { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 40px; font-size: 14px; }
   .cv-pl__empty { display: grid; gap: 16px; justify-items: center; padding: 64px 0; text-align: center; }
 /* partial:listing-grid */
   /* Product layouts for listings: grid, editorial (a large lead card every seven), list (rows). */
@@ -477,3 +495,15 @@
   .cv-pl__grid--list .cv-card__wishform { inset-block-start: 6px; inset-inline-end: 6px; }
   .cv-pl__grid--list .cv-card__wish { width: 30px; height: 30px; }
 /* /partial:listing-grid */
+/* partial:pager */
+  .cv-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin-top: 40px; font-size: 14px; }
+  .cv-pager__nums { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .cv-pager__num { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; color: var(--text); font-variant-numeric: tabular-nums; text-decoration: none; border-radius: var(--cv-btn-radius, 999px); transition: background-color 0.2s var(--cv-ease); }
+  a.cv-pager__num:hover { background: var(--cv-soft); }
+  .cv-pager__num.is-on { color: var(--btn-text); background: var(--btn); }
+  .cv-pager__gap { display: grid; place-items: center; min-width: 20px; height: 40px; color: var(--text-muted); }
+  .cv-pager__at--narrow { display: none; }
+  .cv-pager--more { flex-direction: column; }
+  .cv-pager__more { min-width: min(260px, 100%); }
+  @media (max-width: 749px) { .cv-pager__nums { display: none; } .cv-pager__at--narrow { display: inline; } }
+/* /partial:pager */

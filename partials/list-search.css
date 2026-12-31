@@ -1,0 +1,7 @@
+  .cv-lsearch { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 4px 4px 4px 18px; background: var(--cv-soft); border-radius: var(--cv-btn-radius, 999px); }
+  .cv-lsearch > .cv-icon { flex: none; width: 18px; height: 18px; color: var(--text-muted); }
+  .cv-lsearch input { flex: 1; min-width: 0; height: 40px; padding: 0; font: inherit; font-size: 16px; color: var(--text); background: none; border: 0; outline: 0; -webkit-appearance: none; appearance: none; }
+  .cv-lsearch input::-webkit-search-cancel-button { display: none; }
+  .cv-lsearch__x { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--text-muted); border-radius: 50%; }
+  .cv-lsearch__x .cv-icon { width: 16px; height: 16px; }
+  .cv-lsearch .cv-btn { flex: none; min-height: 40px; }

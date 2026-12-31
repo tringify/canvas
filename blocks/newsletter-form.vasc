@@ -6,7 +6,7 @@
   {% form 'newsletter_subscribe', class: 'cv-ft__news cv-shell' %}
     <label class="cv-blk-news__field"><span class="cv-sr">{{ 'forms.email' | t }}</span>
       <input class="cv-input" type="email" name="email" required autocomplete="email"
-             maxlength="{{ forms.newsletter.email.max_length | default: 254 }}" placeholder="{{ 'forms.email' | t }}"></label>
+            {% if forms.newsletter.email.max_length %} maxlength="{{ forms.newsletter.email.max_length }}"{% endif %} placeholder="{{ 'forms.email' | t }}"></label>
     <input class="cv-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="cv-btn" type="submit" data-tf-field="button_label">{% if settings.button_label != blank %}{{ settings.button_label }}{% else %}{{ 'footer.subscribe' | t }}{% endif %}</button>
   {% endform %}

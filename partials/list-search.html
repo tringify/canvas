@@ -1,0 +1,11 @@
+{%- comment -%} Search inside one list (collections, categories, brands, vendors, custom content, the blog). Input: cv_ls (the list's search
+  node: enabled, query, max_length), cv_ls_url (its address; blank searches the page itself, as the blog does), cv_ls_label (what is searched). The store's own search switch (enabled) and the section's Show search
+  setting both decide. The query's limit is the platform's. {%- endcomment -%}
+{%- if settings.show_search != false and cv_ls.enabled -%}
+  <form class="cv-lsearch cv-shell" method="get" action="{{ cv_ls_url }}" role="search">
+    <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" name="q" value="{{ cv_ls.query | escape }}"{% if cv_ls.max_length %} maxlength="{{ cv_ls.max_length }}"{% endif %} placeholder="{{ cv_ls_label | escape }}" aria-label="{{ cv_ls_label | escape }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    {%- if cv_ls.query != blank -%}<a class="cv-lsearch__x" href="{{ cv_ls_url | default: '?' }}"><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.clear_search' | t }}</span></a>{%- endif -%}
+    <button class="cv-btn cv-btn--sm" type="submit">{{ 'header.search' | t }}</button>
+  </form>
+{%- endif -%}

@@ -396,7 +396,8 @@
             "editor": {
               "label": "payment_methods",
               "group": "content"
-            }
+            },
+            "translatable": false
           }
         ]
       },

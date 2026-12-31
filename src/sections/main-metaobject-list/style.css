@@ -1,1 +1,26 @@
   .cv-mol__img { display: block; width: 100%; height: auto; border-radius: var(--cv-radius, 0); }
+  .cv-li__title { margin-bottom: 28px; }
+  .cv-li__item { display: grid; gap: 10px; color: var(--text); text-decoration: none; }
+  .cv-li__name { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+/* partial:pager */
+  .cv-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin-top: 40px; font-size: 14px; }
+  .cv-pager__nums { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .cv-pager__num { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; color: var(--text); font-variant-numeric: tabular-nums; text-decoration: none; border-radius: var(--cv-btn-radius, 999px); transition: background-color 0.2s var(--cv-ease); }
+  a.cv-pager__num:hover { background: var(--cv-soft); }
+  .cv-pager__num.is-on { color: var(--btn-text); background: var(--btn); }
+  .cv-pager__gap { display: grid; place-items: center; min-width: 20px; height: 40px; color: var(--text-muted); }
+  .cv-pager__at--narrow { display: none; }
+  .cv-pager--more { flex-direction: column; }
+  .cv-pager__more { min-width: min(260px, 100%); }
+  @media (max-width: 749px) { .cv-pager__nums { display: none; } .cv-pager__at--narrow { display: inline; } }
+/* /partial:pager */
+/* partial:list-search */
+  .cv-lsearch { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 4px 4px 4px 18px; background: var(--cv-soft); border-radius: var(--cv-btn-radius, 999px); }
+  .cv-lsearch > .cv-icon { flex: none; width: 18px; height: 18px; color: var(--text-muted); }
+  .cv-lsearch input { flex: 1; min-width: 0; height: 40px; padding: 0; font: inherit; font-size: 16px; color: var(--text); background: none; border: 0; outline: 0; -webkit-appearance: none; appearance: none; }
+  .cv-lsearch input::-webkit-search-cancel-button { display: none; }
+  .cv-lsearch__x { display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--text-muted); border-radius: 50%; }
+  .cv-lsearch__x .cv-icon { width: 16px; height: 16px; }
+  .cv-lsearch .cv-btn { flex: none; min-height: 40px; }
+/* /partial:list-search */
+  .cv-li__empty { margin: 0; font-size: 17px; }
