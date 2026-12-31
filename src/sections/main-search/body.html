@@ -136,19 +136,26 @@
     </script>
     {%- if search.query != blank -%}
       {%- assign cv_other = 0 -%}
-      {%- for pair in search.results -%}{%- if pair[0] != 'products' -%}{%- assign cv_other = cv_other | plus: pair[1].size -%}{%- endif -%}{%- endfor -%}
+      {%- for pair in search.results -%}{%- if pair[0] != 'products' -%}{%- assign cv_other = cv_other | plus: pair[1].items.size -%}{%- endif -%}{%- endfor -%}
       <p class="cv-muted cv-se__meta">{{ 'search.results_for' | t: count: products.pagination.total_count, query: search.query }}</p>
       {%- if cv_other > 0 -%}
         <div class="cv-se__groups">
           {%- for pair in search.results -%}
-            {%- if pair[0] == 'products' or pair[1].size == 0 -%}{%- continue -%}{%- endif -%}
+            {%- if pair[0] == 'products' or pair[1].items.size == 0 -%}{%- continue -%}{%- endif -%}
             <section class="cv-se__group">
               <h2 class="cv-se__ghead">{{ 'search.group_' | append: pair[0] | t }}</h2>
               <ul class="cv-se__docs" role="list">
-                {%- for d in pair[1] -%}
+                {%- for d in pair[1].items -%}
                   <li><a class="cv-se__doc" href="{{ d.url }}"><span class="cv-se__dtitle">{{ d.title }}</span>{%- if d.excerpt != blank -%}<span class="cv-muted cv-se__dexcerpt">{{ d.excerpt | truncate: 140 }}</span>{%- endif -%}</a></li>
                 {%- endfor -%}
               </ul>
+              {%- assign cv_group = pair[1].pagination -%}
+              {%- if cv_group.has_prev or cv_group.has_next -%}
+                <div class="cv-pager">
+                  {%- if cv_group.has_prev -%}<a class="cv-tbtn" href="{{ cv_group.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
+                  {%- if cv_group.has_next -%}<a class="cv-tbtn" href="{{ cv_group.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
             </section>
           {%- endfor -%}
         </div>
@@ -1219,7 +1226,7 @@
 {%- comment -%}/partial:card{%- endcomment -%}
           {%- endfor -%}
         </div>
-        {%- assign cv_paging = settings.paging -%}{%- assign cv_pg = products.pagination -%}
+        {%- assign cv_paging = settings.paging -%}{%- assign cv_pg = products.pagination -%}{%- assign cv_count_is_estimated = products.pagination.total_estimated -%}
 {%- comment -%}partial:pager{%- endcomment -%}
 {%- comment -%} Pages of a listing: numbered (Previous, Page X of Y, Next), a Load more button, or infinite scroll (the same button,
 pressed when it nears the screen). Load more and infinite scroll fetch the next page's section and append its items to the grid
@@ -1232,7 +1239,7 @@ cv_paging (numbered, load_more or infinite). {%- endcomment -%}
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-pager__more" href="{{ cv_pg.next_url }}" rel="next" data-cv-more data-loading="{{ 'general.loading' | t }}">{{ 'general.load_more' | t }}</a>{%- endif -%}
     {%- else -%}
       {%- if cv_pg.has_prev -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
-      <span class="cv-muted">{{ 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages }}</span>
+      <span class="cv-muted" aria-current="page">{%- if cv_count_is_estimated -%}{{ cv_pg.current_page }}{%- else -%}{{ 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages }}{%- endif -%}</span>
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
     {%- endif -%}
   </nav>

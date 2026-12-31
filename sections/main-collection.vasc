@@ -1858,7 +1858,7 @@
 {%- comment -%}/partial:card{%- endcomment -%}
             {%- endfor -%}
           </div>
-          {%- assign cv_paging = settings.paging -%}{%- assign cv_pg = products.pagination -%}
+          {%- assign cv_paging = settings.paging -%}{%- assign cv_pg = products.pagination -%}{%- assign cv_count_is_estimated = products.pagination.total_estimated -%}
 {%- comment -%}partial:pager{%- endcomment -%}
 {%- comment -%} Pages of a listing: numbered (Previous, Page X of Y, Next), a Load more button, or infinite scroll (the same button,
 pressed when it nears the screen). Load more and infinite scroll fetch the next page's section and append its items to the grid
@@ -1871,7 +1871,7 @@ cv_paging (numbered, load_more or infinite). {%- endcomment -%}
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-pager__more" href="{{ cv_pg.next_url }}" rel="next" data-cv-more data-loading="{{ 'general.loading' | t }}">{{ 'general.load_more' | t }}</a>{%- endif -%}
     {%- else -%}
       {%- if cv_pg.has_prev -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.prev_url }}" rel="prev">{{ 'general.previous' | t }}</a>{%- endif -%}
-      <span class="cv-muted">{{ 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages }}</span>
+      <span class="cv-muted" aria-current="page">{%- if cv_count_is_estimated -%}{{ cv_pg.current_page }}{%- else -%}{{ 'general.page_of' | t: page: cv_pg.current_page, pages: cv_pg.total_pages }}{%- endif -%}</span>
       {%- if cv_pg.has_next -%}<a class="cv-btn cv-btn--outline cv-btn--sm" href="{{ cv_pg.next_url }}" rel="next">{{ 'general.next' | t }}</a>{%- endif -%}
     {%- endif -%}
   </nav>

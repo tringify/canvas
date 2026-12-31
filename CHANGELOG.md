@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.9
+
+- Shoppers can move through each group of search results independently.
+- A listing with an estimated total shows the current page without guessing the last page.
+
 ## 1.0.8
 
 - Menus show all three levels in the header, the phone menu and the footer.

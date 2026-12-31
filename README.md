@@ -148,7 +148,7 @@ Header and mobile navigation render up to three menu levels; footer menu blocks 
 ### Listings and search
 
 - **Filters** (`partials/facets-*`): sidebar, filter bar or drawer layouts, and a bottom sheet on phones. Every choice is a link or GET form, so the state lives in the URL. Long value lists get a search and load the platform's further pages in place. Applied ranges print through `format_number` and the price through `money`.
-- **Paging** (`partials/pager.html`): numbered pages, a Load more button or infinite scroll.
+- **Paging** (`partials/pager.html`): numbered pages, a Load more button or infinite scroll. Product grids follow the returned links past the numbered pages. Each content group in search has its own items and previous and next links.
 - **Predictive search**: one implementation (`partials/suggest-script.html`, `window.cvSuggest`) for the header and the search page, fetching `routes.search_suggest_url`.
 
 ### Cart
