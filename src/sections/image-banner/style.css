@@ -203,4 +203,6 @@
   .cv-banner--text .cv-banner__content { padding-block: clamp(56px, 9vw, 140px); }
   .cv-banner--text .cv-banner__list { max-width: 560px; }
   .cv-banner--x-center .cv-banner__list { margin-inline: auto; }
+  /* No photo yet: the line drawing is washed with the scheme's own background so the scheme's text reads on it (light text on a dark wash, dark text on a light one). */
+  .cv-banner--ph .cv-banner__scrim { opacity: 1; background: color-mix(in srgb, var(--bg) 80%, transparent); }
   /* Editor only: the "add an image" note sits on the photo, so it gets its own light panel to stay readable. */
