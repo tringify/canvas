@@ -570,6 +570,7 @@
   .cv-postal .cv-tbtn { font-size: 13.5px; font-weight: 600; color: var(--text); }
 /* /partial:postal */
 </style>
+{%- assign cv_co_amt = nil -%}{%- assign cv_ol_amt = nil -%}{%- assign cv_ol_field = nil -%}
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- assign cv_where = 'drawer' -%}
 <div class="cv cv-drawer cv-drawer--{{ settings.side }}{% if settings.style == 'floating' %} cv-drawer--floating{% endif %}" style="--cv-drawer-w: {{ settings.width }}px" id="cv-cart-drawer" hidden data-cv-cart-drawer data-cart-type="{{ theme.settings.cart_type }}"

@@ -1,3 +1,4 @@
+{%- assign cv_card_cls = nil -%}{%- assign cv_wl_move = nil -%}{%- assign cv_wl_notify = nil -%}{%- assign cv_wl_opts = nil -%}{%- assign cv_wl_reg = nil -%}{%- assign cv_wl_rm = nil -%}{%- assign cv_wl_url = nil -%}
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- assign cv_tabs = 0 -%}{%- for b in settings.blocks -%}{%- if b.disabled != true and b.settings.products.size > 0 -%}{%- assign cv_tabs = cv_tabs | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- if cv_tabs > 0 or design_mode -%}

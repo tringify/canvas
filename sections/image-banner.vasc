@@ -424,6 +424,7 @@
   .cv-banner--x-center .cv-banner__list { margin-inline: auto; }
   /* Editor only: the "add an image" note sits on the photo, so it gets its own light panel to stay readable. */
 </style>
+{%- assign cv_fbh = nil -%}{%- assign cv_fbw = nil -%}
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- comment -%}
   Hero. Six compositions (Style): room — a full-bleed photo with the headline split across it and the products in the picture pinned as cards;

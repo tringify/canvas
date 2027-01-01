@@ -387,6 +387,7 @@
   .cv-card__offer { margin: 0; font-size: 13px; line-height: 1.4; color: var(--accent); overflow-wrap: anywhere; }
 /* /partial:card */
 </style>
+{%- assign cv_card_cls = nil -%}{%- assign cv_wl_move = nil -%}{%- assign cv_wl_notify = nil -%}{%- assign cv_wl_opts = nil -%}{%- assign cv_wl_reg = nil -%}{%- assign cv_wl_rm = nil -%}{%- assign cv_wl_url = nil -%}
 {%- assign cv_tz = theme.settings.price_trim_zeros | default: false -%}
 {%- assign cv_list = new_in_your_brands.items -%}
 {%- if cv_list.size > 0 or design_mode -%}
