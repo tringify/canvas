@@ -1,7 +1,14 @@
 {%- comment -%} Footer column: the blocks the merchant stacks in one column of the footer (a heading over a menu, text, a newsletter form,
   social links, contact details, payment methods, a logo). The footer sets the column's width and look. A column with nothing in it shows
   only in the editor. {%- endcomment -%}
-{%- if settings.blocks.size > 0 -%}
+{%- comment -%} A heading over a menu with no items is not shown to shoppers: a column holding only headings and empty menus draws nothing. {%- endcomment -%}
+{%- assign cv_ftc_has = 0 -%}
+{%- for cb in settings.blocks -%}
+  {%- if cb.disabled == true or cb.type contains 'heading' -%}{%- continue -%}{%- endif -%}
+  {%- if cb.type contains 'menu-links' -%}{%- assign cv_ftc_n = cb.settings.menu_resolved.items.size | default: 0 -%}{%- if cv_ftc_n == 0 -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- assign cv_ftc_has = cv_ftc_has | plus: 1 -%}
+{%- endfor -%}
+{%- if settings.blocks.size > 0 and cv_ftc_has > 0 -%}
 <div class="cv-ftc">{% blocks %}</div>
 {%- elsif design_mode -%}
 <div class="cv-ftc"></div>

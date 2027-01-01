@@ -798,6 +798,35 @@
 {%- endif -%}
 <script>
 (function () {
+  /* Where messages may sit: below the header showing at this moment (and a sticky bar at the top), above a sticky bar at the bottom.
+     Kept in --cv-msg-top and --cv-msg-bottom on the page while it scrolls, resizes or the header slides. */
+  if (window.cvMsgAt) return;
+  var html = document.documentElement, q = 0;
+  function seen(el) {
+    if (!el || el.getAttribute("aria-hidden") === "true" || el.closest("[hidden]")) return null;
+    var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (r.height < 2 || r.bottom <= 0 || r.top >= innerHeight || cs.visibility === "hidden" || cs.display === "none" || cs.opacity === "0") return null;
+    return r;
+  }
+  function at() {
+    q = 0; var top = 0, bot = 0;
+    [].forEach.call(document.querySelectorAll(".cv-hd, [data-cv-satc]"), function (el) {
+      var r = seen(el); if (!r) return;
+      if (r.top < innerHeight / 2) top = Math.max(top, r.bottom); else bot = Math.max(bot, innerHeight - r.top);
+    });
+    html.style.setProperty("--cv-msg-top", Math.round(top) + "px"); html.style.setProperty("--cv-msg-bottom", Math.round(bot) + "px");
+  }
+  function ask() { if (!q) q = requestAnimationFrame(at); }
+  window.cvMsgAt = at;
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+  document.addEventListener("transitionend", ask, true); document.addEventListener("animationend", ask, true);
+  document.addEventListener("tf:notify", at, true); document.addEventListener("tf:action-success", at, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", at); else at();
+  setTimeout(at, 600);
+})();
+</script>
+<script>
+(function () {
   // Focus rings show for keyboard use only: a click or tap marks the page, a navigation key clears the mark.
   if (!window.__cvModality) {
     window.__cvModality = true;
@@ -1135,6 +1164,9 @@
           var vals = g.querySelectorAll("[data-cv-pick-val]"); if (vals.length === 1) vals[0].setAttribute("aria-pressed", "true");
         });
         pickState(pick);
+        // Choices that don't fit in the card open in a panel (from the bottom on phones), its Add to bag always in view.
+        pick.classList.remove("is-panel");
+        if (pick.scrollHeight > pick.clientHeight + 1) pick.classList.add("is-panel");
       }
       return;
     }
@@ -1505,6 +1537,45 @@
     <template data-cv-qv-details><a class="cv-tbtn cv-qv__details" href="">{{ 'products.view_full_details' | t }}<svg class="cv-icon cv-icon--dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></template>
   </div>
 </div>
+{%- comment -%}partial:choice-dd{%- endcomment -%}
+{%- comment -%} The choices' own dropdown (product page and quick view). {%- endcomment -%}
+<script>
+(function () {
+  if (window.cvDd) return; window.cvDd = true;
+  /* The choices' own dropdown: the button opens its list; arrow keys, Home and End move, Enter picks, Escape or a tap outside closes. A value no variant has cannot be picked. */
+  function items(l) { return [].slice.call(l.querySelectorAll("a.cv-pdp__value:not(.is-none)")); }
+  function shut(d, back) { var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); if (!l || l.hidden) return; l.hidden = true; b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  function show(d) {
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (x !== d) shut(x); });
+    var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); l.hidden = false; b.setAttribute("aria-expanded", "true");
+    var f = l.querySelector("a.is-selected") || items(l)[0]; if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var no = e.target.closest('a.cv-pdp__value[aria-disabled="true"]'); if (no) { e.preventDefault(); e.stopPropagation(); return; }
+    var b = e.target.closest("[data-cv-dd-btn]");
+    if (b) { var d = b.closest("[data-cv-dd]"); if (b.getAttribute("aria-expanded") === "true") shut(d); else show(d); return; }
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (!x.contains(e.target)) shut(x); });
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!e.target.closest) return;
+    var d = e.target.closest("[data-cv-dd]"); if (!d) return;
+    var l = d.querySelector("[data-cv-dd-list]"), b = d.querySelector("[data-cv-dd-btn]");
+    if (e.target === b && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); show(d); return; }
+    if (l.hidden || !l.contains(e.target)) return;
+    var it = items(l), i = it.indexOf(e.target);
+    if (!it.length) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(d, true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); (it[i + 1] || it[0]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (it[i - 1] || it[it.length - 1]).focus(); }
+    else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === "Tab") shut(d);
+    else if (e.key === " ") { e.preventDefault(); e.target.click(); }
+  }, true);
+})();
+</script>
+{%- comment -%}/partial:choice-dd{%- endcomment -%}
 <script>
 (function () {
   if (window.__cvQv) return; window.__cvQv = true;
@@ -1788,7 +1859,8 @@
   function show(text, ok) {
     if (!box) {
       var head = document.querySelector("header");
-      box = document.createElement("div"); box.className = "cv-tell"; box.hidden = true;
+      var hd = document.querySelector("[data-notice-class]"), nc = hd ? hd.getAttribute("data-notice-class") : "";
+      box = document.createElement("div"); box.className = "cv-tell " + nc + (nc.indexOf("tf-scheme-") >= 0 ? " cv-notice--scheme" : ""); box.hidden = true;
       if (box.showPopover) box.setAttribute("popover", "manual");
       if (head) box.style.fontFamily = getComputedStyle(head).fontFamily;
       box.addEventListener("click", close); document.body.appendChild(box);
@@ -1797,7 +1869,9 @@
     box.setAttribute("role", ok ? "status" : "alert"); box.classList.toggle("is-bad", !ok);
     box.hidden = false; if (box.showPopover) box.showPopover();
     box.textContent = text;
-    hide = setTimeout(close, 5000 + text.length * 40);
+    if (window.cvMsgAt) window.cvMsgAt();
+    var hd2 = document.querySelector("[data-notice-ms]"), ms = hd2 ? +hd2.getAttribute("data-notice-ms") || 4000 : 4000;
+    hide = setTimeout(close, ms + text.length * 40);
   }
   function tell(e) {
     var d = e.detail || {}, text = String(d.message || "").trim(), ok = e.type === "tf:notify" && d.ok !== false;

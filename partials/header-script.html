@@ -5,6 +5,35 @@
 {%- endif -%}
 <script>
 (function () {
+  /* Where messages may sit: below the header showing at this moment (and a sticky bar at the top), above a sticky bar at the bottom.
+     Kept in --cv-msg-top and --cv-msg-bottom on the page while it scrolls, resizes or the header slides. */
+  if (window.cvMsgAt) return;
+  var html = document.documentElement, q = 0;
+  function seen(el) {
+    if (!el || el.getAttribute("aria-hidden") === "true" || el.closest("[hidden]")) return null;
+    var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (r.height < 2 || r.bottom <= 0 || r.top >= innerHeight || cs.visibility === "hidden" || cs.display === "none" || cs.opacity === "0") return null;
+    return r;
+  }
+  function at() {
+    q = 0; var top = 0, bot = 0;
+    [].forEach.call(document.querySelectorAll(".cv-hd, [data-cv-satc]"), function (el) {
+      var r = seen(el); if (!r) return;
+      if (r.top < innerHeight / 2) top = Math.max(top, r.bottom); else bot = Math.max(bot, innerHeight - r.top);
+    });
+    html.style.setProperty("--cv-msg-top", Math.round(top) + "px"); html.style.setProperty("--cv-msg-bottom", Math.round(bot) + "px");
+  }
+  function ask() { if (!q) q = requestAnimationFrame(at); }
+  window.cvMsgAt = at;
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask);
+  document.addEventListener("transitionend", ask, true); document.addEventListener("animationend", ask, true);
+  document.addEventListener("tf:notify", at, true); document.addEventListener("tf:action-success", at, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", at); else at();
+  setTimeout(at, 600);
+})();
+</script>
+<script>
+(function () {
   // Focus rings show for keyboard use only: a click or tap marks the page, a navigation key clears the mark.
   if (!window.__cvModality) {
     window.__cvModality = true;
@@ -235,6 +264,9 @@
           var vals = g.querySelectorAll("[data-cv-pick-val]"); if (vals.length === 1) vals[0].setAttribute("aria-pressed", "true");
         });
         pickState(pick);
+        // Choices that don't fit in the card open in a panel (from the bottom on phones), its Add to bag always in view.
+        pick.classList.remove("is-panel");
+        if (pick.scrollHeight > pick.clientHeight + 1) pick.classList.add("is-panel");
       }
       return;
     }

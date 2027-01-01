@@ -121,12 +121,12 @@
   :where(.cv-notice) { padding: 14px 18px; font-size: 14px; background: var(--cv-soft); border-radius: 14px; }
   :where(.cv-notice--ok) { background: color-mix(in srgb, var(--status-ok) 10%, var(--bg)); color: color-mix(in srgb, var(--status-ok) 80%, var(--text)); }
   /* A notice marked cv-toast floats at the bottom of the window instead of pushing the page down. */
-  .cv-toast { position: fixed; z-index: 400; inset-inline: 16px; bottom: max(24px, env(safe-area-inset-bottom)); width: auto; max-width: 440px; margin: 0 auto;
+  .cv-toast { position: fixed; z-index: 400; inset-inline: 16px; bottom: calc(var(--cv-msg-bottom, 0px) + max(24px, env(safe-area-inset-bottom))); width: auto; max-width: 440px; margin: 0 auto;
     box-shadow: 0 0 0 1px var(--cv-line), 0 18px 44px -16px rgb(0 0 0 / 0.35); }
   .cv-toast[hidden] { display: none; }
   /* A confirmation toast wears the button colours of its scheme (Theme settings > Notifications); errors keep their warning colours. */
   .cv-toast.cv-notice--ok { background: var(--btn); color: var(--btn-text); }
-  .cv-toast--top_center { top: max(20px, env(safe-area-inset-top)); bottom: auto; }
+  .cv-toast--top_center { top: calc(var(--cv-msg-top, 0px) + max(12px, env(safe-area-inset-top))); bottom: auto; }
   .cv-toast--bottom_end { inset-inline: auto 20px; margin: 0; }
   /* The in-theme confirm dialog for destructive actions (data-cv-confirm). */
   .cv-confirm { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); border: 0; padding: 24px; width: min(420px, calc(100vw - 32px)); border-radius: var(--cv-field-radius, 14px); background: var(--bg); color: var(--text);
@@ -313,6 +313,11 @@
     background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: calc(var(--cv-radius, 16px) * 0.8);
     box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.2); animation: cv-pick-in 0.25s var(--cv-ease); }
   @keyframes cv-pick-in { from { opacity: 0; transform: translateY(8px); } }
+  .cv-card__pick.is-panel { position: fixed; inset: auto 0 0; z-index: 60; justify-content: flex-start; max-height: 85vh; padding: 20px 20px 0; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.4); }
+  .cv-card__pick.is-panel .cv-card__pick-form { position: sticky; bottom: 0; margin: 0 -20px; padding: 12px 20px 20px; background: var(--bg); }
+  .cv-card__pick.is-panel .cv-card__pick-x { top: 10px; inset-inline-end: 10px; }
+  @media (min-width: 750px) { .cv-card__pick.is-panel { inset: 50% auto auto 50%; width: min(440px, calc(100vw - 40px)); transform: translate(-50%, -50%); border-radius: 16px; animation: none; } }
   .cv-card__pick-x { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; place-items: center; width: 32px; height: 32px; color: var(--text); background: none; border: 0; border-radius: 50%; cursor: pointer; }
   .cv-card__pick-x:hover { background: var(--cv-soft); }
   .cv-card__pick-opt { display: grid; gap: 6px; }

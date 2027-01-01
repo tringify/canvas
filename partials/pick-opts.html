@@ -1,0 +1,73 @@
+{%- comment -%} The product's choices, as the options block says. Reads cv_pkb (the block's settings or nil), cv_pk_sheet (true in the
+     sticky bar's sheet) and cv_vks, cv_vqs, cv_vos, cv_cps, cv_pws (set at the top of the section). Each kind shows as the merchant
+     picks: text (boxes, a dropdown, or a dropdown above list_at values), colour and picture (only the colour or picture, with its
+     name, the name, or a dropdown). A value without its colour or picture shows its name. A value not made with the other picks is
+     dimmed and leads to the closest variant that has it (most picks kept, earlier options first, in stock first); a value no
+     variant has is the only one that cannot be chosen. {%- endcomment -%}
+{%- assign cv_tlook = cv_pkb.text_look | default: 'boxes' -%}{%- assign cv_list_at = cv_pkb.list_at | default: 8 -%}
+{%- assign cv_clook = cv_pkb.swatch_style | default: 'swatch' -%}{%- assign cv_plook = cv_pkb.picture_look | default: 'swatch' -%}
+{%- for opt in product.options -%}
+  {%- assign cv_chosen = '' -%}{%- assign cv_chv = nil -%}
+  {%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_chosen = v.label -%}{%- assign cv_chv = v -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_npic = 0 -%}{%- assign cv_ndot = 0 -%}
+  {%- for v in opt.values -%}{%- if v.image_url != blank -%}{%- assign cv_npic = cv_npic | plus: 1 -%}{%- elsif v.color != blank -%}{%- assign cv_ndot = cv_ndot | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_kind = 'text' -%}
+  {%- if opt.sub_type == 'image' or cv_npic > 0 -%}{%- assign cv_kind = 'pic' -%}{%- elsif opt.sub_type == 'swatch' or cv_ndot > 0 -%}{%- assign cv_kind = 'dot' -%}{%- endif -%}
+  {%- case cv_kind -%}
+    {%- when 'pic' -%}{%- assign cv_look = cv_plook -%}
+    {%- when 'dot' -%}{%- assign cv_look = cv_clook -%}
+    {%- else -%}{%- assign cv_look = cv_tlook -%}{%- if cv_look == 'auto' -%}{%- if opt.values.size > cv_list_at -%}{%- assign cv_look = 'list' -%}{%- else -%}{%- assign cv_look = 'boxes' -%}{%- endif -%}{%- endif -%}
+  {%- endcase -%}
+  {%- assign cv_vis = false -%}{%- if cv_kind != 'text' and cv_look != 'name' -%}{%- assign cv_vis = true -%}{%- endif -%}
+  <fieldset class="cv-pdp__option cv-pdp__option--{{ cv_kind }}{% if cv_look == 'list' %} cv-pdp__option--list{% endif %}"{% if cv_pk_sheet %} data-cv-satc-opt="{{ opt.attribute_slug | escape }}"{% endif %}>
+    <legend class="cv-pdp__legend">{{ opt.attribute_name }}{% if cv_chosen != '' %}: <span class="cv-muted">{{ cv_chosen }}</span>{% endif %}</legend>
+    {%- if cv_look == 'list' -%}
+    <div class="cv-dd" data-cv-dd>
+      <button class="cv-dd__btn" type="button" aria-expanded="false" data-cv-dd-btn>
+        <span class="cv-dd__now">
+          {%- if cv_chv -%}
+            {%- if cv_vis and cv_chv.image_url != blank -%}<img src="{{ cv_chv.image_url | image_url: width: 80 }}" alt="" loading="lazy">{%- elsif cv_vis and cv_chv.color != blank -%}<i style="--cv-sw: {{ cv_chv.color }}" aria-hidden="true"></i>{%- endif -%}
+            <span dir="auto">{{ cv_chosen }}</span>
+          {%- else -%}<span>{{ 'products.choose_value' | t: option: opt.attribute_name }}</span>{%- endif -%}
+        </span>
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="cv-pdp__values cv-dd__list" data-cv-dd-list hidden>
+    {%- else -%}
+    <div class="cv-pdp__values{% if cv_vis and cv_look == 'swatch' %} cv-pdp__values--swatch{% elsif cv_vis %} cv-pdp__values--pill{% endif %}">
+    {%- endif -%}
+      {%- for v in opt.values -%}
+        {%- assign cv_href = '' -%}
+        {%- for o2 in product.options -%}
+          {%- assign cv_val = '' -%}
+          {%- if o2.attribute_slug == opt.attribute_slug -%}{%- assign cv_val = v.value -%}{%- else -%}{%- for v2 in o2.values -%}{%- if v2.selected -%}{%- assign cv_val = v2.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if cv_val != '' -%}
+            {%- assign cv_enc = cv_val | url_encode -%}
+            {%- assign cv_part = o2.attribute_slug | url_encode | append: '=' | append: cv_enc -%}
+            {%- if cv_href == '' -%}{%- assign cv_href = '?' | append: cv_part -%}{%- else -%}{%- assign cv_href = cv_href | append: '&' | append: cv_part -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign cv_none = false -%}{%- assign cv_far = false -%}
+        {%- if v.selectable == false and v.selected != true -%}
+          {%- assign cv_pair = '|' | append: opt.attribute_slug | append: '=' | append: v.value | append: '|' -%}{%- assign cv_bs = -1 -%}
+          {%- for vk in cv_vks -%}{%- if vk contains cv_pair -%}
+            {%- assign cv_i = forloop.index0 -%}{%- assign cv_n = 0 -%}{%- assign cv_w = 0 -%}
+            {%- for cp in cv_cps -%}{%- if cp != '-' and cp != cv_pair and vk contains cp -%}{%- assign cv_n = cv_n | plus: 1 -%}{%- assign cv_w = cv_w | plus: cv_pws[forloop.index0] -%}{%- endif -%}{%- endfor -%}
+            {%- assign cv_sc = cv_n | times: 10000 | plus: cv_w | plus: cv_w -%}{%- if cv_vos[cv_i] == '1' -%}{%- assign cv_sc = cv_sc | plus: 1 -%}{%- endif -%}
+            {%- if cv_sc > cv_bs -%}{%- assign cv_bs = cv_sc -%}{%- assign cv_href = cv_vqs[cv_i] -%}{%- endif -%}
+          {%- endif -%}{%- endfor -%}
+          {%- if cv_bs < 0 -%}{%- assign cv_none = true -%}{%- else -%}{%- assign cv_far = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign cv_has = false -%}{%- if cv_vis -%}{%- if v.image_url != blank or v.color != blank -%}{%- assign cv_has = true -%}{%- endif -%}{%- endif -%}
+        {%- assign cv_dot = false -%}{%- if cv_has and cv_look == 'swatch' -%}{%- assign cv_dot = true -%}{%- endif -%}
+        <a class="cv-pdp__value{% if v.selected %} is-selected{% endif %}{% if cv_none %} is-none{% elsif cv_far %} is-far{% elsif v.available_for_sale == false %} is-unavailable{% endif %}{% if cv_dot %} cv-pdp__value--swatch{% endif %}"
+           href="{{ cv_href }}" rel="nofollow"{% if cv_pk_sheet %} data-cv-satc-val{% endif %}{% if v.selected %} aria-current="true"{% endif %}{% if cv_none %} aria-disabled="true"{% endif %}
+           {% if cv_dot %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label | escape }}"{% endif %}>
+          {%- if cv_has -%}{%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- elsif cv_dot == false -%}<i style="--cv-sw: {{ v.color }}" aria-hidden="true"></i>{%- endif -%}{%- endif -%}
+          <span class="{% if cv_dot %}cv-sr{% else %}cv-pdp__vname{% endif %}" dir="auto">{{ v.label }}</span>{% if cv_none %}<span class="cv-sr"> ({{ 'products.none_made' | t }})</span>{% elsif cv_far %}<span class="cv-sr"> ({{ 'products.not_offered' | t }})</span>{% elsif v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if cv_look == 'list' -%}</div>{%- endif -%}
+  </fieldset>
+{%- endfor -%}

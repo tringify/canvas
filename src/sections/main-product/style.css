@@ -110,6 +110,36 @@
   /* Clear of the selected ring, so a focused selected swatch still shows the focus ring. */
   .cv-pdp__value--swatch:focus-visible { outline-offset: 6px; }
   .cv-pdp__value--swatch.is-unavailable::after { content: ""; position: absolute; inset: 50% -2px auto; height: 1.5px; background: var(--text); transform: rotate(-45deg); }
+  /* Choices with their name, the dimmed ones not made with the other picks, the ones no variant has, and the theme's own dropdown. */
+  .cv-pdp__value i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cv-sw); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); }
+  .cv-pdp__values--pill .cv-pdp__value, .cv-dd__list .cv-pdp__value { gap: 10px; }
+  .cv-pdp__values--pill .cv-pdp__value:has(i, img) { padding-inline: 6px 16px; }
+  .cv-pdp__values--pill .cv-pdp__value img, .cv-dd img { flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cv-pdp__value--swatch img { position: absolute; inset: 0; }
+  .cv-ch-sq .cv-pdp__value--swatch, .cv-ch-sq .cv-pdp__value--swatch img, .cv-ch-sq .cv-pdp__value img, .cv-ch-sq .cv-dd img { border-radius: 6px; }
+  .cv-ch-whole .cv-pdp__value img, .cv-ch-whole .cv-dd img { object-fit: contain; background: var(--bg); }
+  .cv-pdp__vname { min-width: 0; overflow-wrap: anywhere; }
+  .cv-pdp__value.is-unavailable .cv-pdp__vname { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .cv-pdp__value.is-far:not(.is-selected) { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-pdp__value.is-far:not(.is-selected) > :not(.cv-sr) { opacity: 0.55; }
+  .cv-pdp__value--swatch.is-far:not(.is-selected) { background: var(--cv-sw); opacity: 0.6; outline: 1.5px dashed color-mix(in srgb, var(--text) 40%, transparent); outline-offset: 3px; }
+  .cv-pdp__value.is-none { opacity: 0.35; cursor: not-allowed; }
+  .cv-pdp__value.is-none:active { transform: none; }
+  .cv-dd { position: relative; min-width: 0; }
+  .cv-dd__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 16px; color: var(--text); font: inherit; font-size: 14px; text-align: start;
+    background: var(--cv-soft); border: 0; border-radius: var(--cv-btn-radius, 999px); cursor: pointer; }
+  .cv-dd__btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--text); }
+  .cv-dd__now { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .cv-dd__now i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cv-sw); }
+  .cv-dd__btn > .cv-icon { flex: none; width: 18px; height: 18px; margin-inline-start: auto; transition: transform 0.2s; }
+  .cv-dd__btn[aria-expanded="true"] > .cv-icon { transform: rotate(180deg); }
+  .cv-dd__list { position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 30; display: grid; gap: 2px; max-height: min(320px, 60vh); overflow-y: auto; padding: 6px;
+    background: var(--bg); border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 12px 32px rgb(0 0 0 / 0.14); }
+  .cv-dd__list[hidden] { display: none; }
+  .cv-dd__list .cv-pdp__value { justify-content: flex-start; width: 100%; min-height: 44px; padding: 6px 12px; background: transparent; border-radius: 8px; text-align: start; }
+  .cv-dd__list .cv-pdp__value:hover, .cv-dd__list .cv-pdp__value:focus-visible { background: var(--cv-soft); }
+  .cv-dd__list .cv-pdp__value.is-selected { color: var(--text); background: var(--cv-soft); font-weight: 600; }
+  .cv-satc-sheet .cv-dd__list { position: static; max-height: none; margin-top: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent); }
   .cv-pdp__buy { display: grid; gap: 14px; }
   .cv-pdp__form { display: grid; gap: 10px; }
   .cv-pdp__row { display: flex; gap: 10px; }
@@ -308,10 +338,19 @@
   }
   @media (min-width: 750px) {
     .cv-satc--phones { display: none; }
-    :root:has(.cv-satc--all) { --cv-satc-h: 76px; }
+    :root:has(.cv-satc--all, .cv-satc--desktop) { --cv-satc-h: 76px; }
+    :root:has(.cv-satc--desktop:not(.cv-satc--top)) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
   }
-  :root:has(.cv-satc--all) body, :root:has(.cv-satc--phones) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
-  :root:has(.cv-satc.is-shown) .cv-toast:not(.cv-toast--top_center) { bottom: calc(var(--cv-satc-h, 0px) + 12px + env(safe-area-inset-bottom)); }
+  @media (max-width: 749px) { .cv-satc--desktop { display: none; } }
+  :root:has(.cv-satc--all:not(.cv-satc--top)) body, :root:has(.cv-satc--phones:not(.cv-satc--top)) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
+  /* At the top (Position), the bar slides down from above; its edge: a soft shadow (as before), an outline, a hard shadow, or none. */
+  .cv-satc--top { top: 0; bottom: auto; z-index: 45; padding-bottom: 0; padding-top: env(safe-area-inset-top); transform: translateY(-100%); box-shadow: inset 0 -1px 0 var(--cv-line), 0 6px 18px -12px rgb(0 0 0 / 0.35); }
+  .cv-satc--outline { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-satc--top.cv-satc--outline { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-satc--pop { box-shadow: 0 -3px 0 var(--text); }
+  .cv-satc--top.cv-satc--pop { box-shadow: 0 3px 0 var(--text); }
+  .cv-satc--flat, .cv-satc--top.cv-satc--flat { box-shadow: none; }
+  
   .cv-satc__in { display: grid; gap: 10px; height: var(--cv-satc-h); padding: 10px var(--cv-pad-x, 16px); box-sizing: border-box; }
   .cv-satc__item { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; }
   .cv-satc__img { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 8px; background: var(--cv-soft); }

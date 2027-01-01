@@ -219,6 +219,10 @@
           "label": "opt_phones_only"
         },
         {
+          "value": "desktop",
+          "label": "opt_desktop_only"
+        },
+        {
           "value": "all",
           "label": "opt_all_screens"
         }
@@ -317,6 +321,94 @@
       "default": true,
       "editor": {
         "label": "sticky_bar_image",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_position",
+      "type": "select",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "opt_bottom"
+        },
+        {
+          "value": "top",
+          "label": "opt_top"
+        }
+      ],
+      "editor": {
+        "label": "sticky_position",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_style",
+      "type": "select",
+      "default": "soft",
+      "options": [
+        {
+          "value": "soft",
+          "label": "opt_bar_soft"
+        },
+        {
+          "value": "outline",
+          "label": "opt_outline"
+        },
+        {
+          "value": "pop",
+          "label": "opt_bar_pop"
+        },
+        {
+          "value": "flat",
+          "label": "opt_none"
+        }
+      ],
+      "editor": {
+        "label": "sticky_style",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_color_scheme",
+      "type": "color_scheme",
+      "default": "",
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      },
+      "editor": {
+        "label": "sticky_color_scheme",
+        "group": "sticky_bar"
+      }
+    },
+    {
+      "id": "sticky_show_price",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "sticky_show_price",
         "group": "sticky_bar"
       },
       "visible_if": {
@@ -598,6 +690,140 @@
             "default": true,
             "editor": {
               "label": "show",
+              "group": "content"
+            }
+          },
+          {
+            "id": "text_look",
+            "type": "select",
+            "default": "boxes",
+            "options": [
+              {
+                "value": "boxes",
+                "label": "opt_boxes"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              },
+              {
+                "value": "auto",
+                "label": "opt_automatic"
+              }
+            ],
+            "editor": {
+              "label": "text_look",
+              "info": "text_look_info",
+              "group": "content"
+            }
+          },
+          {
+            "id": "list_at",
+            "type": "range",
+            "min": 4,
+            "max": 30,
+            "step": 1,
+            "default": 8,
+            "editor": {
+              "label": "list_at",
+              "group": "content"
+            },
+            "visible_if": {
+              "setting": "text_look",
+              "values": [
+                "auto"
+              ]
+            }
+          },
+          {
+            "id": "swatch_style",
+            "type": "select",
+            "default": "swatch",
+            "options": [
+              {
+                "value": "swatch",
+                "label": "opt_choice_swatch"
+              },
+              {
+                "value": "pill",
+                "label": "opt_choice_pill"
+              },
+              {
+                "value": "name",
+                "label": "opt_choice_name"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              }
+            ],
+            "editor": {
+              "label": "swatch_style",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_look",
+            "type": "select",
+            "default": "swatch",
+            "options": [
+              {
+                "value": "swatch",
+                "label": "opt_choice_pic"
+              },
+              {
+                "value": "pill",
+                "label": "opt_choice_pic_name"
+              },
+              {
+                "value": "name",
+                "label": "opt_choice_name"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              }
+            ],
+            "editor": {
+              "label": "picture_look",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_shape",
+            "type": "select",
+            "default": "round",
+            "options": [
+              {
+                "value": "round",
+                "label": "opt_round"
+              },
+              {
+                "value": "square",
+                "label": "opt_square"
+              }
+            ],
+            "editor": {
+              "label": "picture_shape",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_fit",
+            "type": "select",
+            "default": "fill",
+            "options": [
+              {
+                "value": "fill",
+                "label": "opt_fit_fill"
+              },
+              {
+                "value": "whole",
+                "label": "opt_fit_whole"
+              }
+            ],
+            "editor": {
+              "label": "picture_fit",
               "group": "content"
             }
           }

@@ -23,10 +23,10 @@
       </div>
       <ul class="cv-lines cv-group__lines" role="list">
     {%- endif -%}
-    {%- for line in cart.items -%}
-      {%- if cv_head_series -%}
-        {%- if line.series.key != head.series.key -%}{%- continue -%}{%- endif -%}
-      {%- elsif line.line_id != head.line_id -%}{%- continue -%}{%- endif -%}
+    {%- comment -%} A set looks for its lines in the whole bag; any other line is only itself, so a bag of hundreds of lines still draws. {%- endcomment -%}
+    {%- assign cv_from = forloop.index0 -%}{%- assign cv_some = 1 -%}{%- if cv_head_series -%}{%- assign cv_from = 0 -%}{%- assign cv_some = cart.items.size -%}{%- endif -%}
+    {%- for line in cart.items limit: cv_some offset: cv_from -%}
+      {%- if cv_head_series and line.series.key != head.series.key -%}{%- continue -%}{%- endif -%}
       {%- assign cv_grouped = cv_head_series -%}
       {%- assign cv_m = line.variant.media | default: line.product.media -%}
         <li class="cv-line{% if cv_grouped %} cv-line--member{% endif %}{% if line.available_for_sale == false %} is-unavailable{% endif %}">

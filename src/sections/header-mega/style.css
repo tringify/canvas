@@ -442,8 +442,11 @@
   :is(.cv-hd__sublink, .cv-hd__sub3 a, .cv-mnav__row, .cv-mnav__child)[aria-current="page"] { font-weight: 600; color: var(--text); }
 
 /* the store's messages: above everything, dialogs and the side cart included; a click closes one */
-.cv-tell { position: fixed; inset: max(14px, env(safe-area-inset-top)) auto auto 50%; transform: translateX(-50%); z-index: 2147482300; box-sizing: border-box; width: max-content; max-width: min(440px, calc(100vw - 28px)); margin: 0; padding: 14px 18px; border: 0; border-radius: 16px; background: var(--text); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 20%, transparent), 0 14px 40px color-mix(in srgb, var(--text) 30%, transparent); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-align: center; text-transform: none; overflow-wrap: anywhere; cursor: pointer; animation: cv-tell .22s ease-out; }
+.cv-tell { position: fixed; inset: auto auto calc(var(--cv-msg-bottom, 0px) + max(24px, env(safe-area-inset-bottom))) 50%; transform: translateX(-50%); z-index: 2147482300; box-sizing: border-box; width: max-content; max-width: min(440px, calc(100vw - 28px)); margin: 0; padding: 14px 18px; border: 0; border-radius: 16px; background: var(--text); color: var(--bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 20%, transparent), 0 14px 40px color-mix(in srgb, var(--text) 30%, transparent); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: normal; text-align: center; text-transform: none; overflow-wrap: anywhere; cursor: pointer; animation: cv-tell .22s ease-out; }
 .cv-tell[hidden] { display: none; }
+.cv-tell.cv-toast--top_center { inset: calc(var(--cv-msg-top, 0px) + max(12px, env(safe-area-inset-top))) auto auto 50%; }
+.cv-tell.cv-toast--bottom_end { inset-inline: auto 20px; transform: none; animation: none; }
+.cv-tell.cv-notice--scheme { background: var(--btn); color: var(--btn-text); }
 @keyframes cv-tell { from { opacity: 0; transform: translate(-50%, -10px); } }
 @media (prefers-reduced-motion: reduce) { .cv-tell { animation: none; } }
 

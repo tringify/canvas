@@ -1,0 +1,37 @@
+{%- comment -%} The choices' own dropdown (product page and quick view). {%- endcomment -%}
+<script>
+(function () {
+  if (window.cvDd) return; window.cvDd = true;
+  /* The choices' own dropdown: the button opens its list; arrow keys, Home and End move, Enter picks, Escape or a tap outside closes. A value no variant has cannot be picked. */
+  function items(l) { return [].slice.call(l.querySelectorAll("a.cv-pdp__value:not(.is-none)")); }
+  function shut(d, back) { var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); if (!l || l.hidden) return; l.hidden = true; b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  function show(d) {
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (x !== d) shut(x); });
+    var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); l.hidden = false; b.setAttribute("aria-expanded", "true");
+    var f = l.querySelector("a.is-selected") || items(l)[0]; if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var no = e.target.closest('a.cv-pdp__value[aria-disabled="true"]'); if (no) { e.preventDefault(); e.stopPropagation(); return; }
+    var b = e.target.closest("[data-cv-dd-btn]");
+    if (b) { var d = b.closest("[data-cv-dd]"); if (b.getAttribute("aria-expanded") === "true") shut(d); else show(d); return; }
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (!x.contains(e.target)) shut(x); });
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!e.target.closest) return;
+    var d = e.target.closest("[data-cv-dd]"); if (!d) return;
+    var l = d.querySelector("[data-cv-dd-list]"), b = d.querySelector("[data-cv-dd-btn]");
+    if (e.target === b && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); show(d); return; }
+    if (l.hidden || !l.contains(e.target)) return;
+    var it = items(l), i = it.indexOf(e.target);
+    if (!it.length) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(d, true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); (it[i + 1] || it[0]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (it[i - 1] || it[it.length - 1]).focus(); }
+    else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === "Tab") shut(d);
+    else if (e.key === " ") { e.preventDefault(); e.target.click(); }
+  }, true);
+})();
+</script>

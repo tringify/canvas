@@ -121,12 +121,12 @@
   :where(.cv-notice) { padding: 14px 18px; font-size: 14px; background: var(--cv-soft); border-radius: 14px; }
   :where(.cv-notice--ok) { background: color-mix(in srgb, var(--status-ok) 10%, var(--bg)); color: color-mix(in srgb, var(--status-ok) 80%, var(--text)); }
   /* A notice marked cv-toast floats at the bottom of the window instead of pushing the page down. */
-  .cv-toast { position: fixed; z-index: 400; inset-inline: 16px; bottom: max(24px, env(safe-area-inset-bottom)); width: auto; max-width: 440px; margin: 0 auto;
+  .cv-toast { position: fixed; z-index: 400; inset-inline: 16px; bottom: calc(var(--cv-msg-bottom, 0px) + max(24px, env(safe-area-inset-bottom))); width: auto; max-width: 440px; margin: 0 auto;
     box-shadow: 0 0 0 1px var(--cv-line), 0 18px 44px -16px rgb(0 0 0 / 0.35); }
   .cv-toast[hidden] { display: none; }
   /* A confirmation toast wears the button colours of its scheme (Theme settings > Notifications); errors keep their warning colours. */
   .cv-toast.cv-notice--ok { background: var(--btn); color: var(--btn-text); }
-  .cv-toast--top_center { top: max(20px, env(safe-area-inset-top)); bottom: auto; }
+  .cv-toast--top_center { top: calc(var(--cv-msg-top, 0px) + max(12px, env(safe-area-inset-top))); bottom: auto; }
   .cv-toast--bottom_end { inset-inline: auto 20px; margin: 0; }
   /* The in-theme confirm dialog for destructive actions (data-cv-confirm). */
   .cv-confirm { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); border: 0; padding: 24px; width: min(420px, calc(100vw - 32px)); border-radius: var(--cv-field-radius, 14px); background: var(--bg); color: var(--text);
@@ -330,6 +330,36 @@
   /* Clear of the selected ring, so a focused selected swatch still shows the focus ring. */
   .cv-pdp__value--swatch:focus-visible { outline-offset: 6px; }
   .cv-pdp__value--swatch.is-unavailable::after { content: ""; position: absolute; inset: 50% -2px auto; height: 1.5px; background: var(--text); transform: rotate(-45deg); }
+  /* Choices with their name, the dimmed ones not made with the other picks, the ones no variant has, and the theme's own dropdown. */
+  .cv-pdp__value i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cv-sw); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); }
+  .cv-pdp__values--pill .cv-pdp__value, .cv-dd__list .cv-pdp__value { gap: 10px; }
+  .cv-pdp__values--pill .cv-pdp__value:has(i, img) { padding-inline: 6px 16px; }
+  .cv-pdp__values--pill .cv-pdp__value img, .cv-dd img { flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+  .cv-pdp__value--swatch img { position: absolute; inset: 0; }
+  .cv-ch-sq .cv-pdp__value--swatch, .cv-ch-sq .cv-pdp__value--swatch img, .cv-ch-sq .cv-pdp__value img, .cv-ch-sq .cv-dd img { border-radius: 6px; }
+  .cv-ch-whole .cv-pdp__value img, .cv-ch-whole .cv-dd img { object-fit: contain; background: var(--bg); }
+  .cv-pdp__vname { min-width: 0; overflow-wrap: anywhere; }
+  .cv-pdp__value.is-unavailable .cv-pdp__vname { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .cv-pdp__value.is-far:not(.is-selected) { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-pdp__value.is-far:not(.is-selected) > :not(.cv-sr) { opacity: 0.55; }
+  .cv-pdp__value--swatch.is-far:not(.is-selected) { background: var(--cv-sw); opacity: 0.6; outline: 1.5px dashed color-mix(in srgb, var(--text) 40%, transparent); outline-offset: 3px; }
+  .cv-pdp__value.is-none { opacity: 0.35; cursor: not-allowed; }
+  .cv-pdp__value.is-none:active { transform: none; }
+  .cv-dd { position: relative; min-width: 0; }
+  .cv-dd__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 16px; color: var(--text); font: inherit; font-size: 14px; text-align: start;
+    background: var(--cv-soft); border: 0; border-radius: var(--cv-btn-radius, 999px); cursor: pointer; }
+  .cv-dd__btn[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--text); }
+  .cv-dd__now { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+  .cv-dd__now i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cv-sw); }
+  .cv-dd__btn > .cv-icon { flex: none; width: 18px; height: 18px; margin-inline-start: auto; transition: transform 0.2s; }
+  .cv-dd__btn[aria-expanded="true"] > .cv-icon { transform: rotate(180deg); }
+  .cv-dd__list { position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 30; display: grid; gap: 2px; max-height: min(320px, 60vh); overflow-y: auto; padding: 6px;
+    background: var(--bg); border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 12px 32px rgb(0 0 0 / 0.14); }
+  .cv-dd__list[hidden] { display: none; }
+  .cv-dd__list .cv-pdp__value { justify-content: flex-start; width: 100%; min-height: 44px; padding: 6px 12px; background: transparent; border-radius: 8px; text-align: start; }
+  .cv-dd__list .cv-pdp__value:hover, .cv-dd__list .cv-pdp__value:focus-visible { background: var(--cv-soft); }
+  .cv-dd__list .cv-pdp__value.is-selected { color: var(--text); background: var(--cv-soft); font-weight: 600; }
+  .cv-satc-sheet .cv-dd__list { position: static; max-height: none; margin-top: 6px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent); }
   .cv-pdp__buy { display: grid; gap: 14px; }
   .cv-pdp__form { display: grid; gap: 10px; }
   .cv-pdp__row { display: flex; gap: 10px; }
@@ -528,10 +558,19 @@
   }
   @media (min-width: 750px) {
     .cv-satc--phones { display: none; }
-    :root:has(.cv-satc--all) { --cv-satc-h: 76px; }
+    :root:has(.cv-satc--all, .cv-satc--desktop) { --cv-satc-h: 76px; }
+    :root:has(.cv-satc--desktop:not(.cv-satc--top)) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
   }
-  :root:has(.cv-satc--all) body, :root:has(.cv-satc--phones) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
-  :root:has(.cv-satc.is-shown) .cv-toast:not(.cv-toast--top_center) { bottom: calc(var(--cv-satc-h, 0px) + 12px + env(safe-area-inset-bottom)); }
+  @media (max-width: 749px) { .cv-satc--desktop { display: none; } }
+  :root:has(.cv-satc--all:not(.cv-satc--top)) body, :root:has(.cv-satc--phones:not(.cv-satc--top)) body { padding-bottom: calc(var(--cv-satc-h, 0px) + env(safe-area-inset-bottom)); }
+  /* At the top (Position), the bar slides down from above; its edge: a soft shadow (as before), an outline, a hard shadow, or none. */
+  .cv-satc--top { top: 0; bottom: auto; z-index: 45; padding-bottom: 0; padding-top: env(safe-area-inset-top); transform: translateY(-100%); box-shadow: inset 0 -1px 0 var(--cv-line), 0 6px 18px -12px rgb(0 0 0 / 0.35); }
+  .cv-satc--outline { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-satc--top.cv-satc--outline { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--text) 30%, transparent); }
+  .cv-satc--pop { box-shadow: 0 -3px 0 var(--text); }
+  .cv-satc--top.cv-satc--pop { box-shadow: 0 3px 0 var(--text); }
+  .cv-satc--flat, .cv-satc--top.cv-satc--flat { box-shadow: none; }
+  
   .cv-satc__in { display: grid; gap: 10px; height: var(--cv-satc-h); padding: 10px var(--cv-pad-x, 16px); box-sizing: border-box; }
   .cv-satc__item { display: flex; align-items: center; gap: 10px; min-width: 0; height: 40px; }
   .cv-satc__img { flex: none; width: 40px; height: 40px; object-fit: cover; border-radius: 8px; background: var(--cv-soft); }
@@ -733,6 +772,26 @@
 {%- if product.gift_only -%}{%- assign cv_can_buy = false -%}{%- endif -%}
 {%- if product.options.size > 0 and product.selection_complete == false -%}{%- assign cv_can_buy = false -%}{%- assign cv_needs_choice = true -%}{%- endif -%}
 {%- assign cv_so = 'products.sold_out' | t -%}
+{%- comment -%} The options block's settings (nil without it), and every variant as |slug=value| pairs with its address and stock, so a
+     value not made with the other picks can lead to the closest variant that has it. cv_cps: each option's pick ('-' when none);
+     cv_pws: its weight, earlier options weigh more. {%- endcomment -%}
+{%- assign cv_pkb = nil -%}{%- for bk in settings.blocks -%}{%- if bk.type == 'variant_picker' and bk.disabled != true -%}{%- assign cv_pkb = bk.settings -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- assign cv_vks = '' -%}{%- assign cv_vqs = '' -%}{%- assign cv_vos = '' -%}{%- assign cv_cps = '' -%}{%- assign cv_pws = '' -%}
+{%- if product.options.size > 0 -%}
+  {%- for vr in product.variants -%}
+    {%- assign cv_k = '|' -%}{%- assign cv_q = '' -%}
+    {%- for so in vr.selected_options -%}{%- assign cv_k = cv_k | append: so.attribute_slug | append: '=' | append: so.option_value | append: '|' -%}{%- if cv_q == '' -%}{%- assign cv_q = '?' -%}{%- else -%}{%- assign cv_q = cv_q | append: '&' -%}{%- endif -%}{%- assign cv_e = so.attribute_slug | url_encode -%}{%- assign cv_q = cv_q | append: cv_e | append: '=' -%}{%- assign cv_e = so.option_value | url_encode -%}{%- assign cv_q = cv_q | append: cv_e -%}{%- endfor -%}
+    {%- unless forloop.first -%}{%- assign cv_vks = cv_vks | append: '¦' -%}{%- assign cv_vqs = cv_vqs | append: '¦' -%}{%- assign cv_vos = cv_vos | append: '¦' -%}{%- endunless -%}
+    {%- assign cv_vks = cv_vks | append: cv_k -%}{%- assign cv_vqs = cv_vqs | append: cv_q -%}{%- if vr.available_for_sale -%}{%- assign cv_vos = cv_vos | append: '1' -%}{%- else -%}{%- assign cv_vos = cv_vos | append: '0' -%}{%- endif -%}
+  {%- endfor -%}
+  {%- for opt in product.options -%}
+    {%- assign cv_k = '-' -%}{%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_k = '|' | append: opt.attribute_slug | append: '=' | append: v.value | append: '|' -%}{%- endif -%}{%- endfor -%}
+    {%- assign cv_w = 1 -%}{%- for x in (1..forloop.rindex) -%}{%- assign cv_w = cv_w | times: 2 -%}{%- endfor -%}
+    {%- unless forloop.first -%}{%- assign cv_cps = cv_cps | append: '¦' -%}{%- assign cv_pws = cv_pws | append: '¦' -%}{%- endunless -%}
+    {%- assign cv_cps = cv_cps | append: cv_k -%}{%- assign cv_pws = cv_pws | append: cv_w -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign cv_vks = cv_vks | split: '¦' -%}{%- assign cv_vqs = cv_vqs | split: '¦' -%}{%- assign cv_vos = cv_vos | split: '¦' -%}{%- assign cv_cps = cv_cps | split: '¦' -%}{%- assign cv_pws = cv_pws | split: '¦' -%}
 {%- assign cv_price = cv_show.price | default: product.price -%}
 {%- assign cv_td = cv_price.tax_display.current -%}
 {%- assign cv_tr = cv_price.tax_display.regular -%}
@@ -1003,41 +1062,83 @@
           {%- when 'variant_picker' -%}
             {%- if product.options.size > 0 -%}
             {{ b._editor_block_open }}
-            <div class="cv-pdp__options">
-              {%- for opt in product.options -%}
-                {%- assign cv_chosen = '' -%}
-                {%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_chosen = v.label -%}{%- endif -%}{%- endfor -%}
-                {%- assign cv_colors = 0 -%}{%- for v in opt.values -%}{%- if v.color != blank or v.image_url != blank -%}{%- assign cv_colors = cv_colors | plus: 1 -%}{%- endif -%}{%- endfor -%}
-                {%- assign cv_swatch = false -%}
-                {%- if opt.sub_type == 'swatch' or cv_colors > 0 -%}{%- assign cv_swatch = true -%}{%- endif -%}
-                <fieldset class="cv-pdp__option">
-                  <legend class="cv-pdp__legend">{{ opt.attribute_name }}{% if cv_chosen != '' %}: <span class="cv-muted">{{ cv_chosen }}</span>{% endif %}</legend>
-                  <div class="cv-pdp__values{% if cv_swatch %} cv-pdp__values--swatch{% endif %}">
-                    {%- for v in opt.values -%}
-                      {%- assign cv_href = '' -%}
-                      {%- for o2 in product.options -%}
-                        {%- assign cv_val = '' -%}
-                        {%- if o2.attribute_slug == opt.attribute_slug -%}{%- assign cv_val = v.value -%}{%- else -%}{%- for v2 in o2.values -%}{%- if v2.selected -%}{%- assign cv_val = v2.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}
-                        {%- if cv_val != '' -%}
-                          {%- assign cv_enc = cv_val | url_encode -%}
-                          {%- assign cv_part = o2.attribute_slug | url_encode | append: '=' | append: cv_enc -%}
-                          {%- if cv_href == '' -%}{%- assign cv_href = '?' | append: cv_part -%}{%- else -%}{%- assign cv_href = cv_href | append: '&' | append: cv_part -%}{%- endif -%}
-                        {%- endif -%}
-                      {%- endfor -%}
-                      <a class="cv-pdp__value{% if v.selected %} is-selected{% endif %}{% if v.available_for_sale == false %} is-unavailable{% endif %}{% if cv_swatch %} cv-pdp__value--swatch{% endif %}"
-                         href="{{ cv_href }}" rel="nofollow"{% if v.selected %} aria-current="true"{% endif %}
-                         {% if cv_swatch %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label }}"{% endif %}>
-                        {%- if cv_swatch -%}
-                          {%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-                          <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so }}){% endif %}</span>
-                        {%- else -%}
-                          {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
-                        {%- endif -%}
-                      </a>
-                    {%- endfor -%}
-                  </div>
-                </fieldset>
-              {%- endfor -%}
+            {%- assign cv_pkb = b.settings -%}{%- assign cv_pk_sheet = false -%}
+            <div class="cv-pdp__options{% if b.settings.picture_shape == 'square' %} cv-ch-sq{% endif %}{% if b.settings.picture_fit == 'whole' %} cv-ch-whole{% endif %}">
+{%- comment -%}partial:pick-opts{%- endcomment -%}
+{%- comment -%} The product's choices, as the options block says. Reads cv_pkb (the block's settings or nil), cv_pk_sheet (true in the
+     sticky bar's sheet) and cv_vks, cv_vqs, cv_vos, cv_cps, cv_pws (set at the top of the section). Each kind shows as the merchant
+     picks: text (boxes, a dropdown, or a dropdown above list_at values), colour and picture (only the colour or picture, with its
+     name, the name, or a dropdown). A value without its colour or picture shows its name. A value not made with the other picks is
+     dimmed and leads to the closest variant that has it (most picks kept, earlier options first, in stock first); a value no
+     variant has is the only one that cannot be chosen. {%- endcomment -%}
+{%- assign cv_tlook = cv_pkb.text_look | default: 'boxes' -%}{%- assign cv_list_at = cv_pkb.list_at | default: 8 -%}
+{%- assign cv_clook = cv_pkb.swatch_style | default: 'swatch' -%}{%- assign cv_plook = cv_pkb.picture_look | default: 'swatch' -%}
+{%- for opt in product.options -%}
+  {%- assign cv_chosen = '' -%}{%- assign cv_chv = nil -%}
+  {%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_chosen = v.label -%}{%- assign cv_chv = v -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_npic = 0 -%}{%- assign cv_ndot = 0 -%}
+  {%- for v in opt.values -%}{%- if v.image_url != blank -%}{%- assign cv_npic = cv_npic | plus: 1 -%}{%- elsif v.color != blank -%}{%- assign cv_ndot = cv_ndot | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_kind = 'text' -%}
+  {%- if opt.sub_type == 'image' or cv_npic > 0 -%}{%- assign cv_kind = 'pic' -%}{%- elsif opt.sub_type == 'swatch' or cv_ndot > 0 -%}{%- assign cv_kind = 'dot' -%}{%- endif -%}
+  {%- case cv_kind -%}
+    {%- when 'pic' -%}{%- assign cv_look = cv_plook -%}
+    {%- when 'dot' -%}{%- assign cv_look = cv_clook -%}
+    {%- else -%}{%- assign cv_look = cv_tlook -%}{%- if cv_look == 'auto' -%}{%- if opt.values.size > cv_list_at -%}{%- assign cv_look = 'list' -%}{%- else -%}{%- assign cv_look = 'boxes' -%}{%- endif -%}{%- endif -%}
+  {%- endcase -%}
+  {%- assign cv_vis = false -%}{%- if cv_kind != 'text' and cv_look != 'name' -%}{%- assign cv_vis = true -%}{%- endif -%}
+  <fieldset class="cv-pdp__option cv-pdp__option--{{ cv_kind }}{% if cv_look == 'list' %} cv-pdp__option--list{% endif %}"{% if cv_pk_sheet %} data-cv-satc-opt="{{ opt.attribute_slug | escape }}"{% endif %}>
+    <legend class="cv-pdp__legend">{{ opt.attribute_name }}{% if cv_chosen != '' %}: <span class="cv-muted">{{ cv_chosen }}</span>{% endif %}</legend>
+    {%- if cv_look == 'list' -%}
+    <div class="cv-dd" data-cv-dd>
+      <button class="cv-dd__btn" type="button" aria-expanded="false" data-cv-dd-btn>
+        <span class="cv-dd__now">
+          {%- if cv_chv -%}
+            {%- if cv_vis and cv_chv.image_url != blank -%}<img src="{{ cv_chv.image_url | image_url: width: 80 }}" alt="" loading="lazy">{%- elsif cv_vis and cv_chv.color != blank -%}<i style="--cv-sw: {{ cv_chv.color }}" aria-hidden="true"></i>{%- endif -%}
+            <span dir="auto">{{ cv_chosen }}</span>
+          {%- else -%}<span>{{ 'products.choose_value' | t: option: opt.attribute_name }}</span>{%- endif -%}
+        </span>
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="cv-pdp__values cv-dd__list" data-cv-dd-list hidden>
+    {%- else -%}
+    <div class="cv-pdp__values{% if cv_vis and cv_look == 'swatch' %} cv-pdp__values--swatch{% elsif cv_vis %} cv-pdp__values--pill{% endif %}">
+    {%- endif -%}
+      {%- for v in opt.values -%}
+        {%- assign cv_href = '' -%}
+        {%- for o2 in product.options -%}
+          {%- assign cv_val = '' -%}
+          {%- if o2.attribute_slug == opt.attribute_slug -%}{%- assign cv_val = v.value -%}{%- else -%}{%- for v2 in o2.values -%}{%- if v2.selected -%}{%- assign cv_val = v2.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if cv_val != '' -%}
+            {%- assign cv_enc = cv_val | url_encode -%}
+            {%- assign cv_part = o2.attribute_slug | url_encode | append: '=' | append: cv_enc -%}
+            {%- if cv_href == '' -%}{%- assign cv_href = '?' | append: cv_part -%}{%- else -%}{%- assign cv_href = cv_href | append: '&' | append: cv_part -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign cv_none = false -%}{%- assign cv_far = false -%}
+        {%- if v.selectable == false and v.selected != true -%}
+          {%- assign cv_pair = '|' | append: opt.attribute_slug | append: '=' | append: v.value | append: '|' -%}{%- assign cv_bs = -1 -%}
+          {%- for vk in cv_vks -%}{%- if vk contains cv_pair -%}
+            {%- assign cv_i = forloop.index0 -%}{%- assign cv_n = 0 -%}{%- assign cv_w = 0 -%}
+            {%- for cp in cv_cps -%}{%- if cp != '-' and cp != cv_pair and vk contains cp -%}{%- assign cv_n = cv_n | plus: 1 -%}{%- assign cv_w = cv_w | plus: cv_pws[forloop.index0] -%}{%- endif -%}{%- endfor -%}
+            {%- assign cv_sc = cv_n | times: 10000 | plus: cv_w | plus: cv_w -%}{%- if cv_vos[cv_i] == '1' -%}{%- assign cv_sc = cv_sc | plus: 1 -%}{%- endif -%}
+            {%- if cv_sc > cv_bs -%}{%- assign cv_bs = cv_sc -%}{%- assign cv_href = cv_vqs[cv_i] -%}{%- endif -%}
+          {%- endif -%}{%- endfor -%}
+          {%- if cv_bs < 0 -%}{%- assign cv_none = true -%}{%- else -%}{%- assign cv_far = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign cv_has = false -%}{%- if cv_vis -%}{%- if v.image_url != blank or v.color != blank -%}{%- assign cv_has = true -%}{%- endif -%}{%- endif -%}
+        {%- assign cv_dot = false -%}{%- if cv_has and cv_look == 'swatch' -%}{%- assign cv_dot = true -%}{%- endif -%}
+        <a class="cv-pdp__value{% if v.selected %} is-selected{% endif %}{% if cv_none %} is-none{% elsif cv_far %} is-far{% elsif v.available_for_sale == false %} is-unavailable{% endif %}{% if cv_dot %} cv-pdp__value--swatch{% endif %}"
+           href="{{ cv_href }}" rel="nofollow"{% if cv_pk_sheet %} data-cv-satc-val{% endif %}{% if v.selected %} aria-current="true"{% endif %}{% if cv_none %} aria-disabled="true"{% endif %}
+           {% if cv_dot %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label | escape }}"{% endif %}>
+          {%- if cv_has -%}{%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- elsif cv_dot == false -%}<i style="--cv-sw: {{ v.color }}" aria-hidden="true"></i>{%- endif -%}{%- endif -%}
+          <span class="{% if cv_dot %}cv-sr{% else %}cv-pdp__vname{% endif %}" dir="auto">{{ v.label }}</span>{% if cv_none %}<span class="cv-sr"> ({{ 'products.none_made' | t }})</span>{% elsif cv_far %}<span class="cv-sr"> ({{ 'products.not_offered' | t }})</span>{% elsif v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if cv_look == 'list' -%}</div>{%- endif -%}
+  </fieldset>
+{%- endfor -%}
+{%- comment -%}/partial:pick-opts{%- endcomment -%}
             </div>
             {{ b._editor_block_close }}
             {%- endif -%}
@@ -1690,7 +1791,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
     {%- assign cv_sb_choose = 'products.choose_options' | t -%}
     {%- if cv_sb_mn != blank -%}{%- assign cv_sb_choose = 'products.choose_option' | t: name: cv_sb_mn -%}{%- endif -%}
     {%- assign cv_sb_id = 'cv-satc-sheet-' | append: product.id -%}
-    <div class="cv-satc cv-satc--{{ cv_sb_where }}{% if cv_sb_pick == 'inline' %} cv-satc--inline{% endif %}" data-cv-satc data-screens="{{ cv_sb_where }}" aria-hidden="true" inert>
+    <div class="cv-satc cv-satc--{{ cv_sb_where }}{% if cv_sb_pick == 'inline' %} cv-satc--inline{% endif %}{% if settings.sticky_position == 'top' %} cv-satc--top{% endif %} cv-satc--{{ settings.sticky_style | default: 'soft' }}{% if settings.sticky_color_scheme != blank %} tf-scheme-{{ settings.sticky_color_scheme }}{% endif %}" data-cv-satc data-screens="{{ cv_sb_where }}" aria-hidden="true" inert>
       <div class="cv-satc__in">
         <div class="cv-satc__item">
           {%- if cv_sb_img != blank -%}<img class="cv-satc__img" src="{{ cv_sb_img | image_url: width: 96 }}" alt="" width="40" height="40" loading="lazy">{%- endif -%}
@@ -1710,7 +1811,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
               </button>
             {%- elsif cv_sb_var != '' -%}<p dir="auto" class="cv-satc__variant">{{ cv_sb_var }}</p>{%- endif -%}
           </div>
-          {%- if cv_price -%}
+          {%- if cv_price and settings.sticky_show_price != false -%}
           <p class="cv-satc__price cv-price">
             {%- if cv_price.on_sale -%}
               <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
@@ -1800,41 +1901,83 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
           </div>
           <button class="cv-satc-sheet__close" type="button" data-cv-satc-close><svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="cv-sr">{{ 'general.close' | t }}</span></button>
         </div>
-        <div class="cv-satc-sheet__body">
-          {%- for opt in product.options -%}
-            {%- assign cv_chosen = '' -%}
-            {%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_chosen = v.label -%}{%- endif -%}{%- endfor -%}
-            {%- assign cv_colors = 0 -%}{%- for v in opt.values -%}{%- if v.color != blank or v.image_url != blank -%}{%- assign cv_colors = cv_colors | plus: 1 -%}{%- endif -%}{%- endfor -%}
-            {%- assign cv_swatch = false -%}
-            {%- if opt.sub_type == 'swatch' or cv_colors > 0 -%}{%- assign cv_swatch = true -%}{%- endif -%}
-            <fieldset class="cv-pdp__option" data-cv-satc-opt="{{ opt.attribute_slug | escape }}">
-              <legend class="cv-pdp__legend">{{ opt.attribute_name }}{% if cv_chosen != '' %}: <span class="cv-muted">{{ cv_chosen }}</span>{% endif %}</legend>
-              <div class="cv-pdp__values{% if cv_swatch %} cv-pdp__values--swatch{% endif %}">
-                {%- for v in opt.values -%}
-                  {%- assign cv_href = '' -%}
-                  {%- for o2 in product.options -%}
-                    {%- assign cv_val = '' -%}
-                    {%- if o2.attribute_slug == opt.attribute_slug -%}{%- assign cv_val = v.value -%}{%- else -%}{%- for v2 in o2.values -%}{%- if v2.selected -%}{%- assign cv_val = v2.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}
-                    {%- if cv_val != '' -%}
-                      {%- assign cv_enc = cv_val | url_encode -%}
-                      {%- assign cv_part = o2.attribute_slug | url_encode | append: '=' | append: cv_enc -%}
-                      {%- if cv_href == '' -%}{%- assign cv_href = '?' | append: cv_part -%}{%- else -%}{%- assign cv_href = cv_href | append: '&' | append: cv_part -%}{%- endif -%}
-                    {%- endif -%}
-                  {%- endfor -%}
-                  <a class="cv-pdp__value{% if v.selected %} is-selected{% endif %}{% if v.available_for_sale == false %} is-unavailable{% endif %}{% if cv_swatch %} cv-pdp__value--swatch{% endif %}"
-                     href="{{ cv_href }}" rel="nofollow" data-cv-satc-val{% if v.selected %} aria-current="true"{% endif %}
-                     {% if cv_swatch %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label }}"{% endif %}>
-                    {%- if cv_swatch -%}
-                      {%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- endif -%}
-                      <span class="cv-sr">{{ v.label }}{% if v.available_for_sale == false %} ({{ cv_so }}){% endif %}</span>
-                    {%- else -%}
-                      {{ v.label }}{% if v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
-                    {%- endif -%}
-                  </a>
-                {%- endfor -%}
-              </div>
-            </fieldset>
-          {%- endfor -%}
+        <div class="cv-satc-sheet__body{% if cv_pkb.picture_shape == 'square' %} cv-ch-sq{% endif %}{% if cv_pkb.picture_fit == 'whole' %} cv-ch-whole{% endif %}">
+          {%- assign cv_pk_sheet = true -%}
+{%- comment -%}partial:pick-opts{%- endcomment -%}
+{%- comment -%} The product's choices, as the options block says. Reads cv_pkb (the block's settings or nil), cv_pk_sheet (true in the
+     sticky bar's sheet) and cv_vks, cv_vqs, cv_vos, cv_cps, cv_pws (set at the top of the section). Each kind shows as the merchant
+     picks: text (boxes, a dropdown, or a dropdown above list_at values), colour and picture (only the colour or picture, with its
+     name, the name, or a dropdown). A value without its colour or picture shows its name. A value not made with the other picks is
+     dimmed and leads to the closest variant that has it (most picks kept, earlier options first, in stock first); a value no
+     variant has is the only one that cannot be chosen. {%- endcomment -%}
+{%- assign cv_tlook = cv_pkb.text_look | default: 'boxes' -%}{%- assign cv_list_at = cv_pkb.list_at | default: 8 -%}
+{%- assign cv_clook = cv_pkb.swatch_style | default: 'swatch' -%}{%- assign cv_plook = cv_pkb.picture_look | default: 'swatch' -%}
+{%- for opt in product.options -%}
+  {%- assign cv_chosen = '' -%}{%- assign cv_chv = nil -%}
+  {%- for v in opt.values -%}{%- if v.selected -%}{%- assign cv_chosen = v.label -%}{%- assign cv_chv = v -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_npic = 0 -%}{%- assign cv_ndot = 0 -%}
+  {%- for v in opt.values -%}{%- if v.image_url != blank -%}{%- assign cv_npic = cv_npic | plus: 1 -%}{%- elsif v.color != blank -%}{%- assign cv_ndot = cv_ndot | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign cv_kind = 'text' -%}
+  {%- if opt.sub_type == 'image' or cv_npic > 0 -%}{%- assign cv_kind = 'pic' -%}{%- elsif opt.sub_type == 'swatch' or cv_ndot > 0 -%}{%- assign cv_kind = 'dot' -%}{%- endif -%}
+  {%- case cv_kind -%}
+    {%- when 'pic' -%}{%- assign cv_look = cv_plook -%}
+    {%- when 'dot' -%}{%- assign cv_look = cv_clook -%}
+    {%- else -%}{%- assign cv_look = cv_tlook -%}{%- if cv_look == 'auto' -%}{%- if opt.values.size > cv_list_at -%}{%- assign cv_look = 'list' -%}{%- else -%}{%- assign cv_look = 'boxes' -%}{%- endif -%}{%- endif -%}
+  {%- endcase -%}
+  {%- assign cv_vis = false -%}{%- if cv_kind != 'text' and cv_look != 'name' -%}{%- assign cv_vis = true -%}{%- endif -%}
+  <fieldset class="cv-pdp__option cv-pdp__option--{{ cv_kind }}{% if cv_look == 'list' %} cv-pdp__option--list{% endif %}"{% if cv_pk_sheet %} data-cv-satc-opt="{{ opt.attribute_slug | escape }}"{% endif %}>
+    <legend class="cv-pdp__legend">{{ opt.attribute_name }}{% if cv_chosen != '' %}: <span class="cv-muted">{{ cv_chosen }}</span>{% endif %}</legend>
+    {%- if cv_look == 'list' -%}
+    <div class="cv-dd" data-cv-dd>
+      <button class="cv-dd__btn" type="button" aria-expanded="false" data-cv-dd-btn>
+        <span class="cv-dd__now">
+          {%- if cv_chv -%}
+            {%- if cv_vis and cv_chv.image_url != blank -%}<img src="{{ cv_chv.image_url | image_url: width: 80 }}" alt="" loading="lazy">{%- elsif cv_vis and cv_chv.color != blank -%}<i style="--cv-sw: {{ cv_chv.color }}" aria-hidden="true"></i>{%- endif -%}
+            <span dir="auto">{{ cv_chosen }}</span>
+          {%- else -%}<span>{{ 'products.choose_value' | t: option: opt.attribute_name }}</span>{%- endif -%}
+        </span>
+        <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="cv-pdp__values cv-dd__list" data-cv-dd-list hidden>
+    {%- else -%}
+    <div class="cv-pdp__values{% if cv_vis and cv_look == 'swatch' %} cv-pdp__values--swatch{% elsif cv_vis %} cv-pdp__values--pill{% endif %}">
+    {%- endif -%}
+      {%- for v in opt.values -%}
+        {%- assign cv_href = '' -%}
+        {%- for o2 in product.options -%}
+          {%- assign cv_val = '' -%}
+          {%- if o2.attribute_slug == opt.attribute_slug -%}{%- assign cv_val = v.value -%}{%- else -%}{%- for v2 in o2.values -%}{%- if v2.selected -%}{%- assign cv_val = v2.value -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+          {%- if cv_val != '' -%}
+            {%- assign cv_enc = cv_val | url_encode -%}
+            {%- assign cv_part = o2.attribute_slug | url_encode | append: '=' | append: cv_enc -%}
+            {%- if cv_href == '' -%}{%- assign cv_href = '?' | append: cv_part -%}{%- else -%}{%- assign cv_href = cv_href | append: '&' | append: cv_part -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign cv_none = false -%}{%- assign cv_far = false -%}
+        {%- if v.selectable == false and v.selected != true -%}
+          {%- assign cv_pair = '|' | append: opt.attribute_slug | append: '=' | append: v.value | append: '|' -%}{%- assign cv_bs = -1 -%}
+          {%- for vk in cv_vks -%}{%- if vk contains cv_pair -%}
+            {%- assign cv_i = forloop.index0 -%}{%- assign cv_n = 0 -%}{%- assign cv_w = 0 -%}
+            {%- for cp in cv_cps -%}{%- if cp != '-' and cp != cv_pair and vk contains cp -%}{%- assign cv_n = cv_n | plus: 1 -%}{%- assign cv_w = cv_w | plus: cv_pws[forloop.index0] -%}{%- endif -%}{%- endfor -%}
+            {%- assign cv_sc = cv_n | times: 10000 | plus: cv_w | plus: cv_w -%}{%- if cv_vos[cv_i] == '1' -%}{%- assign cv_sc = cv_sc | plus: 1 -%}{%- endif -%}
+            {%- if cv_sc > cv_bs -%}{%- assign cv_bs = cv_sc -%}{%- assign cv_href = cv_vqs[cv_i] -%}{%- endif -%}
+          {%- endif -%}{%- endfor -%}
+          {%- if cv_bs < 0 -%}{%- assign cv_none = true -%}{%- else -%}{%- assign cv_far = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign cv_has = false -%}{%- if cv_vis -%}{%- if v.image_url != blank or v.color != blank -%}{%- assign cv_has = true -%}{%- endif -%}{%- endif -%}
+        {%- assign cv_dot = false -%}{%- if cv_has and cv_look == 'swatch' -%}{%- assign cv_dot = true -%}{%- endif -%}
+        <a class="cv-pdp__value{% if v.selected %} is-selected{% endif %}{% if cv_none %} is-none{% elsif cv_far %} is-far{% elsif v.available_for_sale == false %} is-unavailable{% endif %}{% if cv_dot %} cv-pdp__value--swatch{% endif %}"
+           href="{{ cv_href }}" rel="nofollow"{% if cv_pk_sheet %} data-cv-satc-val{% endif %}{% if v.selected %} aria-current="true"{% endif %}{% if cv_none %} aria-disabled="true"{% endif %}
+           {% if cv_dot %}style="--cv-sw: {{ v.color | default: 'transparent' }}" title="{{ v.label | escape }}"{% endif %}>
+          {%- if cv_has -%}{%- if v.image_url != blank -%}<img src="{{ v.image_url | image_url: width: 160 }}" alt="" loading="lazy">{%- elsif cv_dot == false -%}<i style="--cv-sw: {{ v.color }}" aria-hidden="true"></i>{%- endif -%}{%- endif -%}
+          <span class="{% if cv_dot %}cv-sr{% else %}cv-pdp__vname{% endif %}" dir="auto">{{ v.label }}</span>{% if cv_none %}<span class="cv-sr"> ({{ 'products.none_made' | t }})</span>{% elsif cv_far %}<span class="cv-sr"> ({{ 'products.not_offered' | t }})</span>{% elsif v.available_for_sale == false %}<span class="cv-sr"> ({{ cv_so }})</span>{% endif %}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if cv_look == 'list' -%}</div>{%- endif -%}
+  </fieldset>
+{%- endfor -%}
+{%- comment -%}/partial:pick-opts{%- endcomment -%}
         </div>
         <div class="cv-satc-sheet__foot">
           {%- if cv_can_buy -%}
@@ -1958,7 +2101,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   if (window.__cvSatc) return; window.__cvSatc = true;
   var phone = matchMedia("(max-width: 749px)"), still = matchMedia("(prefers-reduced-motion: reduce)"), shown = false, typing = false;
   var sh = { open: false, href: null, opener: null };
-  function wide(bar) { return bar.getAttribute("data-screens") === "all" || phone.matches; }
+  function wide(bar) { var w = bar.getAttribute("data-screens"); return w === "all" || (w === "desktop" ? !phone.matches : phone.matches); }
   function parts(bar) {
     var sec = bar.closest(".cv-pdp");
     return { sec: sec, buy: sec.querySelector(".cv-pdp__info .cv-pdp__buy"), form: sec.querySelector(".cv-pdp__info .cv-pdp__form"), sheet: sec.querySelector("[data-cv-satc-sheet]") };
@@ -2665,6 +2808,45 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
 </script>
 {%- comment -%}/partial:phone-script{%- endcomment -%}
 {%- endif -%}
+{%- comment -%}partial:choice-dd{%- endcomment -%}
+{%- comment -%} The choices' own dropdown (product page and quick view). {%- endcomment -%}
+<script>
+(function () {
+  if (window.cvDd) return; window.cvDd = true;
+  /* The choices' own dropdown: the button opens its list; arrow keys, Home and End move, Enter picks, Escape or a tap outside closes. A value no variant has cannot be picked. */
+  function items(l) { return [].slice.call(l.querySelectorAll("a.cv-pdp__value:not(.is-none)")); }
+  function shut(d, back) { var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); if (!l || l.hidden) return; l.hidden = true; b.setAttribute("aria-expanded", "false"); if (back) b.focus(); }
+  function show(d) {
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (x !== d) shut(x); });
+    var b = d.querySelector("[data-cv-dd-btn]"), l = d.querySelector("[data-cv-dd-list]"); l.hidden = false; b.setAttribute("aria-expanded", "true");
+    var f = l.querySelector("a.is-selected") || items(l)[0]; if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+    var no = e.target.closest('a.cv-pdp__value[aria-disabled="true"]'); if (no) { e.preventDefault(); e.stopPropagation(); return; }
+    var b = e.target.closest("[data-cv-dd-btn]");
+    if (b) { var d = b.closest("[data-cv-dd]"); if (b.getAttribute("aria-expanded") === "true") shut(d); else show(d); return; }
+    [].forEach.call(document.querySelectorAll("[data-cv-dd]"), function (x) { if (!x.contains(e.target)) shut(x); });
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!e.target.closest) return;
+    var d = e.target.closest("[data-cv-dd]"); if (!d) return;
+    var l = d.querySelector("[data-cv-dd-list]"), b = d.querySelector("[data-cv-dd-btn]");
+    if (e.target === b && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); show(d); return; }
+    if (l.hidden || !l.contains(e.target)) return;
+    var it = items(l), i = it.indexOf(e.target);
+    if (!it.length) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(d, true); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); (it[i + 1] || it[0]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (it[i - 1] || it[it.length - 1]).focus(); }
+    else if (e.key === "Home") { e.preventDefault(); it[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); it[it.length - 1].focus(); }
+    else if (e.key === "Tab") shut(d);
+    else if (e.key === " ") { e.preventDefault(); e.target.click(); }
+  }, true);
+})();
+</script>
+{%- comment -%}/partial:choice-dd{%- endcomment -%}
 {% schema %}
 {
   "name": "main-product",
@@ -2887,6 +3069,10 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
           "label": "opt_phones_only"
         },
         {
+          "value": "desktop",
+          "label": "opt_desktop_only"
+        },
+        {
           "value": "all",
           "label": "opt_all_screens"
         }
@@ -2985,6 +3171,94 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
       "default": true,
       "editor": {
         "label": "sticky_bar_image",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_position",
+      "type": "select",
+      "default": "bottom",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "opt_bottom"
+        },
+        {
+          "value": "top",
+          "label": "opt_top"
+        }
+      ],
+      "editor": {
+        "label": "sticky_position",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_style",
+      "type": "select",
+      "default": "soft",
+      "options": [
+        {
+          "value": "soft",
+          "label": "opt_bar_soft"
+        },
+        {
+          "value": "outline",
+          "label": "opt_outline"
+        },
+        {
+          "value": "pop",
+          "label": "opt_bar_pop"
+        },
+        {
+          "value": "flat",
+          "label": "opt_none"
+        }
+      ],
+      "editor": {
+        "label": "sticky_style",
+        "group": "sticky_bar"
+      },
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sticky_color_scheme",
+      "type": "color_scheme",
+      "default": "",
+      "visible_if": {
+        "setting": "sticky_add_to_cart",
+        "values": [
+          "true"
+        ]
+      },
+      "editor": {
+        "label": "sticky_color_scheme",
+        "group": "sticky_bar"
+      }
+    },
+    {
+      "id": "sticky_show_price",
+      "type": "checkbox",
+      "default": true,
+      "editor": {
+        "label": "sticky_show_price",
         "group": "sticky_bar"
       },
       "visible_if": {
@@ -3266,6 +3540,140 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             "default": true,
             "editor": {
               "label": "show",
+              "group": "content"
+            }
+          },
+          {
+            "id": "text_look",
+            "type": "select",
+            "default": "boxes",
+            "options": [
+              {
+                "value": "boxes",
+                "label": "opt_boxes"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              },
+              {
+                "value": "auto",
+                "label": "opt_automatic"
+              }
+            ],
+            "editor": {
+              "label": "text_look",
+              "info": "text_look_info",
+              "group": "content"
+            }
+          },
+          {
+            "id": "list_at",
+            "type": "range",
+            "min": 4,
+            "max": 30,
+            "step": 1,
+            "default": 8,
+            "editor": {
+              "label": "list_at",
+              "group": "content"
+            },
+            "visible_if": {
+              "setting": "text_look",
+              "values": [
+                "auto"
+              ]
+            }
+          },
+          {
+            "id": "swatch_style",
+            "type": "select",
+            "default": "swatch",
+            "options": [
+              {
+                "value": "swatch",
+                "label": "opt_choice_swatch"
+              },
+              {
+                "value": "pill",
+                "label": "opt_choice_pill"
+              },
+              {
+                "value": "name",
+                "label": "opt_choice_name"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              }
+            ],
+            "editor": {
+              "label": "swatch_style",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_look",
+            "type": "select",
+            "default": "swatch",
+            "options": [
+              {
+                "value": "swatch",
+                "label": "opt_choice_pic"
+              },
+              {
+                "value": "pill",
+                "label": "opt_choice_pic_name"
+              },
+              {
+                "value": "name",
+                "label": "opt_choice_name"
+              },
+              {
+                "value": "list",
+                "label": "opt_dropdown"
+              }
+            ],
+            "editor": {
+              "label": "picture_look",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_shape",
+            "type": "select",
+            "default": "round",
+            "options": [
+              {
+                "value": "round",
+                "label": "opt_round"
+              },
+              {
+                "value": "square",
+                "label": "opt_square"
+              }
+            ],
+            "editor": {
+              "label": "picture_shape",
+              "group": "content"
+            }
+          },
+          {
+            "id": "picture_fit",
+            "type": "select",
+            "default": "fill",
+            "options": [
+              {
+                "value": "fill",
+                "label": "opt_fit_fill"
+              },
+              {
+                "value": "whole",
+                "label": "opt_fit_whole"
+              }
+            ],
+            "editor": {
+              "label": "picture_fit",
               "group": "content"
             }
           }

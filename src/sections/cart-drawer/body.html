@@ -50,10 +50,10 @@
       </div>
       <ul class="cv-lines cv-group__lines" role="list">
     {%- endif -%}
-    {%- for line in cart.items -%}
-      {%- if cv_head_series -%}
-        {%- if line.series.key != head.series.key -%}{%- continue -%}{%- endif -%}
-      {%- elsif line.line_id != head.line_id -%}{%- continue -%}{%- endif -%}
+    {%- comment -%} A set looks for its lines in the whole bag; any other line is only itself, so a bag of hundreds of lines still draws. {%- endcomment -%}
+    {%- assign cv_from = forloop.index0 -%}{%- assign cv_some = 1 -%}{%- if cv_head_series -%}{%- assign cv_from = 0 -%}{%- assign cv_some = cart.items.size -%}{%- endif -%}
+    {%- for line in cart.items limit: cv_some offset: cv_from -%}
+      {%- if cv_head_series and line.series.key != head.series.key -%}{%- continue -%}{%- endif -%}
       {%- assign cv_grouped = cv_head_series -%}
       {%- assign cv_m = line.variant.media | default: line.product.media -%}
         <li class="cv-line{% if cv_grouped %} cv-line--member{% endif %}{% if line.available_for_sale == false %} is-unavailable{% endif %}">
@@ -849,8 +849,15 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
   if (window.__cvCartDrawer) return; window.__cvCartDrawer = true;
   function drawer() { return document.querySelector("[data-cv-cart-drawer]"); }
   var lastFocus = null;
+  // The drawer shows what was added: an "Added" message still on screen goes at once, so it never lies over the item.
+  function hush() {
+    [].forEach.call(document.querySelectorAll("[data-cv-toast], .cv-toast.cv-notice--ok, .cv-tell:not([role=alert])"), function (t) {
+      clearTimeout(t._h); t.classList.remove("is-on"); if (t.hidePopover && t.matches(":popover-open")) t.hidePopover(); t.hidden = true;
+    });
+  }
   function open() {
     var d = drawer(); if (!d) return false;
+    hush();
     if (!d.hidden && d.classList.contains("is-open")) return true;
     lastFocus = document.activeElement;
     clearTimeout(d.__cvClosing);
