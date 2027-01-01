@@ -102,16 +102,24 @@
     {%- endif -%}
     {%- assign cv_low = false -%}
     {%- if cv_stock_on and cv_sold == false and cv_low_status == 'low_stock' -%}{%- assign cv_low = true -%}{%- endif -%}
-    {%- if cv_sold or cv_low or cv_sale -%}
-      <div class="cv-card__badges">
+    {%- comment -%} Saving (theme setting): the Sale badge, "62% off" beside the price, both or neither. Badge place: on the photo (left or right) or in a row under it. {%- endcomment -%}
+    {%- assign cv_sv = theme.settings.card_saving_style | default: 'badge' -%}
+    {%- assign cv_sb = false -%}{%- if cv_sale and cv_sv == 'badge' or cv_sale and cv_sv == 'both' -%}{%- assign cv_sb = true -%}{%- endif -%}
+    {%- assign cv_bp = theme.settings.card_badge_place | default: 'photo_start' -%}
+    {%- unless cv_bp contains 'below' -%}
+{%- comment -%}partial:card-badges{%- endcomment -%}
+    {%- if cv_sold or cv_low or cv_sb -%}
+      <div class="cv-card__badges{% if cv_bp contains 'below' %} cv-card__badges--below{% if cv_bp == 'below_end' %} cv-card__badges--end{% endif %}{% endif %}">
         {%- if cv_sold -%}
           <span class="cv-card__badge cv-badge cv-badge--sold">{{ cv_sold_label }}</span>
         {%- else -%}
-          {%- if cv_sale -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+          {%- if cv_sb -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
           {%- if cv_low -%}<span class="cv-card__badge cv-badge cv-badge--low">{{ 'products.low_stock' | t }}</span>{%- endif -%}
         {%- endif -%}
       </div>
     {%- endif -%}
+{%- comment -%}/partial:card-badges{%- endcomment -%}
+    {%- endunless -%}
     {%- if cv_wl -%}
       {%- if cv_wl_rm == 'icon' -%}
         {% form 'wishlist_remove', class: 'cv-card__wishform' %}
@@ -211,6 +219,20 @@
     {%- endif -%}
   </div>
   <div class="cv-card__info">
+    {%- if cv_bp contains 'below' -%}
+{%- comment -%}partial:card-badges{%- endcomment -%}
+    {%- if cv_sold or cv_low or cv_sb -%}
+      <div class="cv-card__badges{% if cv_bp contains 'below' %} cv-card__badges--below{% if cv_bp == 'below_end' %} cv-card__badges--end{% endif %}{% endif %}">
+        {%- if cv_sold -%}
+          <span class="cv-card__badge cv-badge cv-badge--sold">{{ cv_sold_label }}</span>
+        {%- else -%}
+          {%- if cv_sb -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+          {%- if cv_low -%}<span class="cv-card__badge cv-badge cv-badge--low">{{ 'products.low_stock' | t }}</span>{%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+{%- comment -%}/partial:card-badges{%- endcomment -%}
+    {%- endif -%}
     {%- if theme.settings.card_show_vendor and cv_p.vendor != blank -%}<p class="cv-card__vendor">{{ cv_p.vendor }}</p>{%- endif -%}
     <h3 dir="auto" class="cv-card__title"><a{% if cv_url != blank %} href="{{ cv_url }}"{% endif %}>{{ cv_p.title }}</a></h3>
     {%- if cv_wl and cv_wl_opts != blank -%}<p dir="auto" class="cv-card__variant">{{ cv_wl_opts }}</p>{%- endif %}
@@ -222,6 +244,10 @@
       {%- elsif cv_sale -%}
         <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
         {% if cv_reg %}<s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>{% endif %}
+        {%- if cv_reg and cv_sv == 'text' or cv_reg and cv_sv == 'both' -%}
+          {%- assign cv_ra = cv_reg.amount | default: cv_p.price.regular_amount | default: 0 | plus: 0 -%}{%- assign cv_ca = cv_cur.amount | default: cv_p.price.current_amount | default: 0 | plus: 0 -%}
+          {%- if cv_ra > 0 and cv_ca < cv_ra -%}{%- assign cv_pk = cv_ra | minus: cv_ca | times: 100.0 | divided_by: cv_ra | round -%}{%- if cv_pk > 0 %} <span class="cv-price__off">{{ 'products.save_pct' | t: pct: cv_pk }}</span>{%- endif -%}{%- endif -%}
+        {%- endif -%}
       {%- else -%}
         <span>{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
       {%- endif -%}

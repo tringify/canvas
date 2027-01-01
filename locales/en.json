@@ -251,6 +251,7 @@
   "products.rating.one": "{{ rating }} out of 5 stars, {{ count }} review",
   "products.rating.other": "{{ rating }} out of 5 stars, {{ count }} reviews",
   "products.sale": "Sale",
+  "products.save_pct": "{{ pct }}% off",
   "products.show_image": "Show image {{ n }}",
   "products.sku": "SKU",
   "products.sold_out": "Sold out",

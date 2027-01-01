@@ -1,10 +1,10 @@
 <style>
   /* Canvas design system. Repeated in every section, because sections are standalone. */
-  :where(.cv) { --cv-pad-x: clamp(16px, 4vw, 56px); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  :where(.cv) { --cv-pad-x: var(--cv-edge, clamp(16px, 4vw, 56px)); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --cv-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
     --cv-soft: color-mix(in srgb, var(--text) 5%, var(--bg)); --cv-line: color-mix(in srgb, var(--text) 10%, transparent);
     font-family: var(--tf-font-body_font, "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-    font-size: 15px; line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
+    font-size: var(--cv-body, 15px); line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "ss01", "cv11"; }
   :where(.cv *) { box-sizing: border-box; }
   .cv[hidden], .cv [hidden] { display: none !important; }
@@ -113,6 +113,7 @@
   :where(.cv-price) { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
   :where(.cv-price__sale) { color: var(--accent); }
   :where(.cv-price__was) { color: var(--text-muted); text-decoration: line-through; font-size: 0.9em; }
+  :where(.cv-price__off) { color: var(--accent); font-size: 0.9em; font-weight: 500; }
   :where(.cv-badge) { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em;
     border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   :where(.cv-badge--sale) { background: var(--accent); color: var(--bg); }
@@ -550,6 +551,9 @@ text, a way to try again, and the store's name as a wordmark across the foot. {%
     {%- assign cv_bts = theme.settings.bag_thumb_size | default: 100 %} --cv-line-s: {{ cv_bts | divided_by: 100.0 }};
     {%- case theme.settings.search_photo_corners -%}{%- when 'square' %} --cv-r-find: 0px;{%- when 'soft' %} --cv-r-find: 6px;{%- when 'round' %} --cv-r-find: 16px;{%- endcase %}
     {%- case theme.settings.faq_corners -%}{%- when 'square' %} --cv-r-faq: 0px;{%- when 'soft' %} --cv-r-faq: 10px;{%- when 'round' %} --cv-r-faq: 24px;{%- endcase %}
+    {%- comment -%} Body text size and the space at the page's edges (theme settings); Standard keeps 15px text and the usual edges. {%- endcomment -%}
+    {%- case theme.settings.body_text_size -%}{%- when '14' %} --cv-body: 14px;{%- when '18' %} --cv-body: 17px;{%- endcase %}
+    {%- case theme.settings.page_edge_space -%}{%- when 'narrow' %} --cv-edge: clamp(16px, 2.4vw, 28px);{%- when 'wide' %} --cv-edge: clamp(20px, 6vw, 96px);{%- endcase %}
   }
   {%- comment -%} Pop-up corners (theme setting): cookie notice, pop-ups, quick view, cart drawer, menu and filter panels, country picker, age check.
     "Same as images" leaves each its own rounding; a choice sets one radius for all, and sheets along a phone's bottom edge round their top corners only. {%- endcomment -%}
@@ -561,6 +565,33 @@ text, a way to try again, and the store's name as a wordmark across the foot. {%
   @media (max-width: 767px) { .cv-fx { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
   @media (max-width: 749px) { .cv-consent:not(.cv-consent--bar):not(.cv-consent--modal) .cv-consent__box, .cv-popup:not(.cv-popup--corner) .cv-popup__panel, .cv-qv__panel, .cv-loc-dlg, .cv-lp--sheet .cv-lp__box, .cv-lp--modal .cv-lp__box, .cv-offers-sheet, .cv-agegate__panel { border-radius: {{ cv_rp }} {{ cv_rp }} 0 0 !important; } }
   {%- endif %}
+  {%- comment -%} Prices, stars, cards, motion and decorations (theme settings). Each default writes nothing, so the designed look stays. {%- endcomment -%}
+  {%- case theme.settings.sale_price_colour -%}{%- when 'text' %} :root .cv-price__sale { color: var(--text); }{%- when 'own' %} :root .cv-price__sale { color: {{ theme.settings.sale_price_own | default: '#c8102e' | escape }}; }{%- endcase -%}
+  {%- assign cv_stc = nil -%}{%- case theme.settings.star_colour -%}{%- when 'sale' -%}{%- assign cv_stc = 'var(--accent)' -%}{%- when 'pink' -%}{%- assign cv_stc = '#e0457b' -%}{%- when 'own' -%}{%- assign cv_stc = theme.settings.star_own | default: '#ffb400' | escape -%}{%- endcase -%}
+  {%- if cv_stc %} :root .cv-stars { --cv-star: {{ cv_stc }}; } :root .cv-card__rating svg { fill: {{ cv_stc }}; }{%- endif -%}
+  {%- if theme.settings.card_compare_price == false %} .cv-card .cv-price__was { display: none; }{%- endif -%}
+  {%- if theme.settings.card_text_align == 'center' %} :root .cv-card__info { text-align: center; justify-items: center; align-items: center; } :root :is(.cv-card__price, .cv-card__rating, .cv-card__stock, .cv-card__swatches, .cv-card__badges--below) { justify-content: center; }{%- endif -%}
+  {%- case theme.settings.card_badge_shape -%}
+    {%- when 'square' %} :root .cv-card .cv-badge { border-radius: 0; }
+    {%- when 'soft' %} :root .cv-card .cv-badge { border-radius: 6px; }
+    {%- when 'pill' %} :root .cv-card .cv-badge { border-radius: 999px; }
+    {%- else -%}{%- if theme.settings.button_radius != '999px' %} .cv-card .cv-badge { border-radius: var(--cv-btn-radius, 999px); }{%- endif -%}
+  {%- endcase -%}
+  {%- if theme.settings.card_badge_place == 'photo_end' %}
+  :root .cv-card__badges { inset-inline: auto 12px; align-items: flex-end; } :root :is(.cv-card__wishform, .cv-card__qv) { inset-inline: 10px auto; }
+  @media (max-width: 749px) { :root .cv-card__badges { inset-inline: auto 8px; } :root :is(.cv-card__wishform, .cv-card__qv) { inset-inline: 6px auto; } }
+  {%- endif -%}
+  {%- assign cv_mo = theme.settings.motion | default: 'full' -%}
+  {%- if cv_mo == 'off' %}
+  :root :is(.cv, .cv *), :root :is(.cv, .cv *)::before, :root :is(.cv, .cv *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  {%- elsif cv_mo == 'calm' %}
+  :root .cv-reveal { animation-name: cv-calm-in; } @keyframes cv-calm-in { from { opacity: 0; } }
+  :root .cv-card:hover .cv-card__img > img { transform: none; } :root .cv-mq__track { animation-duration: calc(var(--cv-mq-speed, 35s) * 2); } :root .cv-pin__dot::after { animation: none; opacity: 0; }
+  {%- endif -%}
+  {%- if cv_mo == 'off' or theme.settings.deco_scrolling_text == false %}
+  :root .cv-mq__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; row-gap: 8px; } :root .cv-mq__group + .cv-mq__group { display: none; } :root .cv-mq__group { flex-wrap: wrap; justify-content: center; } :root .cv-mq__item { white-space: normal; text-align: center; }
+  {%- endif -%}
+  {%- if theme.settings.deco_pin_pulse == false %} :root .cv-pin__dot::after { animation: none; opacity: 0; }{%- endif %}
 </style>
 {%- comment -%}/partial:header-vars{%- endcomment -%}
 <header class="cv-gate__top">

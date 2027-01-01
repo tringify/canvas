@@ -1,10 +1,10 @@
 <style>
   /* Canvas design system. Repeated in every section, because sections are standalone. */
-  :where(.cv) { --cv-pad-x: clamp(16px, 4vw, 56px); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  :where(.cv) { --cv-pad-x: var(--cv-edge, clamp(16px, 4vw, 56px)); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --cv-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
     --cv-soft: color-mix(in srgb, var(--text) 5%, var(--bg)); --cv-line: color-mix(in srgb, var(--text) 10%, transparent);
     font-family: var(--tf-font-body_font, "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-    font-size: 15px; line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
+    font-size: var(--cv-body, 15px); line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "ss01", "cv11"; }
   :where(.cv *) { box-sizing: border-box; }
   .cv[hidden], .cv [hidden] { display: none !important; }
@@ -113,6 +113,7 @@
   :where(.cv-price) { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
   :where(.cv-price__sale) { color: var(--accent); }
   :where(.cv-price__was) { color: var(--text-muted); text-decoration: line-through; font-size: 0.9em; }
+  :where(.cv-price__off) { color: var(--accent); font-size: 0.9em; font-weight: 500; }
   :where(.cv-badge) { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em;
     border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   :where(.cv-badge--sale) { background: var(--accent); color: var(--bg); }
@@ -739,6 +740,13 @@
 {%- assign cv_reg = cv_price.regular -%}
 {%- if cv_td -%}{%- assign cv_cur = cv_td.primary -%}{%- endif -%}
 {%- if cv_tr -%}{%- assign cv_reg = cv_tr.primary -%}{%- endif -%}
+{%- comment -%} Saving on the product page (theme setting): the Sale pill, "62% off" words (also in the add bar), both or neither. {%- endcomment -%}
+{%- assign cv_psv = theme.settings.product_saving_style | default: 'badge' -%}
+{%- assign cv_pk = 0 -%}
+{%- if cv_price.on_sale and cv_psv == 'text' or cv_price.on_sale and cv_psv == 'both' -%}
+  {%- assign cv_ra = cv_reg.amount | default: cv_price.regular_amount | default: 0 | plus: 0 -%}{%- assign cv_ca = cv_cur.amount | default: cv_price.current_amount | default: 0 | plus: 0 -%}
+  {%- if cv_ra > 0 and cv_ca < cv_ra -%}{%- assign cv_pk = cv_ra | minus: cv_ca | times: 100.0 | divided_by: cv_ra | round -%}{%- endif -%}
+{%- endif -%}
 {%- assign cv_images = product.images -%}
 {%- assign cv_variant_img = cv_show.image.url -%}
 {%- comment -%} The gallery is the product's media, with the variant's own media in front when the product's list does not already hold it. {%- endcomment -%}
@@ -894,7 +902,8 @@
                 {%- if cv_price.on_sale -%}
                   <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
                   <s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>
-                  <span class="cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>
+                  {%- if cv_psv == 'badge' or cv_psv == 'both' %}<span class="cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+                  {%- if cv_pk > 0 %} <span class="cv-price__off">{{ 'products.save_pct' | t: pct: cv_pk }}</span>{%- endif -%}
                 {%- elsif product.price_range.has_range and cv_sel == nil -%}
                   <span>{{ 'products.from' | t }} {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
                 {%- else -%}
@@ -1706,6 +1715,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
             {%- if cv_price.on_sale -%}
               <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
               <s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>
+              {%- if cv_pk > 0 %} <span class="cv-price__off">{{ 'products.save_pct' | t: pct: cv_pk }}</span>{%- endif -%}
             {%- elsif product.price_range.has_range and cv_sel == nil -%}
               <span>{{ 'products.from' | t }} {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
             {%- else -%}
@@ -1779,6 +1789,7 @@ The script sends one E.164 number (+ and digits) under cv_ph_name. Without it, t
               {%- if cv_price.on_sale -%}
                 <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
                 <s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>
+                {%- if cv_pk > 0 %} <span class="cv-price__off">{{ 'products.save_pct' | t: pct: cv_pk }}</span>{%- endif -%}
               {%- elsif product.price_range.has_range and cv_sel == nil -%}
                 <span>{{ 'products.from' | t }} {{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
               {%- else -%}

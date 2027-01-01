@@ -1,0 +1,10 @@
+    {%- if cv_sold or cv_low or cv_sb -%}
+      <div class="cv-card__badges{% if cv_bp contains 'below' %} cv-card__badges--below{% if cv_bp == 'below_end' %} cv-card__badges--end{% endif %}{% endif %}">
+        {%- if cv_sold -%}
+          <span class="cv-card__badge cv-badge cv-badge--sold">{{ cv_sold_label }}</span>
+        {%- else -%}
+          {%- if cv_sb -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+          {%- if cv_low -%}<span class="cv-card__badge cv-badge cv-badge--low">{{ 'products.low_stock' | t }}</span>{%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}

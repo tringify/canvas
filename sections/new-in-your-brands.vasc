@@ -1,10 +1,10 @@
 <style>
   /* Canvas design system. Repeated in every section, because sections are standalone. */
-  :where(.cv) { --cv-pad-x: clamp(16px, 4vw, 56px); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  :where(.cv) { --cv-pad-x: var(--cv-edge, clamp(16px, 4vw, 56px)); --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --cv-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
     --cv-soft: color-mix(in srgb, var(--text) 5%, var(--bg)); --cv-line: color-mix(in srgb, var(--text) 10%, transparent);
     font-family: var(--tf-font-body_font, "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-    font-size: 15px; line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
+    font-size: var(--cv-body, 15px); line-height: 1.55; letter-spacing: -0.006em; color: var(--text); background: var(--bg);
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "ss01", "cv11"; }
   :where(.cv *) { box-sizing: border-box; }
   .cv[hidden], .cv [hidden] { display: none !important; }
@@ -113,6 +113,7 @@
   :where(.cv-price) { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
   :where(.cv-price__sale) { color: var(--accent); }
   :where(.cv-price__was) { color: var(--text-muted); text-decoration: line-through; font-size: 0.9em; }
+  :where(.cv-price__off) { color: var(--accent); font-size: 0.9em; font-weight: 500; }
   :where(.cv-badge) { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em;
     border-radius: 999px; background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   :where(.cv-badge--sale) { background: var(--accent); color: var(--bg); }
@@ -234,6 +235,9 @@
   .cv-badge--low { gap: 6px; color: var(--text); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent); }
   .cv-badge--low::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   @media (max-width: 749px) { .cv-card__badges { top: 8px; inset-inline-start: 8px; } }
+  .cv-card__badges--below { position: static; flex-direction: row; flex-wrap: wrap; max-width: none; margin-bottom: 4px; }
+  .cv-card__badges--end { justify-content: flex-end; }
+  .cv-card__price-base .cv-price__off { margin-inline-start: 6px; }
   .cv-card__quick { position: absolute; inset-inline-end: 12px; bottom: 12px; z-index: 3; margin: 0; }
   .cv-card__add.cv-btn { min-height: 44px; height: 44px; max-width: 44px; padding: 0 12px; gap: 0; overflow: hidden; justify-content: flex-start;
     background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--text); border-radius: 999px;
@@ -477,16 +481,24 @@
     {%- endif -%}
     {%- assign cv_low = false -%}
     {%- if cv_stock_on and cv_sold == false and cv_low_status == 'low_stock' -%}{%- assign cv_low = true -%}{%- endif -%}
-    {%- if cv_sold or cv_low or cv_sale -%}
-      <div class="cv-card__badges">
+    {%- comment -%} Saving (theme setting): the Sale badge, "62% off" beside the price, both or neither. Badge place: on the photo (left or right) or in a row under it. {%- endcomment -%}
+    {%- assign cv_sv = theme.settings.card_saving_style | default: 'badge' -%}
+    {%- assign cv_sb = false -%}{%- if cv_sale and cv_sv == 'badge' or cv_sale and cv_sv == 'both' -%}{%- assign cv_sb = true -%}{%- endif -%}
+    {%- assign cv_bp = theme.settings.card_badge_place | default: 'photo_start' -%}
+    {%- unless cv_bp contains 'below' -%}
+{%- comment -%}partial:card-badges{%- endcomment -%}
+    {%- if cv_sold or cv_low or cv_sb -%}
+      <div class="cv-card__badges{% if cv_bp contains 'below' %} cv-card__badges--below{% if cv_bp == 'below_end' %} cv-card__badges--end{% endif %}{% endif %}">
         {%- if cv_sold -%}
           <span class="cv-card__badge cv-badge cv-badge--sold">{{ cv_sold_label }}</span>
         {%- else -%}
-          {%- if cv_sale -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+          {%- if cv_sb -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
           {%- if cv_low -%}<span class="cv-card__badge cv-badge cv-badge--low">{{ 'products.low_stock' | t }}</span>{%- endif -%}
         {%- endif -%}
       </div>
     {%- endif -%}
+{%- comment -%}/partial:card-badges{%- endcomment -%}
+    {%- endunless -%}
     {%- if cv_wl -%}
       {%- if cv_wl_rm == 'icon' -%}
         {% form 'wishlist_remove', class: 'cv-card__wishform' %}
@@ -586,6 +598,20 @@
     {%- endif -%}
   </div>
   <div class="cv-card__info">
+    {%- if cv_bp contains 'below' -%}
+{%- comment -%}partial:card-badges{%- endcomment -%}
+    {%- if cv_sold or cv_low or cv_sb -%}
+      <div class="cv-card__badges{% if cv_bp contains 'below' %} cv-card__badges--below{% if cv_bp == 'below_end' %} cv-card__badges--end{% endif %}{% endif %}">
+        {%- if cv_sold -%}
+          <span class="cv-card__badge cv-badge cv-badge--sold">{{ cv_sold_label }}</span>
+        {%- else -%}
+          {%- if cv_sb -%}<span class="cv-card__badge cv-badge cv-badge--sale">{{ 'products.sale' | t }}</span>{%- endif -%}
+          {%- if cv_low -%}<span class="cv-card__badge cv-badge cv-badge--low">{{ 'products.low_stock' | t }}</span>{%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+{%- comment -%}/partial:card-badges{%- endcomment -%}
+    {%- endif -%}
     {%- if theme.settings.card_show_vendor and cv_p.vendor != blank -%}<p class="cv-card__vendor">{{ cv_p.vendor }}</p>{%- endif -%}
     <h3 dir="auto" class="cv-card__title"><a{% if cv_url != blank %} href="{{ cv_url }}"{% endif %}>{{ cv_p.title }}</a></h3>
     {%- if cv_wl and cv_wl_opts != blank -%}<p dir="auto" class="cv-card__variant">{{ cv_wl_opts }}</p>{%- endif %}
@@ -597,6 +623,10 @@
       {%- elsif cv_sale -%}
         <span class="cv-price__sale">{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
         {% if cv_reg %}<s class="cv-price__was">{{ cv_reg | money: isolate: true, trim_zeros: cv_tz }}</s>{% endif %}
+        {%- if cv_reg and cv_sv == 'text' or cv_reg and cv_sv == 'both' -%}
+          {%- assign cv_ra = cv_reg.amount | default: cv_p.price.regular_amount | default: 0 | plus: 0 -%}{%- assign cv_ca = cv_cur.amount | default: cv_p.price.current_amount | default: 0 | plus: 0 -%}
+          {%- if cv_ra > 0 and cv_ca < cv_ra -%}{%- assign cv_pk = cv_ra | minus: cv_ca | times: 100.0 | divided_by: cv_ra | round -%}{%- if cv_pk > 0 %} <span class="cv-price__off">{{ 'products.save_pct' | t: pct: cv_pk }}</span>{%- endif -%}{%- endif -%}
+        {%- endif -%}
       {%- else -%}
         <span>{{ cv_cur | money: isolate: true, trim_zeros: cv_tz }}</span>
       {%- endif -%}
