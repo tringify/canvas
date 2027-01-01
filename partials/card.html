@@ -12,6 +12,8 @@
 {%- if cv_tr -%}{%- assign cv_reg = cv_tr.primary -%}{%- endif -%}
 {%- assign cv_sale = cv_p.price.on_sale -%}{%- assign cv_range = cv_p.price_range.has_range -%}
 {%- assign cv_url = cv_p.url -%}
+{%- comment -%} The card reads the variant count once; only a product with 1 to 24 variants gets the option picker, its variant list and prices on the card. Above 24 the card has one Choose options button. {%- endcomment -%}
+{%- assign cv_mn = cv_p.variant_matrix.size -%}
 {%- assign cv_img = cv_p.featured_image | default: cv_p.media -%}
 {%- if cv_wl -%}
   {%- assign cv_url = cv_wl_url -%}
@@ -101,9 +103,8 @@
     {%- endif -%}
     {%- comment -%} Inline option picker (theme setting, off by default): a product with several variants shows its options under the price, and quick add adds the chosen variant. {%- endcomment -%}
     {%- assign cv_inline = false -%}
-    {%- comment -%} Nested so that a card reads its variant matrix (fetched on demand) only with the picker on. {%- endcomment -%}
-    {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil and cv_p.needs_app_input != true -%}
-      {%- if cv_p.available_for_sale and cv_p.is_gift_card != true and cv_p.options.size > 0 -%}{%- if cv_p.variant_matrix.size > 1 -%}{%- assign cv_inline = true -%}{%- endif -%}{%- endif -%}
+        {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil and cv_p.needs_app_input != true -%}
+      {%- if cv_p.available_for_sale and cv_p.is_gift_card != true and cv_p.options.size > 0 -%}{%- if cv_mn > 1 and cv_mn < 25 -%}{%- assign cv_inline = true -%}{%- endif -%}{%- endif -%}
     {%- endif -%}
     {%- assign cv_pre = '' -%}{%- if cv_inline and cv_p.selection_complete and cv_p.selected_variant.available_for_sale -%}{%- assign cv_pre = cv_p.selected_variant.id -%}{%- endif -%}
     {%- if cv_add_style != 'button' -%}
@@ -200,7 +201,7 @@
           {%- assign cv_wl_vid = cv_wl.variant_id -%}{%- assign cv_wl_direct = true -%}
           {%- unless cv_wl_vid -%}
             {%- assign cv_wl_direct = false -%}
-            {%- if cv_p.options.size == 0 or cv_p.variant_matrix.size == 1 -%}{%- assign cv_wl_direct = true -%}{%- assign cv_wl_vid = cv_p.selected_variant.id | default: cv_p.display_variant.id -%}{%- endif -%}
+            {%- if cv_p.options.size == 0 or cv_mn == 1 -%}{%- assign cv_wl_direct = true -%}{%- assign cv_wl_vid = cv_p.selected_variant.id | default: cv_p.display_variant.id -%}{%- endif -%}
           {%- endunless -%}
           {%- assign cv_wl_label = 'products.add_to_cart' | t -%}{%- if cv_wl_move -%}{%- assign cv_wl_label = 'wishlist.move_to_cart' | t -%}{%- endif -%}
           {%- if cv_wl_direct -%}

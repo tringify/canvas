@@ -489,12 +489,16 @@
                     {%- else -%}{%- if cv_p.price_range.has_range -%}<span class="cv-muted">{{ 'products.from' | t }}</span> {% endif -%}{{ cv_p.price.current | money: isolate: true, trim_zeros: cv_tz }}{%- endif -%}
                   </p>
                   {%- if cv_p.available_for_sale -%}
-                    {%- if cv_p.options.size == 0 or cv_p.variant_matrix.size == 1 -%}
+                    {%- assign cv_mn = cv_p.variant_matrix.size -%}
+                    {%- if cv_p.options.size == 0 or cv_mn == 1 -%}
                       {%- assign cv_vid = cv_p.selected_variant.id | default: cv_p.display_variant.id -%}
                       {% form 'cart_add', class: 'cv-story__form' %}
                         <input type="hidden" name="product_id" value="{{ cv_p.id }}">{%- if cv_vid -%}<input type="hidden" name="variant_id" value="{{ cv_vid }}">{%- endif -%}<input type="hidden" name="quantity" value="1">
                         <button class="cv-btn cv-btn--sm cv-story__add" type="submit">{{ 'products.add_to_cart' | t }}</button>
                       {% endform %}
+                    {%- elsif cv_mn > 24 -%}
+                      {%- comment -%} Above 24 variants the story has one Choose options button (quick view when the theme opens it, else the product page) instead of the picker. {%- endcomment -%}
+                      <a class="cv-btn cv-btn--sm cv-story__add" href="{{ cv_p.url }}"{% if theme.settings.card_choose_opens != 'product_page' %} data-cv-qv aria-haspopup="dialog"{% endif %} aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">{{ 'products.choose_options' | t }}</a>
                     {%- else -%}
                       <div class="cv-story__pick" data-cv-vpick data-matrix="{{ cv_p.variant_matrix | json | escape }}" data-unavailable="{{ 'products.sold_out' | t }}">
                         {%- for cv_r in cv_p.variant_matrix -%}{%- if cv_r.price -%}<span hidden data-cv-vpick-px="{{ cv_r.id }}">{{ cv_r.price | money: isolate: true, trim_zeros: cv_tz }}</span>{%- endif -%}{%- endfor -%}

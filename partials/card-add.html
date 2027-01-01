@@ -1,5 +1,5 @@
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+  cv_p, cv_mn, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
     {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
       {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
       <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
@@ -10,7 +10,7 @@
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
       {%- assign cv_quick = false -%}
-      {%- if cv_p.variant_matrix.size == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
+      {%- if cv_mn == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
       {%- comment -%} A gift card asks for its recipient on its own page: the button and bar open it as Choose options does. {%- endcomment -%}
       {%- assign cv_gift = false -%}{%- if cv_p.is_gift_card -%}{%- assign cv_gift = true -%}{%- assign cv_quick = false -%}{%- endif -%}
       {%- if cv_inline -%}
@@ -37,7 +37,7 @@
         <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}" data-cv-qv aria-haspopup="dialog" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </a>
-      {%- elsif cv_p.variant_matrix.size > 1 and theme.settings.card_option_picker and cv_gift == false -%}
+      {%- elsif cv_mn > 1 and cv_mn < 25 and theme.settings.card_option_picker and cv_gift == false -%}
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>

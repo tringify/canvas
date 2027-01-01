@@ -26,6 +26,8 @@
 {%- if cv_tr -%}{%- assign cv_reg = cv_tr.primary -%}{%- endif -%}
 {%- assign cv_sale = cv_p.price.on_sale -%}{%- assign cv_range = cv_p.price_range.has_range -%}
 {%- assign cv_url = cv_p.url -%}
+{%- comment -%} The card reads the variant count once; only a product with 1 to 24 variants gets the option picker, its variant list and prices on the card. Above 24 the card has one Choose options button. {%- endcomment -%}
+{%- assign cv_mn = cv_p.variant_matrix.size -%}
 {%- assign cv_img = cv_p.featured_image | default: cv_p.media -%}
 {%- if cv_wl -%}
   {%- assign cv_url = cv_wl_url -%}
@@ -115,15 +117,14 @@
     {%- endif -%}
     {%- comment -%} Inline option picker (theme setting, off by default): a product with several variants shows its options under the price, and quick add adds the chosen variant. {%- endcomment -%}
     {%- assign cv_inline = false -%}
-    {%- comment -%} Nested so that a card reads its variant matrix (fetched on demand) only with the picker on. {%- endcomment -%}
-    {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil and cv_p.needs_app_input != true -%}
-      {%- if cv_p.available_for_sale and cv_p.is_gift_card != true and cv_p.options.size > 0 -%}{%- if cv_p.variant_matrix.size > 1 -%}{%- assign cv_inline = true -%}{%- endif -%}{%- endif -%}
+        {%- if theme.settings.card_quick_add and theme.settings.card_inline_picker and cv_wl == nil and cv_p.needs_app_input != true -%}
+      {%- if cv_p.available_for_sale and cv_p.is_gift_card != true and cv_p.options.size > 0 -%}{%- if cv_mn > 1 and cv_mn < 25 -%}{%- assign cv_inline = true -%}{%- endif -%}{%- endif -%}
     {%- endif -%}
     {%- assign cv_pre = '' -%}{%- if cv_inline and cv_p.selection_complete and cv_p.selected_variant.available_for_sale -%}{%- assign cv_pre = cv_p.selected_variant.id -%}{%- endif -%}
     {%- if cv_add_style != 'button' -%}
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+  cv_p, cv_mn, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
     {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
       {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
       <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
@@ -134,7 +135,7 @@
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
       {%- assign cv_quick = false -%}
-      {%- if cv_p.variant_matrix.size == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
+      {%- if cv_mn == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
       {%- comment -%} A gift card asks for its recipient on its own page: the button and bar open it as Choose options does. {%- endcomment -%}
       {%- assign cv_gift = false -%}{%- if cv_p.is_gift_card -%}{%- assign cv_gift = true -%}{%- assign cv_quick = false -%}{%- endif -%}
       {%- if cv_inline -%}
@@ -161,7 +162,7 @@
         <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}" data-cv-qv aria-haspopup="dialog" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </a>
-      {%- elsif cv_p.variant_matrix.size > 1 and theme.settings.card_option_picker and cv_gift == false -%}
+      {%- elsif cv_mn > 1 and cv_mn < 25 and theme.settings.card_option_picker and cv_gift == false -%}
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>
@@ -269,7 +270,7 @@
     <div class="cv-card__buy">
 {%- comment -%}partial:card-add{%- endcomment -%}
 {%- comment -%} The card's quick add (partials/card.html places it on the image, or under the price for the button style). Input: the card's
-  cv_p, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
+  cv_p, cv_mn, cv_wl, cv_inline, cv_pre, cv_add_wide, cv_sold_label and cv_tz. {%- endcomment -%}
     {%- if cv_p.needs_app_input and cv_wl == nil and cv_p.available_for_sale -%}
       {%- comment -%} A product an app finishes (a design, a photo, a text given on its page) is never added from a card: Customise opens its page. {%- endcomment -%}
       <a class="cv-card__quick cv-card__add cv-card__app cv-btn" href="{{ cv_p.url }}" aria-label="{{ 'products.customise' | t }}: {{ cv_p.title }}">
@@ -280,7 +281,7 @@
     {%- elsif theme.settings.card_quick_add and cv_p.available_for_sale and cv_wl == nil -%}
     {%- if cv_p.is_gift_card != true or cv_add_wide -%}
       {%- assign cv_quick = false -%}
-      {%- if cv_p.variant_matrix.size == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
+      {%- if cv_mn == 1 or cv_p.options.size == 0 -%}{%- assign cv_quick = true -%}{%- endif -%}
       {%- comment -%} A gift card asks for its recipient on its own page: the button and bar open it as Choose options does. {%- endcomment -%}
       {%- assign cv_gift = false -%}{%- if cv_p.is_gift_card -%}{%- assign cv_gift = true -%}{%- assign cv_quick = false -%}{%- endif -%}
       {%- if cv_inline -%}
@@ -307,7 +308,7 @@
         <a class="cv-card__quick cv-card__add cv-btn" href="{{ cv_p.url }}" data-cv-qv aria-haspopup="dialog" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </a>
-      {%- elsif cv_p.variant_matrix.size > 1 and theme.settings.card_option_picker and cv_gift == false -%}
+      {%- elsif cv_mn > 1 and cv_mn < 25 and theme.settings.card_option_picker and cv_gift == false -%}
         <button class="cv-card__quick cv-card__add cv-btn" type="button" data-cv-pick-open aria-expanded="false" aria-label="{{ 'products.choose_options' | t }}: {{ cv_p.title }}">
           <svg class="cv-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="cv-card__add-label">{{ 'products.choose_options' | t }}</span>
         </button>
@@ -350,7 +351,7 @@
           {%- assign cv_wl_vid = cv_wl.variant_id -%}{%- assign cv_wl_direct = true -%}
           {%- unless cv_wl_vid -%}
             {%- assign cv_wl_direct = false -%}
-            {%- if cv_p.options.size == 0 or cv_p.variant_matrix.size == 1 -%}{%- assign cv_wl_direct = true -%}{%- assign cv_wl_vid = cv_p.selected_variant.id | default: cv_p.display_variant.id -%}{%- endif -%}
+            {%- if cv_p.options.size == 0 or cv_mn == 1 -%}{%- assign cv_wl_direct = true -%}{%- assign cv_wl_vid = cv_p.selected_variant.id | default: cv_p.display_variant.id -%}{%- endif -%}
           {%- endunless -%}
           {%- assign cv_wl_label = 'products.add_to_cart' | t -%}{%- if cv_wl_move -%}{%- assign cv_wl_label = 'wishlist.move_to_cart' | t -%}{%- endif -%}
           {%- if cv_wl_direct -%}
