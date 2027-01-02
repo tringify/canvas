@@ -507,7 +507,7 @@
   /* The header's pickers sit flat in the bar like its icons: no outline, a soft fill on hover. */
   .cv-hd__loc .cv-loc { flex-wrap: nowrap; gap: 2px; }
   .cv-hd__loc .cv-loc__select { height: 36px; min-height: 0; max-width: 180px; padding: 0 26px 0 10px; color: inherit; background-color: transparent; box-shadow: none;
-    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-image: linear-gradient(45deg,transparent 42%,currentColor 42% 62%,transparent 62%),linear-gradient(135deg,transparent 38%,currentColor 38% 58%,transparent 58%);
     background-position: right 13px center, right 9px center; background-size: 4px 4px; background-repeat: no-repeat; }
   [dir="rtl"] .cv-hd__loc .cv-loc__select { padding: 0 10px 0 26px; background-position: left 9px center, left 13px center; }
   .cv-hd__loc .cv-loc__trigger { color: inherit; background: transparent; box-shadow: none; }
