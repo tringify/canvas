@@ -92,7 +92,45 @@
       "settings": {
         "heading": "@t:sections.reels.heading",
         "layout": "row",
-        "blocks": [],
+        "blocks": [
+          {
+            "id": "canvas-night-product-reels__0",
+            "type": "reel",
+            "settings": {
+              "products": [
+                "round-sunglasses"
+              ]
+            }
+          },
+          {
+            "id": "canvas-night-product-reels__1",
+            "type": "reel",
+            "settings": {
+              "products": [
+                "leather-wallet",
+                "notebook-set"
+              ]
+            }
+          },
+          {
+            "id": "canvas-night-product-reels__2",
+            "type": "reel",
+            "settings": {
+              "products": [
+                "canvas-sneaker"
+              ]
+            }
+          },
+          {
+            "id": "canvas-night-product-reels__3",
+            "type": "reel",
+            "settings": {
+              "products": [
+                "scented-candle"
+              ]
+            }
+          }
+        ],
         "card_width": 180
       },
       "position": 4
